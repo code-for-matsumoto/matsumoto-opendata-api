@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
     "catalog": "tsx scripts/build-catalog.ts",
     "data": "tsx scripts/fetch-data.ts",
+    "index": "tsx scripts/build-index.ts",
+    "terms": "tsx scripts/build-terms.ts",
     "check": "tsx scripts/check-data.ts",
     "scan": "tsx scripts/scan-records.ts",
     "progress": "tsx scripts/progress.ts"

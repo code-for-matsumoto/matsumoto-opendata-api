@@ -5,6 +5,7 @@
 // 環境変数 CHECK_NG_FILE を指定すると、NG の id を1行1件でそのファイルに書く（GitHub Actions でデータ更新の PR を作るため）
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { build, isTarget } from "./convert.ts";
+import { describeColumns } from "./columns.ts";
 import { today } from "./lib.ts";
 import type { Dataset, Rec, RecordsFile } from "../src/types.ts";
 
@@ -60,7 +61,7 @@ async function check(d: Dataset): Promise<Result> {
   else {
     const { records, ...head } = cur;
     const { total, ...ihead } = idx;
-    if (total !== records.length || j(ihead) !== j(head)) ng("records-index.json がレコードファイルと食い違う（npm run data で作り直す）");
+    if (total !== records.length || j(ihead) !== j({ ...head, columns: describeColumns(cur, d) })) ng("records-index.json がレコードファイル・列の説明と食い違う（npm run index で作り直す）");
   }
 
   // 元ファイルを取り直して同じ変換をかける

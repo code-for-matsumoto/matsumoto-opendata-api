@@ -73,13 +73,30 @@ describe("GET /datasets/:id/records の絞り込み", () => {
     const { body } = await get("/datasets?status=served");
     for (const d of body.data) {
       const all = await get(`/datasets/${d.id}/records?limit=1000`);
-      const col = all.body.meta.columns.find((c: any) => c.type === "number" && all.body.data.some((x: any) => x[c.name] === null));
+      const col = all.body.meta.columns.find((c: any) => ["number", "integer", "year"].includes(c.type) && all.body.data.some((x: any) => x[c.name] === null));
       if (!col) continue;
       const r = await get(`/datasets/${d.id}/records?min[${col.name}]=-1e15&limit=1000`);
       expect(r.status).toBe(200);
-      expect(r.body.data.every((x: any) => typeof x[col.name] === "number"), d.id).toBe(true);
+      expect(
+        r.body.data.every((x: any) => typeof x[col.name] === "number"),
+        d.id,
+      ).toBe(true);
       return;
     }
+    throw new Error("null を含む数値列が見つからない");
+  });
+
+  it("日付・年月の列（ISO 形式の文字列）は min / max で範囲検索でき、形が違うと 400", async () => {
+    const dd = await get("/datasets/nenreibetsu-danjobetsu");
+    const col = dd.body.data.columns.find((c: any) => c.name === "基準年月");
+    expect(col.type).toBe("yearmonth");
+    const all = await get("/datasets/nenreibetsu-danjobetsu/records?fields=基準年月&limit=1000");
+    const months = [...new Set(all.body.data.map((r: any) => r.基準年月))].sort() as string[];
+    const from = months[months.length - 1];
+    const r = await get(`/datasets/nenreibetsu-danjobetsu/records?min[基準年月]=${from}&limit=1000`);
+    expect(r.status).toBe(200);
+    expect(r.body.meta.total).toBe(all.body.data.filter((x: any) => x.基準年月 >= from).length);
+    expect((await get("/datasets/nenreibetsu-danjobetsu/records?min[基準年月]=2026年4月")).status).toBe(400);
   });
 
   it("q は全列の部分一致・正規化、ページングと両立", async () => {

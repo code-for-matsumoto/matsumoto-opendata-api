@@ -1,0 +1,2340 @@
+{
+ "source": "デジタル庁「自治体標準オープンデータセット」データ項目定義書A（2026-08-01 時点）",
+ "sourceUrl": "https://www.digital.go.jp/resources/open_data/municipal-standard-data-set-test",
+ "file": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5345f63e-62aa-4ef5-b979-287b6f343e2a/9ba1a134/20260801_resources_open_data_municipal-standard-open-dataset_table_a.xlsx",
+ "retrievedAt": "2026-10-24",
+ "terms": {
+  "全国地方公共団体コード": {
+   "en": "localGovernmentCode",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "地域・年齢別人口",
+    "子育て施設一覧",
+    "オープンデータ一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "ID": {
+   "en": "identifier",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "地方公共団体名": {
+   "en": "localGovernmentName",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "地域・年齢別人口",
+    "子育て施設一覧",
+    "オープンデータ一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "名称": {
+   "en": "name",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "名称_カナ": {
+   "en": "nameKana",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "名称_英字": {
+   "en": "nameEn",
+   "datasets": [
+    "公共施設一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "医療機関一覧"
+   ]
+  },
+  "名称_通称": {
+   "en": "alternateName",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧"
+   ]
+  },
+  "POIコード": {
+   "en": "poiCode",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "外部識別子": {
+   "en": "externalIdentifierType",
+   "datasets": [
+    "公共施設一覧"
+   ]
+  },
+  "外部識別子の値": {
+   "en": "externalIdentifier",
+   "datasets": [
+    "公共施設一覧"
+   ]
+  },
+  "所在地_全国地方公共団体コード": {
+   "en": "locatedLocalGovernmentCode",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "町字ID": {
+   "en": "streetAddressId",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "所在地_連結表記": {
+   "en": "fullAddress",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "所在地_都道府県": {
+   "en": "prefecture",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧"
+   ]
+  },
+  "所在地_市区町村": {
+   "en": "city",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧"
+   ]
+  },
+  "所在地_町字": {
+   "en": "streetAddress",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧"
+   ]
+  },
+  "所在地_番地以下": {
+   "en": "cityBlock",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧"
+   ]
+  },
+  "建物名等(方書)": {
+   "en": "buildingNameEtc",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧"
+   ]
+  },
+  "緯度": {
+   "en": "latitude",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "経度": {
+   "en": "longitude",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "高度の種別": {
+   "en": "heightType",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "高度の値": {
+   "en": "height",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "電話番号": {
+   "en": "contactPointPhoneNumber",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧"
+   ]
+  },
+  "内線番号": {
+   "en": "contactPointExtension",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧"
+   ]
+  },
+  "連絡先メールアドレス": {
+   "en": "contactPointEmailAddress",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "連絡先FormURL": {
+   "en": "contactPointFormUrl",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "連絡先備考（その他、SNSなど）": {
+   "en": "contactPointRemarks",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "食品等営業許可・届出一覧",
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "郵便番号": {
+   "en": "contactPointPostalCode",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "食品等営業許可・届出一覧",
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "法人番号": {
+   "en": "legalEntityNumber",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "団体名": {
+   "en": "tradeName",
+   "datasets": [
+    "公共施設一覧",
+    "子育て施設一覧"
+   ]
+  },
+  "利用可能曜日": {
+   "en": "serviceDay",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "観光施設一覧"
+   ]
+  },
+  "開始時間": {
+   "en": "startTime",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "終了時間": {
+   "en": "endTime",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "利用可能時間特記事項": {
+   "en": "dateTimeRemarks",
+   "datasets": [
+    "公共施設一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "説明": {
+   "en": "description",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "車椅子可": {
+   "en": "wheelchairAccessible",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "車椅子貸出": {
+   "en": "wheelchairRental",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "ツエ貸出": {
+   "en": "caneRental",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "バリアフリートイレ": {
+   "en": "multipurposeToilet",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "スロープ、エレベータ、エスカレータ": {
+   "en": "rampsElevatorsEscalators",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "点字ブロック等の移動支援": {
+   "en": "mobilitySupportForBrailleBlocksEtc",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "点字や読上による支援": {
+   "en": "brailleAndReadingAssistance",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "盲導犬・介助犬、聴導犬同伴": {
+   "en": "accompaniedByGuideDogsAndServiceDogs",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "字幕": {
+   "en": "subtitles",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "筆談対応": {
+   "en": "writingSupport",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "優先駐車場": {
+   "en": "priorityParking",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "オストメイト対応トイレ": {
+   "en": "toiletForOstomates",
+   "datasets": [
+    "公共施設一覧",
+    "観光施設一覧"
+   ]
+  },
+  "おむつ替えコーナー": {
+   "en": "diaperChangingCorner",
+   "datasets": [
+    "公共施設一覧",
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "飲食可否": {
+   "en": "foodAndDrinkAvailable",
+   "datasets": [
+    "公共施設一覧",
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "ベビーカー貸出": {
+   "en": "strollerRental",
+   "datasets": [
+    "公共施設一覧",
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "ベビーカー利用": {
+   "en": "strollerUse",
+   "datasets": [
+    "公共施設一覧",
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "URL": {
+   "en": "url",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "画像": {
+   "en": "pictureUrl",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "画像_ライセンス": {
+   "en": "pictureLicense",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "子育て施設一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "備考": {
+   "en": "remarks",
+   "datasets": [
+    "公共施設一覧",
+    "文化財一覧",
+    "指定緊急避難場所一覧",
+    "地域・年齢別人口",
+    "子育て施設一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "AED設置箇所一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧",
+    "観光施設一覧",
+    "イベント一覧",
+    "公衆トイレ一覧",
+    "消防水利施設一覧",
+    "食品等営業許可・届出一覧",
+    "学校給食献立情報"
+   ]
+  },
+  "名称_英語": {
+   "en": "nameEn",
+   "datasets": [
+    "文化財一覧",
+    "公衆無線LANアクセスポイント一覧",
+    "観光施設一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "文化財分類": {
+   "en": "culturalPropertyClassification",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "種類": {
+   "en": "culturalPropertyType",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "場所名称": {
+   "en": "locationName",
+   "datasets": [
+    "文化財一覧",
+    "イベント一覧"
+   ]
+  },
+  "員数（数）": {
+   "en": "numberOfCulturalProperty",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "員数（単位）": {
+   "en": "unitOfCulturalProperty",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "所有者等": {
+   "en": "tradeName",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "文化財指定日": {
+   "en": "designatedDate",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "利用可能日時特記事項": {
+   "en": "dateTimeRemarks",
+   "datasets": [
+    "文化財一覧",
+    "子育て施設一覧",
+    "AED設置箇所一覧",
+    "観光施設一覧"
+   ]
+  },
+  "概要": {
+   "en": "abstract",
+   "datasets": [
+    "文化財一覧",
+    "イベント一覧"
+   ]
+  },
+  "概要_英語": {
+   "en": "abstractEn",
+   "datasets": [
+    "文化財一覧"
+   ]
+  },
+  "説明_英語": {
+   "en": "descriptionEn",
+   "datasets": [
+    "文化財一覧",
+    "観光施設一覧"
+   ]
+  },
+  "標高": {
+   "en": "height",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "市区町村コード": {
+   "en": "cityCode",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_洪水": {
+   "en": "typeOfDisasterFlood",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_崖崩れ、土石流及び地滑り": {
+   "en": "typeOfDisasterLandslide",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_高潮": {
+   "en": "typeOfDisasterStormSurge",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_地震": {
+   "en": "typeOfDisasterEarthquake",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_津波": {
+   "en": "typeOfDisasterTsunami",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_大規模な火事": {
+   "en": "typeOfDisasterGreatFire",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_内水氾濫": {
+   "en": "typeOfDisasterInlandFlood",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "災害種別_火山現象": {
+   "en": "typeOfDisasterEruption",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "指定避難所との重複": {
+   "en": "alsoForShelter",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "想定収容人数": {
+   "en": "maxCapacity",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "対象となる町会・自治会": {
+   "en": "receptionTargetLocalCommunity",
+   "datasets": [
+    "指定緊急避難場所一覧"
+   ]
+  },
+  "地域コード": {
+   "en": "areaCode",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "調査年月日": {
+   "en": "dateOfSurvey",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "地域名": {
+   "en": "areaName",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "総人口": {
+   "en": "totalPopulation",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "男性": {
+   "en": "male",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "女性": {
+   "en": "female",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "世帯数": {
+   "en": "numberOfHousehold",
+   "datasets": [
+    "地域・年齢別人口"
+   ]
+  },
+  "種別": {
+   "en": "type",
+   "datasets": [
+    "子育て施設一覧",
+    "消防水利施設一覧"
+   ]
+  },
+  "アクセス方法": {
+   "en": "accessMethod",
+   "datasets": [
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "駐車場情報": {
+   "en": "parkingInformation",
+   "datasets": [
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "FAX番号": {
+   "en": "contactPointFaxNumber",
+   "datasets": [
+    "子育て施設一覧",
+    "介護サービス事業所一覧",
+    "医療機関一覧"
+   ]
+  },
+  "認可等年月日": {
+   "en": "approvalDate",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "収容定員": {
+   "en": "maxCapacity",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "受入年齢": {
+   "en": "minAge",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "一時預かりの有無": {
+   "en": "temporaryChildCare",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "子供預かり料金種別": {
+   "en": "childCareType",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "子供預かり料金": {
+   "en": "childCareFee",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "子供預かり料金備考": {
+   "en": "childCareFeeRemarks",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "子供預かり開所時間": {
+   "en": "childCareOpeningHours",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "子供預かり閉所時間": {
+   "en": "childCareClosingHours",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "病児保育の有無": {
+   "en": "childCareSickChildren",
+   "datasets": [
+    "子育て施設一覧"
+   ]
+  },
+  "授乳室": {
+   "en": "nursery",
+   "datasets": [
+    "子育て施設一覧",
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "データセット_ID": {
+   "en": "datasetID",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_タイトル": {
+   "en": "datasetTitle",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_サブタイトル": {
+   "en": "datasetSubtitle",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_概要": {
+   "en": "overview",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_キーワード": {
+   "en": "keyword",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_分類": {
+   "en": "theme",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_ユニバーサルメニュー": {
+   "en": "universalMenu",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_公開日": {
+   "en": "created",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_最終更新日": {
+   "en": "lastUpdated",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_バージョン": {
+   "en": "version",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_言語": {
+   "en": "datasetLanguage",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_URL": {
+   "en": "datasetURL",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_更新頻度": {
+   "en": "accrualPeriodicity",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_準拠する標準": {
+   "en": "standard",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_関連ドキュメント": {
+   "en": "relatedURL",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_来歴情報": {
+   "en": "wasGeneratedBy",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_対象地域": {
+   "en": "spatial",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_対象期間": {
+   "en": "temporal",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_作成者": {
+   "en": "creator",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_連絡先名称": {
+   "en": "contactPointName",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_連絡先メールアドレス": {
+   "en": "contactPointEmailAddress",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_連絡先電話番号": {
+   "en": "contactPointPhoneNumber",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_連絡先内線番号": {
+   "en": "contactPointExtension",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_連絡先FormURL": {
+   "en": "contactPointFormURL",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_連絡先備考（その他、SNSなど）": {
+   "en": "contactPointRemarks",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "データセット_備考": {
+   "en": "remarks",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_ID": {
+   "en": "resourceID",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_タイトル": {
+   "en": "title",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_アクセスURL": {
+   "en": "accessURL",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_ダウンロードURL": {
+   "en": "downloadURL",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_説明": {
+   "en": "description",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル形式": {
+   "en": "format",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_ライセンス": {
+   "en": "license",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_ステータス": {
+   "en": "status",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_サイズ": {
+   "en": "byteSize",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_公開日": {
+   "en": "issued",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_最終更新日": {
+   "en": "modified",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_利用規約": {
+   "en": "rights",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_関連ドキュメント": {
+   "en": "landingPage",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_言語": {
+   "en": "language",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_準拠する標準": {
+   "en": "conformsTo",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_API対応有無": {
+   "en": "apiAvailability",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "ファイル_著作権表記": {
+   "en": "copyright",
+   "datasets": [
+    "オープンデータ一覧"
+   ]
+  },
+  "設置者": {
+   "en": "operator",
+   "datasets": [
+    "公衆無線LANアクセスポイント一覧"
+   ]
+  },
+  "SSID": {
+   "en": "ssid",
+   "datasets": [
+    "公衆無線LANアクセスポイント一覧"
+   ]
+  },
+  "提供エリア": {
+   "en": "area",
+   "datasets": [
+    "公衆無線LANアクセスポイント一覧"
+   ]
+  },
+  "設置位置": {
+   "en": "installationLocation",
+   "datasets": [
+    "AED設置箇所一覧",
+    "公衆トイレ一覧"
+   ]
+  },
+  "小児対応設備の有無": {
+   "en": "pediatricSupport",
+   "datasets": [
+    "AED設置箇所一覧"
+   ]
+  },
+  "画像1": {
+   "en": "pictureUrl1",
+   "datasets": [
+    "AED設置箇所一覧"
+   ]
+  },
+  "画像1_ライセンス": {
+   "en": "pictureLisence1",
+   "datasets": [
+    "AED設置箇所一覧"
+   ]
+  },
+  "画像2": {
+   "en": "pictureUrl2",
+   "datasets": [
+    "AED設置箇所一覧"
+   ]
+  },
+  "画像2_ライセンス": {
+   "en": "pictureLisence2",
+   "datasets": [
+    "AED設置箇所一覧"
+   ]
+  },
+  "外部利用不可": {
+   "en": "notForPublic",
+   "datasets": [
+    "AED設置箇所一覧"
+   ]
+  },
+  "介護サービス事業所名称": {
+   "en": "name",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "介護サービス事業所名称_カナ": {
+   "en": "nameKana",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "介護サービス事業所名称_英字": {
+   "en": "nameEn",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "実施サービス": {
+   "en": "service",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "法人の名称": {
+   "en": "legalEntityName",
+   "datasets": [
+    "介護サービス事業所一覧",
+    "医療機関一覧"
+   ]
+  },
+  "事業所番号": {
+   "en": "officeNumber",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "利用可能曜日特記事項": {
+   "en": "serviceDayRemarks",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "定員": {
+   "en": "maxCapacity",
+   "datasets": [
+    "介護サービス事業所一覧"
+   ]
+  },
+  "医療機関の種類": {
+   "en": "medicalType",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "医療機関コード": {
+   "en": "medicalCode",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "診療曜日": {
+   "en": "serviceDay",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "診療開始時間": {
+   "en": "startTime",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "診療終了時間": {
+   "en": "endTime",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "診療日時特記事項": {
+   "en": "dateTimeRemarks",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "時間外における対応": {
+   "en": "afterHoursCare",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "診療科目": {
+   "en": "medicalSpecialities",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "病床数": {
+   "en": "numberOfBeds",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "災害拠点分類": {
+   "en": "disasterClassification",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "状況": {
+   "en": "status",
+   "datasets": [
+    "医療機関一覧"
+   ]
+  },
+  "料金(基本)": {
+   "en": "fee",
+   "datasets": [
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "料金(詳細)": {
+   "en": "feeRemarks",
+   "datasets": [
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "連絡先名称": {
+   "en": "contactPointName",
+   "datasets": [
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "連絡先電話番号": {
+   "en": "contactPointPhoneNumber",
+   "datasets": [
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "連絡先内線番号": {
+   "en": "contactPointExtension",
+   "datasets": [
+    "観光施設一覧",
+    "イベント一覧"
+   ]
+  },
+  "イベント名": {
+   "en": "eventName",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "言語コード": {
+   "en": "languageCode",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "イベント通称": {
+   "en": "eventAlternateName",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "サブタイトル": {
+   "en": "subTitle",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "イベント名_カナ": {
+   "en": "eventNameKana",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "イベント名_英語": {
+   "en": "eventNameEn",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "コンテンツURL": {
+   "en": "contentsUrl",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "状態": {
+   "en": "status",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "キーワード": {
+   "en": "keyword",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "タグ": {
+   "en": "tags",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "対象となる産業": {
+   "en": "targetIndustries",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "開催パターン": {
+   "en": "holdingPattern",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "開始日": {
+   "en": "startDate",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "終了日": {
+   "en": "endDate",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "開始日時特記事項": {
+   "en": "startDateTimeRemarks",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "所要時間": {
+   "en": "timeRequired",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "掲載開始日": {
+   "en": "publicationStartDate",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "掲載終了日": {
+   "en": "publicationEndDate",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "サブイベント": {
+   "en": "subEvent",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "イベント種類": {
+   "en": "eventType",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "主催者": {
+   "en": "organizer",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "共催団体": {
+   "en": "cosponsor",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "関連組織": {
+   "en": "associatedOrganization",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "対象者": {
+   "en": "targetPersons",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "対象者備考": {
+   "en": "targetRemarks",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "集合（受付）場所": {
+   "en": "location",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "駐車場料金": {
+   "en": "parkingFee",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "駐輪場情報": {
+   "en": "bicycleParkingInformation",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "Web開催": {
+   "en": "webinar",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "Web開催URL": {
+   "en": "webinarUrl",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "ツール・環境": {
+   "en": "toolsAndEnvironment",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "定員備考": {
+   "en": "capacityRemarks",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "料金種別": {
+   "en": "feeType",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "決済種別": {
+   "en": "paymentType",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "外国語対応": {
+   "en": "foreignLanguageSupport",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "外国語対応備考": {
+   "en": "foreignLanguageSupportRemarks",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "開催条件": {
+   "en": "holdingConditions",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "参加申込終了日": {
+   "en": "applicationDeadlineDate",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "参加申込終了時間": {
+   "en": "applicationDeadlineTime",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "参加申込方法": {
+   "en": "applicationMethod",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "申込開始日": {
+   "en": "applicationStartDate",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "申込開始時刻": {
+   "en": "applicationStartTime",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "申込URL": {
+   "en": "applicationUrl",
+   "datasets": [
+    "イベント一覧"
+   ]
+  },
+  "男性トイレ総数": {
+   "en": "totalMaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "男性トイレ数（小便器）": {
+   "en": "urinalMaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "男性トイレ数（和式）": {
+   "en": "japaneseStyleMaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "男性トイレ数（洋式）": {
+   "en": "westernStyleMaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "女性トイレ総数": {
+   "en": "totalFemaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "女性トイレ数（和式）": {
+   "en": "urinalFemaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "女性トイレ数（洋式）": {
+   "en": "japaneseStyleFemaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "男女共用トイレ総数": {
+   "en": "westernStyleFemaleToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "男女共用トイレ数（和式）": {
+   "en": "japaneseStyleUnisexToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "男女共用トイレ数（洋式）": {
+   "en": "westernStyleUnisexToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "バリアフリートイレ数": {
+   "en": "numberOfmMultipurposeToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "車椅子使用者用トイレ有無": {
+   "en": "multipurposeToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "乳幼児用設備設置トイレ有無": {
+   "en": "babyCareToilet",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "オストメイト設置トイレ有無": {
+   "en": "toiletForOstomates",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "利用開始時間": {
+   "en": "startTime",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "利用終了時間": {
+   "en": "endTime",
+   "datasets": [
+    "公衆トイレ一覧"
+   ]
+  },
+  "口径": {
+   "en": "hydrantDiameter",
+   "datasets": [
+    "消防水利施設一覧"
+   ]
+  },
+  "施設名称": {
+   "en": "name",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設名称_カナ": {
+   "en": "nameKana",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設名称_英字": {
+   "en": "nameEn",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "営業の種類": {
+   "en": "category",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "業態": {
+   "en": "categoryDetail",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設所在地_都道府県": {
+   "en": "prefecture",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設所在地_市区町村": {
+   "en": "city",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設所在地_町字": {
+   "en": "streetAddress",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設所在地_番地以下": {
+   "en": "cityBlock",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設方書": {
+   "en": "buildingNameEtc",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "施設電話番号": {
+   "en": "contactPointPhoneNumber",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "法人名": {
+   "en": "legalEntityName",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "許可番号": {
+   "en": "permitNumber",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "初回許可年月日": {
+   "en": "initialPermitDate",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "許可年月日": {
+   "en": "permitDate",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "許可開始日": {
+   "en": "permitStartDate",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "許可満了日": {
+   "en": "permitEndDate",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "廃業年月日": {
+   "en": "closureDate",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "申請区分": {
+   "en": "applicationType",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "許可条件": {
+   "en": "permitConditions",
+   "datasets": [
+    "食品等営業許可・届出一覧"
+   ]
+  },
+  "情報の管理主体_法人番号": {
+   "en": "legalEntityNumber",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "情報の管理主体_全国地方公共団体コード": {
+   "en": "localGovernmentCode",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "学校給食献立情報",
+    "小中学校通学区域情報メタデータ",
+    "小中学校通学区域情報"
+   ]
+  },
+  "情報の管理主体_名称": {
+   "en": "localGovernmentName",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "問い合わせ先_名称": {
+   "en": "contactPointName",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "問い合わせ先_電話番号": {
+   "en": "contactPointPhoneNumber",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "問い合わせ先_電話番号_内線番号": {
+   "en": "contactPointExtension",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "問い合わせ先_メールアドレス": {
+   "en": "contactPointEmailAddress",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "問い合わせ先_webフォーム": {
+   "en": "contactPointFormUrl",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "連絡先住所": {
+   "en": "contactPointAddress",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "データタイトル": {
+   "en": "title",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "公開日": {
+   "en": "releaseDate",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "最終更新日": {
+   "en": "lastUpdated",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "取扱の注意点": {
+   "en": "remarks",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "文字コード": {
+   "en": "encoding",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "ライセンス": {
+   "en": "license",
+   "datasets": [
+    "学校給食献立情報メタデータ",
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "学校ID": {
+   "en": "schoolId",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校コード": {
+   "en": "schoolCode",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校所在地_都道府県名": {
+   "en": "prefecture",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校所在地_郡名": {
+   "en": "county",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校所在地_市区町村名": {
+   "en": "city",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校所在地_行政区名": {
+   "en": "ward",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校所在地_全国地方公共団体コード": {
+   "en": "locatedLocalGovernmentCode",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校名称": {
+   "en": "name",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "学校名称_カナ": {
+   "en": "nameKana",
+   "datasets": [
+    "学校給食献立情報",
+    "小中学校通学区域情報"
+   ]
+  },
+  "対象学年": {
+   "en": "grade",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "レコードID": {
+   "en": "recordId",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "提供年月日": {
+   "en": "date",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "献立ID": {
+   "en": "menuId",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "料理ID": {
+   "en": "dishId",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "料理名称": {
+   "en": "dishName",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "同一料理内通し番号": {
+   "en": "sequentialNumber",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食品ID": {
+   "en": "foodId",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食品名称（成分表）": {
+   "en": "foodName",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食品名称（独自）": {
+   "en": "customFoodName",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食品群（6群）": {
+   "en": "foodGroup3",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食品群（3群）": {
+   "en": "foodGroup6",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "分量": {
+   "en": "quantitiy",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "エネルギー": {
+   "en": "energy",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "たんぱく質": {
+   "en": "protein",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "たんぱく質エネルギー比": {
+   "en": "proteinEnergyRatio",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "脂質": {
+   "en": "fat",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "脂質エネルギー比": {
+   "en": "fatEnergyRatio",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食塩相当量": {
+   "en": "saltEquvalent",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "カルシウム": {
+   "en": "calcium",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "マグネシウム": {
+   "en": "magnesium",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "鉄": {
+   "en": "iron",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "ビタミンB1": {
+   "en": "vitaminB1",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "ビタミンB2": {
+   "en": "vitaminB2",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "ビタミンC": {
+   "en": "vitaminC",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "食物繊維": {
+   "en": "dietaryFiber",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "亜鉛": {
+   "en": "zinc",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "炭水化物": {
+   "en": "carbohydrates",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "糖質量": {
+   "en": "sugarContent",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "アレルゲン情報公開・非公開": {
+   "en": "openAlergenInformation",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "アレルゲン品目": {
+   "en": "alergenItem",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "調理方法（料理単位）": {
+   "en": "cookingMethodDish",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "調理方法（食材単位）": {
+   "en": "cookingMethodFood",
+   "datasets": [
+    "学校給食献立情報"
+   ]
+  },
+  "座標参照系": {
+   "en": "coordinateReferenceSystem",
+   "datasets": [
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "参照図": {
+   "en": "source",
+   "datasets": [
+    "小中学校通学区域情報メタデータ"
+   ]
+  },
+  "行政サービス拠点種別": {
+   "en": "poiCode",
+   "datasets": [
+    "小中学校通学区域情報"
+   ]
+  },
+  "通学区域_登録年月日": {
+   "en": "schoolZoneRegistrationDate",
+   "datasets": [
+    "小中学校通学区域情報"
+   ]
+  },
+  "通学区域_廃止日": {
+   "en": "schoolZoneAbolitionDate",
+   "datasets": [
+    "小中学校通学区域情報"
+   ]
+  },
+  "通学区域の住所": {
+   "en": "schoolZoneAddress",
+   "datasets": [
+    "小中学校通学区域情報"
+   ]
+  },
+  "特記事項": {
+   "en": "remarks",
+   "datasets": [
+    "小中学校通学区域情報"
+   ]
+  },
+  "ポリゴン_ファイル名": {
+   "en": "polygon",
+   "datasets": [
+    "小中学校通学区域情報"
+   ]
+  }
+ }
+}

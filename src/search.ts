@@ -1,5 +1,15 @@
 // 検索・絞り込み（GET /datasets の q など、GET /datasets/{id}/records の q / filter / min / max）
-import type { Column, Rec } from "./types.ts";
+import type { Column, ColumnType, Rec } from "./types.ts";
+
+/** JSON 上の値が数値になる型 */
+export const isNumeric = (t: ColumnType) => t === "number" || t === "integer" || t === "year";
+/** 文字列のまま大小を比べられる型（ISO 形式なので辞書順＝時間順）と、min / max に渡す値の形 */
+export const ORDERED: Partial<Record<ColumnType, { re: RegExp; example: string }>> = {
+  date: { re: /^\d{4}-\d{2}-\d{2}$/, example: "2026-04-01" },
+  yearmonth: { re: /^\d{4}-\d{2}$/, example: "2026-04" },
+  time: { re: /^\d{2}:\d{2}(:\d{2})?$/, example: "09:30" },
+  datetime: { re: /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?/, example: "2026-04-01T09:30:00+09:00" },
+};
 
 /** 比較用の正規化: 全角半角（NFKC）、大文字小文字、カタカナ→ひらがな */
 export const norm = (s: string) =>
@@ -23,8 +33,8 @@ export function unknownParams(url: string, allowed: string[], bracketed: string[
 type Cond = {
   col: Column;
   eq?: (string | number)[];
-  min?: number;
-  max?: number;
+  min?: number | string;
+  max?: number | string;
 };
 export type RecordFilter = { q: string[]; conds: Cond[] };
 
@@ -46,14 +56,18 @@ export function parseRecordFilter(url: string, q: string | undefined, columns: C
     const cond = conds.get(col.name) ?? { col };
     conds.set(col.name, cond);
     const n = Number(value);
-    if (col.type === "number" && (value.trim() === "" || !Number.isFinite(n))) {
-      errors.push(`${key}: 列「${col.name}」は数値の列なので数値を指定してください（値: ${value}）`);
+    const numeric = isNumeric(col.type);
+    if (numeric && (value.trim() === "" || !Number.isFinite(n))) {
+      errors.push(`${key}: 列「${col.name}」は数値の列（${col.type}）なので数値を指定してください（値: ${value}）`);
       continue;
     }
-    if (op === "filter") (cond.eq ??= []).push(col.type === "number" ? n : norm(value));
-    else if (col.type !== "number")
-      errors.push(`${key}: min / max は数値の列だけに使えます（列「${col.name}」は文字列）。文字列は filter[列名] か q を使ってください`);
-    else cond[op as "min" | "max"] = n;
+    if (op === "filter") (cond.eq ??= []).push(numeric ? n : norm(value));
+    else if (numeric) cond[op as "min" | "max"] = n;
+    else if (ORDERED[col.type]) {
+      const o = ORDERED[col.type]!;
+      if (o.re.test(value)) cond[op as "min" | "max"] = value;
+      else errors.push(`${key}: 列「${col.name}」は ${col.type} 型なので ${o.example} の形で指定してください（値: ${value}）`);
+    } else errors.push(`${key}: min / max は数値・日付・時刻の列だけに使えます（列「${col.name}」は文字列）。文字列は filter[列名] か q を使ってください`);
   }
   return errors.length ? errors.join("; ") : { q: terms(q), conds: [...conds.values()] };
 }
@@ -65,7 +79,7 @@ export function applyRecordFilter(records: Rec[], f: RecordFilter): Rec[] {
       const v = r[col.name];
       if (eq && !eq.includes(typeof v === "string" ? norm(v) : (v as number))) return false;
       if (min !== undefined || max !== undefined) {
-        if (typeof v !== "number") return false; // null（と数値でない値）は範囲の対象外
+        if (v === null || v === undefined || typeof v !== typeof (min ?? max)) return false; // null（と型の違う値）は範囲の対象外
         if (min !== undefined && v < min) return false;
         if (max !== undefined && v > max) return false;
       }
@@ -88,7 +102,11 @@ export function conditionKey(url: string) {
     .join("&");
 }
 
-const b64url = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64url = (s: string) =>
+  btoa(String.fromCharCode(...new TextEncoder().encode(s)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 const unb64url = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (ch) => ch.charCodeAt(0)));
 
 /** cursor は「どこまで読んだか（offset）」と「どの条件か」を詰めた不透明な文字列。サーバーに状態は持たない */
@@ -97,7 +115,8 @@ export function decodeCursor(cursor: string, key: string): number | string {
   try {
     const { o, k } = JSON.parse(unb64url(cursor));
     if (!Number.isInteger(o) || o < 0) throw new Error();
-    if (k !== key) return "cursor: 別の絞り込み条件で発行された cursor です。前の応答と同じ q / filter / min / max を付けるか、links.next の URL をそのまま使ってください";
+    if (k !== key)
+      return "cursor: 別の絞り込み条件で発行された cursor です。前の応答と同じ q / filter / min / max を付けるか、links.next の URL をそのまま使ってください";
     return o;
   } catch {
     return "cursor: 不正な値です。前の応答の meta.nextCursor か links.next の URL をそのまま使ってください";
@@ -112,7 +131,10 @@ export function parseFields(url: string, columns: Column[]): Column[] | null | s
   const byNorm = new Map(columns.map((c) => [norm(c.name), c]));
   const picked: Column[] = [];
   const missing: string[] = [];
-  for (const name of raw.flatMap((v) => v.split(",")).map((s) => s.trim()).filter(Boolean)) {
+  for (const name of raw
+    .flatMap((v) => v.split(","))
+    .map((s) => s.trim())
+    .filter(Boolean)) {
     const col = byName.get(name) ?? byNorm.get(norm(name));
     if (!col) missing.push(name);
     else if (!picked.includes(col)) picked.push(col);
@@ -133,16 +155,15 @@ export function refineHints(records: Rec[], columns: Column[]) {
       if (v !== null && v !== undefined && !examples.includes(v)) examples.push(v);
       if (examples.length >= 3) break;
     }
-    if (col.type !== "number") return { name: col.name, type: col.type, examples };
-    let min = Infinity;
-    let max = -Infinity;
+    if (!isNumeric(col.type) && !ORDERED[col.type]) return { name: col.name, type: col.type, examples };
+    let min: number | string | undefined;
+    let max: number | string | undefined;
     for (const r of records) {
       const v = r[col.name];
-      if (typeof v === "number") {
-        if (v < min) min = v;
-        if (v > max) max = v;
-      }
+      if (v === null || v === undefined) continue;
+      if (min === undefined || v < min) min = v;
+      if (max === undefined || v > max) max = v;
     }
-    return { name: col.name, type: col.type, examples, ...(min <= max ? { min, max } : {}) };
+    return { name: col.name, type: col.type, examples, ...(min !== undefined ? { min, max } : {}) };
   });
 }
