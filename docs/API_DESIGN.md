@@ -27,6 +27,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | `GET /errors`                                        | エラーの code の一覧（problem+json の `type` の参照先）                                                                                        |
 | `GET /datasets/:id`                                  | 詳細（説明、元ファイル、列定義、出典、ライセンス）                                                                                             |
 | `GET /datasets/:id/records?limit=50`                 | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
+| `GET /datasets/:id/aggregate?groupBy=&metrics=`      | 集計（グループごとの count・sum・avg・min・max・distinct）。絞り込みは records と同じ。下の「集計」                                           |
 | `GET /openapi.json`                                  | OpenAPI 3.1                                                                                                                                    |
 | `GET /llms.txt`                                      | LLM 向けの短い案内（概要・使い方・主要リンク。詳しくは OpenAPI）                                                                               |
 | `POST /mcp`                                          | MCP サーバー（Streamable HTTP、状態なし）。下の「MCP」                                                                                         |
@@ -67,6 +68,18 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 これらは `npm run index`（取得なし）か `npm run data` で `data/records-index.json` に反映する。
 
+## 集計
+
+`GET /datasets/{id}/aggregate` は全件をサーバーで集計する（エージェントがページ送りで全部取って数えなくてよい）。
+
+- `groupBy=列,列`（3 つまで）。省くと全体で 1 行。`groupBy=列` だけなら、その列の値ごとの件数（`filter` に使える値の一覧）
+- `metrics=count,sum:列,avg:列,min:列,max:列,distinct:列`（10 個まで、既定 `count`）。sum / avg は数値の列、min / max は数値・日付・時刻の列。null は対象外（count は行数）。avg・sum は 1e-9 で丸める
+- `data` の各行のキーは groupBy の列名と metrics の名前（`{"年齢": "0歳", "count": 8, "sum:総数": 10207}`）
+- `sort=-sum:総数`（groupBy の列か metrics の名前。`-` で降順、null は最後）。省略時はグループが最初に現れた順
+- `limit`（既定 100、最大 1000）・`offset` と `meta.nextOffset` / `links.next`。`meta.totalRecords`（絞り込み後）・`meta.totalGroups`
+- 絞り込み（`q` / `filter[列名]` / `min[列名]` / `max[列名]`）は records と同じで、集計の前にかかる
+- 誤りは records と同じ problem+json（列名の候補、文字列の列に sum なら使える `sum:列` を validValues に）
+
 ## MCP
 
 `/mcp` は MCP（Model Context Protocol）の Streamable HTTP エンドポイント。Cloudflare Agents SDK の `createMcpHandler`（`agents/mcp/server`）で、リクエストごとにサーバーを作る（セッション・Durable Objects なし）。旧来のクライアント（initialize から始めるもの）も受ける。`GET /mcp` は 405。
@@ -78,6 +91,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | `search_datasets`  | `GET /datasets`（既定 `status=served`） | id・データ名・分類・status・件数・時点だけ（ライセンス・リンクは省く）                        |
 | `describe_dataset` | `GET /datasets/{id}`                    | 説明・列定義（columns）・ライセンス・出典表記の文                                             |
 | `query_records`    | `GET /datasets/{id}/records`            | レコード・件数・`nextCursor`・（1 ページ目で続きがあれば）hints・出典表記。`limit` は最大 200 |
+| `aggregate_records` | `GET /datasets/{id}/aggregate`         | グループごとの集計・グループ数・`nextOffset`・出典表記。`limit` は最大 200（既定 50）        |
 
 - `filter` / `min` / `max` は `{列名: 値}` の形（`filter` は配列で OR）。REST の `filter[列名]` などに変える
 - 誤りは `isError: true` で、problem+json から `type`・`instance`・`example`（REST の URL）を除いたもの（`code`・`detail`・`errors[]`・`didYouMean`・`validValues`）を `error` に入れて返す

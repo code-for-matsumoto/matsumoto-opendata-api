@@ -50,6 +50,9 @@ describe("OpenAPI と実装の一致", () => {
     await check("getDataset", "/datasets/nenreibetsu-danjobetsu?fields=x", 400);
     await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?limit=abc", 400);
     await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?fields=x", 400);
+    await check("aggregate", "/datasets/nenreibetsu-danjobetsu/aggregate?groupBy=%E5%B9%B4%E9%BD%A2&metrics=count,sum:%E7%B7%8F%E6%95%B0&limit=2", 200);
+    await check("aggregate", "/datasets/nenreibetsu-danjobetsu/aggregate?groupBy=x", 400);
+    await check("aggregate", "/datasets/nope/aggregate", 404);
   });
 
   it("OpenAPI に載っていないルートが無い・全操作に operationId / summary / tags がある", async () => {
