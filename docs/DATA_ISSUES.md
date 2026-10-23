@@ -1,0 +1,64 @@
+# 元データの不備・表記ゆれ・改善したい点
+
+市の公開データについて気づいたことを書きためる場所。データを直す前に、まずここに事実と根拠を残す。
+
+- 書き方: 1件1行。**id**（全体に関わるものは「全体」）、**事実**、**根拠**（URL・行・列など、確かめ直せるもの）、**提案**、**対応**
+- 対応の区分: **市へ**（公開元で直してもらうのがよい。伝えるかは原さんが判断）／**API側**（このリポジトリで直せる。直したら PR を書き添える）／**記録のみ**（いまは何もしない）
+- 候補は `npm run scan [-- <id>...]`（`scripts/scan-records.ts`、`data/records` を読むだけ）で拾える。出力は目で確かめてから書く
+- 片付いたら行を消さず、対応欄に「済: PR #…」と書く
+
+## ライセンス・出典の表記
+
+原さんの判断（2026-10-24、Issue #6）: 市オープンデータサイトの「CC-BY4.0」を根拠に全件 CC BY 4.0 として扱う。下の表記ゆれは市に確認しない。
+
+| id | 事実 | 根拠 | 提案 | 対応 |
+|---|---|---|---|---|
+| 全体（LinkData） | ファイルの見出しのライセンスが「CC BY 3.0」 | LinkData の各ファイル（例 https://linkdata.org/work/rdf1s10410i ）。市サイト https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html は CC-BY4.0 | 市サイトの表記に揃えてもらう | 記録のみ（#6） |
+| 全体（デジタルまっぷ） | 利用規約は CC BY 4.0 だが、著作物について CC BY 2.1 JP に触れる条項がある | 松本デジタルまっぷの利用規約 | 同上 | 記録のみ（#6） |
+| 全体（LinkData 一覧） | 古い年のファイル 2 件が「PD」表記 | LinkData の公式一覧 https://linkdata.org/download/rdf1s9163i/link/matsumoto_opendata_list_linkdata.txt の「ライセンス」列 | 同上 | 記録のみ（#6） |
+| `kanko-riyosha-nenbetsu` ほか観光 | オープンデータ一覧の担当課「観光プロモーション課」・「延利用客数」と、ページ上の「観光ブランド課」・「延利用者数」が食い違う | https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html 、catalog の notes | 一覧を現行の課名・用語に揃えてもらう。API はページ上の表記（延利用者数）を使っている | 市へ（#6） |
+
+## 更新の検出
+
+| id | 事実 | 根拠 | 提案 | 対応 |
+|---|---|---|---|---|
+| 全体（デジタルまっぷ） | CSV が毎日書き出し直され、中身が同じでも `Last-Modified` と一覧の更新日（`updatedAt`）が毎日変わる | `npm run check` の記録 [checks/2026-10-24.md](checks/2026-10-24.md)（30件が内容同じで日付だけ新しい） | 更新の判定は日付でなく中身の照合（`npm run check`）で行う。`npm run catalog` の updatedAt だけの差分はコミットしない | API側（運用で対処済み） |
+| 全体（LinkData） | ダウンロード URL が `Last-Modified` を返さない | `curl -I https://linkdata.org/download/rdf1s8757i/link/matsumoto_barber.txt` | 更新は一覧の「最終更新日」と中身の照合で判断する | 記録のみ |
+| `shimin-katsudo-dantai` | ページの「更新日」は 2026-10-14 のままだが、サーバーの `Last-Modified` は 2026-10-24 01:03 JST | https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html | `updatedAt` はページの表記のまま。中身の照合で判断 | 記録のみ |
+| `opendata-list-matsumoto-city-digital-map` | 「登録日」「最終更新日」列が全件空 | `npm run scan -- opendata-list-matsumoto-city-digital-map` | 埋めてもらえると更新の検出に使える | 市へ |
+
+## 一覧（データの目録）の誤り
+
+| id | 事実 | 根拠 | 提案 | 対応 |
+|---|---|---|---|---|
+| `opendata-list-matsumoto-city-digital-map` | 「消火栓」（opendata_250）の URL が `lid=123`（別レイヤー）を指している | 同データの 消火栓 の行。正しくは https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=250&mids=9 | URL の修正 | 市へ（#8） |
+| `opendata-list-matsumoto-city-digital-map` | 「避難場所_地震時」（opendata_68, lid=68）が載っているが、現行のデジタルまっぷの一覧に無い | 同データの行と https://www2.wagmap.jp/matsumoto/OpenData | 一覧から外すか、公開を再開するか | 市へ（#8） |
+| `wagmap-bus-routes` | バス路線（map_8）の一部レイヤーで、一覧上のデータ名と説明（路線）が食い違う | https://www2.wagmap.jp/matsumoto/OpenData?mids=8&pno=1 、`scripts/build-catalog.ts` の bus の処理 | API は1データセットに統合し、行の「バス系統」「分類」を見るよう notes に書いた | API側（済） / 市へ |
+
+## 個別データの中身
+
+| id | 事実 | 根拠 | 提案 | 対応 |
+|---|---|---|---|---|
+| `haikibutsu-shobun` `haikibutsu-unpan` `tokubetsu-haikibutsu-unpan` `tokubetsu-haikibutsu-shobun` | 「許可番号」が Excel の指数表記（`1.3620005407E10`）になっていて、許可番号として読めない（本来は 11 桁の番号） | 各元ファイル（https://linkdata.org/work/rdf1s9890i ）の許可番号列。124 件 | 市に文字列で出し直してもらう。API で `13620005407` に戻すのは桁落ちの恐れがあるので、やるなら元の桁数を確かめてから | 市へ |
+| `tokubetsu-haikibutsu-unpan` | 列名が「許可番号,」（末尾にカンマ）。「積替え保管あり　許可品目の限定あり」が2回あり、2つ目は「なし」の誤りとみられる（API では `_2` を付けて区別） | 元ファイルの #property 行 | 列名の修正 | 市へ |
+| `haikibutsu-*` | 「許可品目(…)」の 0/1 列が文字列型（列名の「許可」で数値化を止めている） | `scripts/lib.ts` の `KEEP_STRING`。`npm run scan` | `KEEP_STRING` の「許可」を「許可番号」などに絞る（型が変わるので利用者への影響に注意） | API側 |
+| `haikibutsu-shobun` `tokubetsu-haikibutsu-shobun` `public-facility` `river-suishitsu` `wagmap-1106` `wagmap-223` `wagmap-25` | 完全に同じ行が重複（11 / 2 / 227 / 60 / 2 / 2 / 1 件） | `npm run scan` | 元データの重複か、区別する列が抜けているかを市に確認。API は元のまま | 市へ |
+| `cashless-public-list` | 列名が「施設名,」（末尾にカンマ）、「備考」が全件空 | 元ファイルの #property 行 | 列名の修正 | 市へ |
+| `nouchi-tenyo` | 「道路敷地面積(㎡)」が3回ある（API では `_2` `_3`）。区分の見出しが抜けているとみられる | 元ファイルの #property 行 | 列名の修正 | 市へ |
+| `wagmap-66` `wagmap-67` `wagmap-123` `wagmap-261` | 「緯度」「経度」が2組ある（API では2組目に `_2`）。値はほぼ同じ（例 137.959673 と 137.959673000003） | 元 CSV の見出し | 2組目を落とすか市に確認 | API側 / 市へ |
+| `wagmap-66` `wagmap-67` | 列名が途中で切れている（「要援護者優」「想定収容人」）。Shapefile の列名の長さ制限によるとみられる | 元 CSV の見出し | 列名の修正 | 市へ |
+| `wagmap-67` | 「想定収容人」に「10,000 第1～4駐車場合わせて」があり、列全体が文字列型 | 元 CSV | 注記は備考へ | 市へ |
+| `gakkou-souran` `koukou-seitosu` | 統計の「…」（該当なし・秘匿）が数値列に混ざり、列全体が文字列型 | 例: gakkou-souran の短期大学・私立の行 | API で「…」を null にして数値型にする案（加工内容に書く） | API側 |
+| `river-suishitsu` | 「<0.5」「>30」「2.4×10^2」「5.9×１0」（全角混じり）など不等号・指数の文字があり、測定値の列が文字列型。列名「メチレンブル一活性物質」は長音が漢字の「一」 | 元ファイル https://linkdata.org/work/rdf1s8720i | 列名の修正は市へ。値は文字列のまま（意味があるため） | 市へ |
+| `wagmap-251` | 「容量（台帳）」に「不明」が4件、「水利管理番号」に全角・半角の数字が混在 | 元 CSV | 表記の統一 | 市へ |
+| `jinkou-nenreibetsu` | 「年齢」に「不詳」（7件）があり列が文字列型 | 元ファイル | 元の表記のまま。必要なら列の説明に書く | 記録のみ |
+| 全体（LinkData の統計） | 「年次」「年度」が和暦（`H12`、`平成25年度` など）で西暦の列が無い（iryou-*, kogyo, koukou-*, museum-jyoukyo, nouchi-tenyo, noyochi-riyoken, river-suishitsu, tennyu-todoufuken, kenchiku-kensuu, matsumotojou-riyoujoukyou） | `npm run scan` | API で西暦の列を足す案（観光の Excel では済） | API側 |
+| `wagmap-901` | 「住所」が全件空（シェアサイクルステーション） | 元 CSV https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/CSV/opendata_901.csv | 住所を埋めてもらう | 市へ |
+| `wagmap-25` `wagmap-23` `wagmap-26` `wagmap-28` `wagmap-29` `wagmap-250` `wagmap-27` ほか | 全件空の列が多い（wagmap-250 消火栓は 36 列、wagmap-25 は電話番号・利用可能曜日など 8 列） | `npm run scan` | API で全件空の列を落とす案（列が変わるので慎重に） | 記録のみ |
+| `medicalcorporation-clinic` `medicalcorporation-hospital` | 緯度・経度の列（`http://www.w3.org/2003/01/geo/wgs84_pos#lat` など）が全件空で、列名が URI のまま | 元ファイル | 位置を埋めるか列を外してもらう | 市へ |
+| `elementary-and-junior-high-school-district-choukaibetsu` | 「学校ID」「ポリゴン_ファイル名」など 7 列が全件空 | 元ファイル | 記録のみ | 記録のみ |
+| `homevisitmassage` | 「業務の種類」が 17 件空。表記が「あん摩ﾏｯｻｰｼﾞ指圧」（半角カナ）「あん摩マッサ－ジ指圧」（全角ハイフン）「あん摩マッサージ指圧」と揺れ、区切りも「、」「・」が混在。「はり、きゅうきゅう」という誤記らしき値もある | 元ファイル https://linkdata.org/work/rdf1s9152i | 表記の統一を市へ。API は元のまま | 市へ |
+| `homevisitmassage` `medicalcorporation-*` `shimin-katsudo-dantai` ほか | 氏名が「姓　名」の全角スペース区切り。施設名・営業者名にも全角スペースが多い（「株式会社　○○」） | `npm run scan` 以前の走査 | 元の表記のまま（検索するときは空白を無視するよう利用者向けに書く案） | 記録のみ |
+| `shimin-katsudo-dantai` | 番号453の住所欄に代表者以外の個人名と役割（「杉浦真理子（副会長・事務局）」）。代表者欄に複数名（「、」「・」区切り、「（共同代表）」）や肩書き（「理事長　」）が混在。市外（長野市・塩尻市・安曇野市・横浜市など）の住所を含む。空欄は代表者 33・〒と住所 74・リンク 104 件。活動分野 5・18・20 の表は 0 件 | https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html 、PR #11 | 住所欄の個人名は市へ伝える候補。API は元の表記のまま（2026-10-24 配信と決定） | 市へ |
+| `ivento-itiran` | 「開催時期」に全角・半角数字や空白の混在（「10月末～  　　11月１０日頃」）、事業名の誤記らしき「Sustianable」 | 元ファイル | 表記の統一 | 市へ |
+| `wagmap-24` `public-facility` | 「①天然芝…、②人口芝」（人工芝の誤記）、時間に「土；日」（全角セミコロン）や「：」が混在 | 元 CSV | 表記の統一 | 市へ |

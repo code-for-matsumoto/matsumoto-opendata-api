@@ -12,6 +12,7 @@
     "catalog": "tsx scripts/build-catalog.ts",
     "data": "tsx scripts/fetch-data.ts",
     "check": "tsx scripts/check-data.ts",
+    "scan": "tsx scripts/scan-records.ts",
     "progress": "tsx scripts/progress.ts"
   },
   "dependencies": {

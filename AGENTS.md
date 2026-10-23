@@ -28,6 +28,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | `npm run catalog` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す |
 | `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る |
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
+| `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
 | `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |
 | `npm test` / `npm run typecheck` / `npm run dev` | 上記 |
 
@@ -41,6 +42,7 @@ scripts/build-catalog.ts 一覧の生成（LinkData 一覧 TSV、デジタルま
 scripts/convert.ts       取得と変換（converter ごとの関数）
 scripts/fetch-data.ts    変換結果を data/records と records-index.json に書く
 scripts/check-data.ts    元データと data/records の照合（docs/DATA_CHECK.md）
+scripts/scan-records.ts  元データの不備の候補を出す（docs/DATA_ISSUES.md）
 scripts/progress.ts      PROGRESS.md 生成
 data/catalog.json        データ一覧（生成物・コミットする）
 data/records/*.json      レコード（生成物・コミットする）。Worker の静的アセットとして同梱
@@ -70,6 +72,7 @@ test/api.test.ts         API テスト
 - **値**: 空欄は `null`。数値列の判定は `scripts/lib.ts` の `toRecords`（コード・番号・電話等は文字列のまま）
 - **日付・時刻**: 取得日は JST の `YYYY-MM-DD`
 - **ドキュメントは日本語**
+- 元データの不備・表記ゆれ・改善したい点に気づいたら [docs/DATA_ISSUES.md](docs/DATA_ISSUES.md) に書く（データを直す前に、事実と根拠を残す）
 - 小さく書く。足す前に削れないか考える。完了と言う前に実データ・実ルートで確かめる
 
 ## ライセンスのルール
