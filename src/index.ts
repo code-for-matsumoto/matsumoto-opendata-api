@@ -20,6 +20,7 @@ import {
   terms,
   unknownParams,
 } from "./search.ts";
+import { ERROR_CODES, isFail, problem, problemResponse, suggest, type ErrorCode, type Issue, type Problem } from "./problem.ts";
 import type { Dataset, RecordsFile, Status } from "./types.ts";
 
 type Env = { ASSETS: Fetcher; PUBLIC_BASE_URL?: string };
@@ -31,32 +32,56 @@ const byId = new Map(catalog.map((d) => [d.id, d]));
 
 const statusOf = (d: Dataset): Status => (index[d.id] ? "served" : d.license.openData ? "pending" : "out_of_scope");
 
-// ---- エラー ----
-/** error.code の一覧。意味と次にすべきことは OpenAPI の Error スキーマに載る */
-export const ERROR_CODES = {
-  invalid_parameter: "400。クエリの値が不正（未知のパラメータ、範囲外、存在しない列名など。message に項目名・理由・使える列名）。値を直して再リクエストする",
-  not_found: "404。そのパス・データセット ID が無い。GET /datasets で ID を確かめる",
-  records_not_available:
-    "404。データセットはあるがレコードを配信していない（status が pending か out_of_scope）。message の理由と出典ページを見て、必要なら公開元から直接取得する",
-  internal_error: "500。サーバー側の不具合。時間をおいて再試行し、続くなら報告する",
-} as const;
-type ErrorCode = keyof typeof ERROR_CODES;
-
-const ErrorSchema = z
+// ---- エラー（RFC 9457 problem+json。中身は src/problem.ts）----
+export { ERROR_CODES };
+const IssueSchema = z
   .object({
-    error: z.object({
-      code: z.enum(Object.keys(ERROR_CODES) as [ErrorCode, ...ErrorCode[]]).openapi({
-        description:
-          "固定のエラーコード。\n" +
-          Object.entries(ERROR_CODES)
-            .map(([k, v]) => `- \`${k}\`: ${v}`)
-            .join("\n"),
-        example: "not_found",
-      }),
-      message: z.string().openapi({ description: "日本語の説明。次に何をすればよいかを含む", example: "そのIDのデータセットはありません" }),
+    parameter: z.string().openapi({ description: "問題のあるパラメータ名（filter[地区]、limit など）", example: "filter[地区]" }),
+    detail: z.string().openapi({
+      description: "日本語の説明と直し方",
+      example: "列「地区」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
     }),
+    didYouMean: z
+      .array(z.string())
+      .optional()
+      .openapi({ description: "近い候補（言い間違い・表記ゆれの可能性）", example: ["地区名"] }),
+    validValues: z
+      .array(z.union([z.string(), z.number()]))
+      .optional()
+      .openapi({ description: "使える値・列名の一覧" }),
   })
-  .openapi("Error", { description: "失敗時は必ずこの形" });
+  .openapi("ProblemIssue", { description: "パラメータごとの問題" });
+const ProblemSchema = z
+  .object({
+    type: z
+      .string()
+      .openapi({ description: "エラーの種類を表す URI（`<ベースURL>/errors#<code>`。GET /errors に一覧）", example: "http://localhost:8787/errors#not_found" }),
+    title: z.string().openapi({ description: "エラーの種類の日本語の短い説明（code ごとに固定）", example: ERROR_CODES.not_found.title }),
+    status: z.number().int().openapi({ description: "HTTP ステータス", example: 404 }),
+    detail: z.string().openapi({ description: "今回のリクエストについての日本語の説明。次に何をすればよいかを含む" }),
+    instance: z.string().openapi({ description: "リクエストのパスとクエリ", example: "/datasets/nenreibetu" }),
+    code: z.enum(Object.keys(ERROR_CODES) as [ErrorCode, ...ErrorCode[]]).openapi({
+      description:
+        "固定のエラーコード（拡張メンバー）。\n" +
+        Object.entries(ERROR_CODES)
+          .map(([k, v]) => `- \`${k}\`（${v.status}）: ${v.title}。${v.action}`)
+          .join("\n"),
+      example: "not_found",
+    }),
+    errors: z.array(IssueSchema).optional().openapi({ description: "パラメータごとの問題（invalid_parameter のとき）" }),
+    didYouMean: z
+      .array(z.string())
+      .optional()
+      .openapi({ description: "近い候補（not_found のときの近いデータセット ID・パス）", example: ["nenreibetsu-danjobetsu"] }),
+    validValues: z
+      .array(z.union([z.string(), z.number()]))
+      .optional()
+      .openapi({ description: "使える値（not_found のときのパスの一覧など）" }),
+    example: z.string().optional().openapi({ description: "正しいリクエストの例（絶対 URL）", example: "http://localhost:8787/datasets?q=nenreibetu" }),
+  })
+  .openapi("Problem", {
+    description: "失敗時は必ずこの形（RFC 9457 application/problem+json）。code で分岐し、errors / didYouMean / validValues / example を見て直す",
+  });
 
 // ---- スキーマ ----
 const LicenseSchema = z
@@ -212,8 +237,6 @@ function detail(d: Dataset, b: string) {
   return { ...rest, ...summary(d, b), columns: m?.columns ?? null, sourceFiles: m?.sourceFiles ?? null, attribution: attribution(d) };
 }
 
-const err = (code: ErrorCode, message: string) => ({ error: { code, message } });
-
 // OpenAPI の example は実データから作る（ベース URL は wrangler dev の既定）
 const EX_BASE = "http://localhost:8787";
 const EX_ID = "nenreibetsu-danjobetsu";
@@ -223,25 +246,130 @@ const exRecords = [
   { 年齢: "1歳", 総数: 1425, 男: 710, 女: 715, 基準年月: "2026-01" },
 ];
 
+/** OpenAPI の例に使う problem（ベース URL は EX_BASE） */
+const exProblem = (path: string, code: ErrorCode, detail: string, extra?: Parameters<typeof problem>[4]) =>
+  problem(EX_BASE, `${EX_BASE}${path}`, code, detail, extra);
+
+type Ctx = { req: { url: string }; env: Env };
+// problem+json は c.json（application/json）を使わず Response を直接返す。ルートの型付き応答に合わせるため never にする（形はテストで OpenAPI と照合）
+const fail = (c: Ctx, code: ErrorCode, detail: string, extra?: Parameters<typeof problem>[4]): never =>
+  problemResponse(problem(base(c), c.req.url, code, detail, extra)) as never;
+const invalid = (c: Ctx, issues: Issue[], example?: string) =>
+  fail(c, "invalid_parameter", issues.map((i) => `${i.parameter}: ${i.detail}`).join("; "), { errors: issues, example });
+const unknownIssues = (unknown: string[], allowed: string[]): Issue[] =>
+  unknown.map((k) => ({
+    parameter: k,
+    detail: `未知のパラメータです（黙って無視はしません）。使えるのは ${allowed.join(", ")}`,
+    didYouMean: suggest(k.replace(/\[.*$/, ""), allowed),
+    validValues: allowed,
+  }));
+
+/** zod の検証エラー（limit の範囲外など）を日本語の Issue にする */
+function zodIssues(issues: z.core.$ZodIssue[], url: string): Issue[] {
+  const params = new URL(url).searchParams;
+  return issues.map((i) => {
+    const name = i.path.join(".");
+    const got = params.get(name);
+    const v = got === null ? "" : `（値: ${got}）`;
+    switch (i.code) {
+      case "too_big":
+        return { parameter: name, detail: `${i.maximum} 以下にしてください${v}` };
+      case "too_small":
+        return { parameter: name, detail: `${i.minimum} 以上にしてください${v}` };
+      case "invalid_type":
+        return { parameter: name, detail: `${i.expected === "int" ? "整数" : i.expected === "number" ? "数値" : i.expected} を指定してください${v}` };
+      case "invalid_value": {
+        const values = i.values.map(String);
+        return {
+          parameter: name,
+          detail: `次のどれかを指定してください: ${values.join(", ")}${v}`,
+          didYouMean: got ? suggest(got, values) : [],
+          validValues: values,
+        };
+      }
+      default:
+        return { parameter: name, detail: `値が正しくありません${v}` };
+    }
+  });
+}
+
+/** 操作ごとに使えるクエリ名（[そのままの名前, 角括弧つきの名前]） */
+const ALLOWED: Record<string, [string[], string[]]> = {
+  "/datasets": [["q", "status", "category", "format", "source"], []],
+  "/datasets/:id/records": [
+    ["limit", "offset", "cursor", "fields", "q"],
+    ["filter", "min", "max"],
+  ],
+};
+
 const app = new OpenAPIHono<{ Bindings: Env }>({
   defaultHook: (r, c) => {
-    if (!r.success) return c.json(err("invalid_parameter", r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")), 400);
+    if (!r.success) {
+      // 値の誤りと一緒に、未知のパラメータもまとめて返す
+      const a = ALLOWED[c.req.routePath];
+      const unknown = a ? unknownIssues(unknownParams(c.req.url, a[0], a[1]), [...a[0], ...a[1]]) : [];
+      return invalid(c, [...zodIssues(r.error.issues, c.req.url), ...unknown]);
+    }
   },
 });
 app.use("*", cors());
-app.notFound((c) => c.json(err("not_found", `${new URL(c.req.url).pathname} はありません。GET /datasets から始めてください`), 404));
+const PATHS = ["/", "/datasets", "/datasets/{id}", "/datasets/{id}/records", "/errors", "/openapi.json"];
+app.notFound((c) => {
+  const path = new URL(c.req.url).pathname;
+  return fail(c, "not_found", `${path} はありません。使えるパスは validValues です。まず GET /datasets でデータセットを探してください`, {
+    didYouMean: suggest(
+      path,
+      PATHS.filter((p) => !p.includes("{")),
+    ),
+    validValues: PATHS,
+    example: `${base(c)}/datasets`,
+  });
+});
 app.onError((e, c) => {
   console.error(e);
-  return c.json(err("internal_error", "サーバー内部のエラーです"), 500);
+  return fail(c, "internal_error", "サーバー内部のエラーです。時間をおいて再試行してください");
 });
+
+async function loadRecords(c: Ctx, id: string) {
+  const res = await c.env.ASSETS.fetch(`https://assets.local/${id}.json`);
+  if (!res.ok) throw new Error(`asset ${id}: ${res.status}`);
+  return ((await res.json()) as RecordsFile).records;
+}
+
+/** データセット ID が無いときの 404（近い ID と検索の例を付ける） */
+const noDataset = (c: Ctx, id: string) => {
+  const near = suggest(
+    id,
+    catalog.map((d) => d.id),
+  );
+  const q = id.split(/[-_\s]+/).filter((w) => w.length >= 3)[0] ?? id;
+  return fail(
+    c,
+    "not_found",
+    `データセット「${id}」はありません。${near.length ? "didYouMean の ID か、" : ""}GET /datasets?q=キーワード で ID を探してください`,
+    {
+      didYouMean: near,
+      example: near.length ? `${base(c)}/datasets/${near[0]}` : `${base(c)}/datasets?q=${encodeURIComponent(q)}`,
+    },
+  );
+};
 
 const json = (schema: z.ZodType, description: string, example?: unknown) => ({
   content: { "application/json": { schema, ...(example === undefined ? {} : { example }) } },
   description,
 });
+const pjson = (description: string, example: Problem) => ({
+  content: { "application/problem+json": { schema: ProblemSchema, example } },
+  description,
+});
 const errors = {
-  404: json(ErrorSchema, "not_found: 未定義のパス", err("not_found", "/nothing はありません。GET /datasets から始めてください")),
-  500: json(ErrorSchema, "internal_error: サーバー側の不具合", err("internal_error", "サーバー内部のエラーです")),
+  400: pjson(
+    "invalid_parameter: クエリパラメータが付いている（この操作はクエリを取らない）",
+    exProblem("/?foo=1", "invalid_parameter", "foo: この操作はクエリパラメータを取りません", {
+      errors: [{ parameter: "foo", detail: "この操作はクエリパラメータを取りません" }],
+    }),
+  ),
+  500: pjson("internal_error: サーバー側の不具合", exProblem("/datasets", "internal_error", "サーバー内部のエラーです。時間をおいて再試行してください")),
 };
 const IdParam = z.object({
   id: z.string().openapi({
@@ -304,6 +432,33 @@ export const routes = {
         }),
         "入口",
       ),
+      400: errors[400],
+      500: errors[500],
+    },
+  }),
+  listErrors: createRoute({
+    method: "get",
+    path: "/errors",
+    operationId: "listErrors",
+    tags: ["meta"],
+    summary: "エラーの種類の一覧",
+    description: "失敗時の problem+json の type（`<ベースURL>/errors#<code>`）が指す先。code ごとの HTTP ステータス・title・次にすべきことを返す",
+    responses: {
+      200: json(
+        z.object({
+          data: z.array(
+            z.object({
+              code: z.string().openapi({ description: "Problem の code" }),
+              type: z.string().openapi({ description: "Problem の type（この URI）" }),
+              status: z.number().int(),
+              title: z.string(),
+              action: z.string().openapi({ description: "次にすべきこと" }),
+            }),
+          ),
+        }),
+        "エラーの種類",
+      ),
+      400: errors[400],
       500: errors[500],
     },
   }),
@@ -342,10 +497,18 @@ export const routes = {
         "一覧",
         exDataset && { data: [summary(exDataset, EX_BASE)], meta: { total: 1, counts: countStatus() } },
       ),
-      400: json(
-        ErrorSchema,
+      400: pjson(
         "invalid_parameter: status / source の値が不正、または未知のパラメータ",
-        err("invalid_parameter", 'status: Invalid option: expected one of "served"|"pending"|"out_of_scope"'),
+        exProblem("/datasets?status=serve", "invalid_parameter", "status: 次のどれかを指定してください: served, pending, out_of_scope（値: serve）", {
+          errors: [
+            {
+              parameter: "status",
+              detail: "次のどれかを指定してください: served, pending, out_of_scope（値: serve）",
+              didYouMean: ["served"],
+              validValues: ["served", "pending", "out_of_scope"],
+            },
+          ],
+        }),
       ),
       500: errors[500],
     },
@@ -360,7 +523,19 @@ export const routes = {
     request: { params: IdParam },
     responses: {
       200: json(z.object({ data: DetailSchema }), "詳細", exDataset && { data: detail(exDataset, EX_BASE) }),
-      404: json(ErrorSchema, "not_found: その ID のデータセットが無い", err("not_found", "そのIDのデータセットはありません")),
+      404: pjson(
+        "not_found: その ID のデータセットが無い（近い ID を didYouMean に返す）",
+        exProblem(
+          "/datasets/nenreibetu-danjobetsu",
+          "not_found",
+          "データセット「nenreibetu-danjobetsu」はありません。didYouMean の ID か、GET /datasets?q=キーワード で ID を探してください",
+          {
+            didYouMean: [EX_ID],
+            example: `${EX_BASE}/datasets/${EX_ID}`,
+          },
+        ),
+      ),
+      400: errors[400],
       500: errors[500],
     },
   }),
@@ -379,15 +554,10 @@ export const routes = {
       params: IdParam,
       query: z.object({
         limit: z.coerce.number().int().min(1).max(1000).default(50).openapi({ description: "1 ページの件数。1〜1000（既定 50）", example: 50 }),
-        offset: z.coerce
-          .number()
-          .int()
-          .min(0)
-          .optional()
-          .openapi({
-            description: "先頭から何件飛ばすか。0 以上（既定 0）。cursor と同時には使えない。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）",
-            example: 0,
-          }),
+        offset: z.coerce.number().int().min(0).optional().openapi({
+          description: "先頭から何件飛ばすか。0 以上（既定 0）。cursor と同時には使えない。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）",
+          example: 0,
+        }),
         cursor: z.string().optional().openapi({
           description:
             "続きを取るための不透明な文字列。前の応答の meta.nextCursor をそのまま入れる（links.next に入っている）。同じ絞り込み条件（q / filter / min / max）と一緒に使う。offset と同時には使えない",
@@ -483,17 +653,34 @@ export const routes = {
             links: { self: `${EX_BASE}/datasets/${EX_ID}/records?limit=2`, next: `${EX_BASE}/datasets/${EX_ID}/records?limit=2&cursor=${encodeCursor(2, "")}` },
           },
       ),
-      400: json(
-        ErrorSchema,
+      400: pjson(
         "invalid_parameter: limit / offset が範囲外・整数でない、cursor が不正・条件違い、offset と cursor の同時指定、fields や filter に存在しない列名、存在しない列名、数値列に数値でない値、文字列の列に min / max、未知のパラメータ",
-        err("invalid_parameter", "filter[地区]: 列「地区」はありません。使える列: 年齢, 総数, 男, 女, 基準年月"),
+        exProblem(
+          `/datasets/${EX_ID}/records?filter[年令]=0歳`,
+          "invalid_parameter",
+          "filter[年令]: 列「年令」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
+          {
+            errors: [
+              {
+                parameter: "filter[年令]",
+                detail: "列「年令」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
+                didYouMean: ["年齢"],
+                validValues: ["年齢", "総数", "男", "女", "基準年月"],
+              },
+            ],
+            example: `${EX_BASE}/datasets/${EX_ID}/records?filter[年齢]=0歳`,
+          },
+        ),
       ),
-      404: json(
-        ErrorSchema,
-        "not_found: その ID のデータセットが無い / records_not_available: データセットはあるがレコードを配信していない（理由と出典ページは message）",
-        err(
+      404: pjson(
+        "not_found: その ID のデータセットが無い / records_not_available: データセットはあるがレコードを配信していない（理由と出典ページは detail）",
+        exProblem(
+          "/datasets/nihonjin-shukuhaku/records",
           "records_not_available",
           "このデータセットのレコードは配信していません: オープンデータとして公開されていない（ライセンス: 不明）。出典ページ: https://...",
+          {
+            example: `${EX_BASE}/datasets/nihonjin-shukuhaku`,
+          },
         ),
       ),
       500: errors[500],
@@ -516,7 +703,19 @@ function countStatus() {
   return counts;
 }
 
+/** クエリを取らない操作で、付いていたら 400（黙って無視しない） */
+const noParams = (c: Ctx) => {
+  const unknown = unknownParams(c.req.url, []);
+  return unknown.length
+    ? fail(c, "invalid_parameter", `${unknown.join(", ")}: この操作はクエリパラメータを取りません`, {
+        errors: unknown.map((k) => ({ parameter: k, detail: "この操作はクエリパラメータを取りません" })),
+      })
+    : null;
+};
+
 app.openapi(routes.root, (c) => {
+  const bad = noParams(c);
+  if (bad) return bad;
   const b = base(c);
   return c.json(
     {
@@ -530,10 +729,20 @@ app.openapi(routes.root, (c) => {
   );
 });
 
+app.openapi(routes.listErrors, (c) => {
+  const bad = noParams(c);
+  if (bad) return bad;
+  const b = base(c);
+  return c.json(
+    { data: Object.entries(ERROR_CODES).map(([code, e]) => ({ code, type: `${b}/errors#${code}`, status: e.status, title: e.title, action: e.action })) },
+    200,
+  );
+});
+
 app.openapi(routes.listDatasets, (c) => {
-  const unknown = unknownParams(c.req.url, ["q", "status", "category", "format", "source"]);
-  if (unknown.length)
-    return c.json(err("invalid_parameter", `${unknown.join(", ")}: 未知のパラメータです。使えるのは q, status, category, format, source`), 400);
+  const [names] = ALLOWED["/datasets"];
+  const unknown = unknownParams(c.req.url, names);
+  if (unknown.length) return invalid(c, unknownIssues(unknown, names), `${base(c)}/datasets?q=人口&status=served`);
   const { q, status, category, format, source } = c.req.valid("query");
   const ts = terms(q);
   const b = base(c);
@@ -550,38 +759,68 @@ app.openapi(routes.listDatasets, (c) => {
 });
 
 app.openapi(routes.getDataset, (c) => {
-  const d = byId.get(c.req.valid("param").id);
-  if (!d) return c.json(err("not_found", "そのIDのデータセットはありません"), 404);
+  const id = c.req.valid("param").id;
+  const d = byId.get(id);
+  if (!d) return noDataset(c, id);
+  const bad = noParams(c);
+  if (bad) return bad;
   return c.json({ data: detail(d, base(c)) }, 200);
 });
 
 app.openapi(routes.listRecords, async (c) => {
-  const d = byId.get(c.req.valid("param").id);
-  if (!d) return c.json(err("not_found", "そのIDのデータセットはありません"), 404);
+  const id = c.req.valid("param").id;
+  const d = byId.get(id);
+  if (!d) return noDataset(c, id);
   const m = index[d.id];
   if (!m) {
     const why = d.license.openData ? "オープンデータだがまだ整備していない" : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
-    return c.json(err("records_not_available", `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`), 404);
+    return fail(c, "records_not_available", `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`, {
+      example: `${base(c)}/datasets/${d.id}`,
+    });
   }
-  const unknown = unknownParams(c.req.url, ["limit", "offset", "cursor", "fields", "q"], ["filter", "min", "max"]);
-  if (unknown.length)
-    return c.json(
-      err("invalid_parameter", `${unknown.join(", ")}: 未知のパラメータです。使えるのは limit, offset, cursor, fields, q, filter[列名], min[列名], max[列名]`),
-      400,
-    );
+  const [names, bracketed] = ALLOWED["/datasets/:id/records"];
+  const unknown = unknownParams(c.req.url, names, bracketed);
+  const recEx = `${base(c)}/datasets/${d.id}/records?limit=10`;
+  if (unknown.length) {
+    const issues = unknownIssues(unknown, [...names, ...bracketed]);
+    // 列名をそのままパラメータにした（?年齢=0歳）ときは filter[列名] を案内する
+    for (const i of issues) {
+      const col = m.columns.find((x) => norm(x.name) === norm(i.parameter));
+      if (col) i.detail = `列で絞り込むときは filter[${col.name}]=値 の形にしてください`;
+    }
+    return invalid(c, issues, recEx);
+  }
   const { limit, offset: rawOffset, cursor, q } = c.req.valid("query");
   if (cursor !== undefined && rawOffset !== undefined)
-    return c.json(err("invalid_parameter", "offset と cursor は同時に使えません。続きを取るなら cursor（links.next）だけを使ってください"), 400);
+    return invalid(c, [{ parameter: "offset", detail: "offset と cursor は同時に使えません。続きを取るなら cursor（links.next）だけを使ってください" }]);
   const filter = parseRecordFilter(c.req.url, q, m.columns);
-  if (typeof filter === "string") return c.json(err("invalid_parameter", filter), 400);
+  if (isFail(filter)) {
+    // 正しい例: 候補の列（無ければ先頭の列）と、その列の実際の値
+    const name = filter.issues.flatMap((i) => i.didYouMean ?? [])[0] ?? m.columns[0].name;
+    const rows = await loadRecords(c, d.id);
+    const v = rows.find((r) => r[name] !== null && r[name] !== undefined)?.[name];
+    return invalid(
+      c,
+      filter.issues,
+      v === undefined ? recEx : `${base(c)}/datasets/${d.id}/records?${new URLSearchParams({ [`filter[${name}]`]: String(v) })}`,
+    );
+  }
   const fields = parseFields(c.req.url, m.columns);
-  if (typeof fields === "string") return c.json(err("invalid_parameter", fields), 400);
+  if (isFail(fields))
+    return invalid(
+      c,
+      fields.issues,
+      `${base(c)}/datasets/${d.id}/records?fields=${encodeURIComponent(
+        m.columns
+          .slice(0, 2)
+          .map((x) => x.name)
+          .join(","),
+      )}`,
+    );
   const key = conditionKey(c.req.url);
   const offset = cursor === undefined ? (rawOffset ?? 0) : decodeCursor(cursor, key);
-  if (typeof offset === "string") return c.json(err("invalid_parameter", offset), 400);
-  const res = await c.env.ASSETS.fetch(`https://assets.local/${d.id}.json`);
-  if (!res.ok) throw new Error(`asset ${d.id}: ${res.status}`);
-  const records = applyRecordFilter(((await res.json()) as RecordsFile).records, filter);
+  if (isFail(offset)) return invalid(c, offset.issues);
+  const records = applyRecordFilter(await loadRecords(c, d.id), filter);
   const next = offset + limit < records.length ? offset + limit : null;
   const cols = fields ?? m.columns;
   const page = records.slice(offset, offset + limit);
@@ -637,7 +876,7 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 2. \`GET /datasets/{id}\` で説明・列定義（\`columns\`）・ライセンス・出典を確認する
 3. \`GET /datasets/{id}/records\` でレコードを取得する。\`filter[列名]\`・\`min[列名]\`・\`max[列名]\`・\`q\` で絞り、\`fields\` で列を選ぶ。続きは \`meta.hasMore\` が true の間 \`links.next\` をたどる（既定 50 件、\`limit\` は最大 1000）
 
-成功時は必ず \`{ "data": ..., "meta"?: ... }\`、失敗時は必ず \`{ "error": { "code", "message" } }\`（code は Error スキーマの固定値）。
+成功時は必ず \`{ "data": ..., "meta"?: ... }\`。失敗時は必ず RFC 9457 の \`application/problem+json\`（\`type\`・\`title\`・\`status\`・\`detail\`・\`instance\` と、拡張の \`code\`（固定値。Problem スキーマと GET /errors に一覧）・\`errors[]\`（パラメータごとの問題）・\`didYouMean\`（近い候補）・\`validValues\`・\`example\`（正しいリクエストの例））。未知のパラメータは黙って無視せず 400 にする。
 
 ## ライセンスと出典表記
 配信するデータは公開元が CC BY 4.0 などで公開しているものだけです。各データのライセンスは \`license\`（判定根拠 \`basis\` 付き）を見てください。

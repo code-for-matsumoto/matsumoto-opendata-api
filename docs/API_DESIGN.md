@@ -12,9 +12,9 @@
 AI エージェントが事前知識なしで「何があるか調べる → 意味を理解する → 取得する → 出典を表示する」を迷わずできることを目指す。
 
 1. **安定した ID**: データセット ID（例 `nenreibetsu-danjobetsu`、`wagmap-32`）は一度公開したら変えない。年が変わっても同じ ID で最新年を返す
-2. **一貫した形**: 成功時は必ず `{ "data": ..., "meta"?: ... }`、失敗時は必ず `{ "error": { "code", "message" } }`
+2. **一貫した形**: 成功時は必ず `{ "data": ..., "meta"?: ... }`、失敗時は必ず RFC 9457 の `application/problem+json`
 3. **自己記述的なメタデータ**: 詳細とレコードのレスポンスに、列定義（`columns`: Table Schema の形で名前・型・説明・単位・英語名・コード表）、ライセンス（`license`、判定根拠 `basis` 付き）、出典（`attribution`）を含める
-4. **予測できるエラー**: `code` は下表の固定値。`message` は日本語で、次に何をすればよいかを書く
+4. **予測できるエラー**: `code` は下表の固定値。`title`・`detail` は日本語で、次に何をすればよいかを書く。近い候補（`didYouMean`）・使える値（`validValues`）・正しいリクエストの例（`example`）を返す。未知のパラメータは黙って無視せず 400
 5. **リンクをたどれる**: 一覧・詳細に `links`（絶対 URL）を含める。ベース URL は環境変数 `PUBLIC_BASE_URL` で決まる（未設定時はリクエストのオリジン）
 6. **作りすぎない**: 必要になったものから足す（下の「今後のアイデア」）
 
@@ -24,6 +24,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 |---|---|
 | `GET /` | API の入口（主要リンク） |
 | `GET /datasets?q=&status=&category=&format=&source=` | データセット一覧と検索。`meta.counts` に状態別件数（絞り込み前） |
+| `GET /errors` | エラーの code の一覧（problem+json の `type` の参照先） |
 | `GET /datasets/:id` | 詳細（説明、元ファイル、列定義、出典、ライセンス） |
 | `GET /datasets/:id/records?limit=50` | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
 | `GET /openapi.json` | OpenAPI 3.1 |
@@ -63,13 +64,33 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 これらは `npm run index`（取得なし）か `npm run data` で `data/records-index.json` に反映する。
 
-## エラーコード
+## エラー（RFC 9457 problem+json）
+
+失敗時は `Content-Type: application/problem+json` で次の形を返す（旧形式 `{ "error": { "code", "message" } }` は廃止）。
+
+```json
+{
+  "type": "https://<ベースURL>/errors#invalid_parameter",
+  "title": "リクエストのパラメータが正しくありません",
+  "status": 400,
+  "detail": "filter[年令]: 列「年令」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
+  "instance": "/datasets/nenreibetsu-danjobetsu/records?filter%5B年令%5D=0歳",
+  "code": "invalid_parameter",
+  "errors": [{ "parameter": "filter[年令]", "detail": "…", "didYouMean": ["年齢"], "validValues": ["年齢", "総数", "男", "女", "基準年月"] }],
+  "example": "https://<ベースURL>/datasets/nenreibetsu-danjobetsu/records?filter%5B年齢%5D=0歳"
+}
+```
+
+- `type`・`title`・`status`・`detail`・`instance` は RFC 9457 の標準メンバー。`code`・`errors`・`didYouMean`・`validValues`・`example` は拡張
+- `errors[]` はパラメータごとの問題（`limit` の範囲外、`status` の値違い、未知のパラメータ、存在しない列など）。zod の英語メッセージは使わず日本語に直す
+- 404 のデータセット ID は編集距離が近い ID を `didYouMean` に返す。未定義のパスは使えるパスを `validValues` に返す
+- `GET /errors` に code の一覧（`type` の参照先）
 
 | HTTP | code | 意味 |
 |---|---|---|
-| 400 | `invalid_parameter` | クエリやパスの値が不正 |
+| 400 | `invalid_parameter` | クエリの値が不正・未知のパラメータ |
 | 404 | `not_found` | そのパス・ID が無い |
-| 404 | `records_not_available` | データセットはあるがレコードを配信していない（理由は message） |
+| 404 | `records_not_available` | データセットはあるがレコードを配信していない（理由は detail） |
 | 500 | `internal_error` | サーバー側の不具合 |
 
 ## レコードの値

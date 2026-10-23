@@ -7,14 +7,16 @@ import app, { ERROR_CODES, routes } from "../src/index.ts";
 
 const get = async (path: string) => {
   const res = await exports.default.fetch(`http://example.com${path}`);
-  return { status: res.status, body: (await res.json()) as any };
+  return { status: res.status, body: (await res.json()) as any, type: res.headers.get("content-type") ?? "" };
 };
-const schemaOf = (route: { responses: Record<number, any> }, status: number) =>
-  route.responses[status]?.content?.["application/json"]?.schema as z.ZodType | undefined;
+// 成功は application/json、失敗は application/problem+json
+const mediaOf = (status: number) => (status < 400 ? "application/json" : "application/problem+json");
+const schemaOf = (route: { responses: Record<number, any> }, status: number) => route.responses[status]?.content?.[mediaOf(status)]?.schema as z.ZodType | undefined;
 
 const check = async (route: keyof typeof routes, path: string, status: number) => {
   const r = await get(path);
   expect(r.status, path).toBe(status);
+  expect(r.type.split(";")[0], path).toBe(mediaOf(status));
   const schema = schemaOf(routes[route], status);
   expect(schema, `${route} の ${status} が OpenAPI に無い`).toBeDefined();
   const parsed = schema!.safeParse(r.body);
@@ -42,7 +44,12 @@ describe("OpenAPI と実装の一致", () => {
     await check("listDatasets", "/datasets?foo=1", 400);
     await check("listRecords", "/datasets/nope/records", 404);
     await check("listRecords", "/datasets/nihonjin-shukuhaku/records", 404);
-    await check("getDataset", "/nothing", 404); // 未定義パスも同じ Error 形
+    await check("getDataset", "/nothing", 404); // 未定義パスも同じ Problem 形
+    await check("listErrors", "/errors", 200);
+    await check("root", "/?foo=1", 400);
+    await check("getDataset", "/datasets/nenreibetsu-danjobetsu?fields=x", 400);
+    await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?limit=abc", 400);
+    await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?fields=x", 400);
   });
 
   it("OpenAPI に載っていないルートが無い・全操作に operationId / summary / tags がある", async () => {
@@ -57,7 +64,7 @@ describe("OpenAPI と実装の一致", () => {
         ids.add(op.operationId);
       }
     expect(ids.size).toBe(documented.length);
-    expect(doc.components.schemas.Error.properties.error.properties.code.enum).toEqual(Object.keys(ERROR_CODES));
+    expect(doc.components.schemas.Problem.properties.code.enum).toEqual(Object.keys(ERROR_CODES));
   });
 
   it("served の各データの 1 ページ目が Record_<id> スキーマ（列定義から生成）どおり", async () => {

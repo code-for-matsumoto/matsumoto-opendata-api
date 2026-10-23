@@ -1,5 +1,6 @@
 // 検索・絞り込み（GET /datasets の q など、GET /datasets/{id}/records の q / filter / min / max）
 import type { Column, ColumnType, Rec } from "./types.ts";
+import { suggest, type Fail, type Issue } from "./problem.ts";
 
 /** JSON 上の値が数値になる型 */
 export const isNumeric = (t: ColumnType) => t === "number" || t === "integer" || t === "year";
@@ -39,18 +40,24 @@ type Cond = {
 export type RecordFilter = { q: string[]; conds: Cond[] };
 
 /** filter[列名]=値（完全一致。繰り返すと OR）、min[列名] / max[列名]（数値列の以上・以下。null は対象外）を読む。エラーなら文字列 */
-export function parseRecordFilter(url: string, q: string | undefined, columns: Column[]): RecordFilter | string {
+export function parseRecordFilter(url: string, q: string | undefined, columns: Column[]): RecordFilter | Fail {
   const byName = new Map(columns.map((c) => [c.name, c]));
   const byNorm = new Map(columns.map((c) => [norm(c.name), c]));
   const conds = new Map<string, Cond>();
-  const errors: string[] = [];
+  const errors: Issue[] = [];
+  const names = columns.map((c) => c.name);
   for (const [key, value] of new URL(url).searchParams) {
     const m = key.match(/^(filter|min|max)\[(.+)\]$/);
     if (!m) continue;
     const [, op, name] = m;
     const col = byName.get(name) ?? byNorm.get(norm(name));
     if (!col) {
-      errors.push(`${key}: 列「${name}」はありません。使える列: ${columns.map((c) => c.name).join(", ")}`);
+      errors.push({
+        parameter: key,
+        detail: `列「${name}」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください`,
+        didYouMean: suggest(name, names),
+        validValues: names,
+      });
       continue;
     }
     const cond = conds.get(col.name) ?? { col };
@@ -58,7 +65,7 @@ export function parseRecordFilter(url: string, q: string | undefined, columns: C
     const n = Number(value);
     const numeric = isNumeric(col.type);
     if (numeric && (value.trim() === "" || !Number.isFinite(n))) {
-      errors.push(`${key}: 列「${col.name}」は数値の列（${col.type}）なので数値を指定してください（値: ${value}）`);
+      errors.push({ parameter: key, detail: `列「${col.name}」は数値の列（${col.type}）なので数値を指定してください（値: ${value}）` });
       continue;
     }
     if (op === "filter") (cond.eq ??= []).push(numeric ? n : norm(value));
@@ -66,10 +73,15 @@ export function parseRecordFilter(url: string, q: string | undefined, columns: C
     else if (ORDERED[col.type]) {
       const o = ORDERED[col.type]!;
       if (o.re.test(value)) cond[op as "min" | "max"] = value;
-      else errors.push(`${key}: 列「${col.name}」は ${col.type} 型なので ${o.example} の形で指定してください（値: ${value}）`);
-    } else errors.push(`${key}: min / max は数値・日付・時刻の列だけに使えます（列「${col.name}」は文字列）。文字列は filter[列名] か q を使ってください`);
+      else errors.push({ parameter: key, detail: `列「${col.name}」は ${col.type} 型なので ${o.example} の形で指定してください（値: ${value}）` });
+    } else
+      errors.push({
+        parameter: key,
+        detail: `min / max は数値・日付・時刻の列だけに使えます（列「${col.name}」は文字列）。文字列は filter[列名] か q を使ってください`,
+        validValues: columns.filter((c) => isNumeric(c.type) || ORDERED[c.type]).map((c) => c.name),
+      });
   }
-  return errors.length ? errors.join("; ") : { q: terms(q), conds: [...conds.values()] };
+  return errors.length ? { issues: errors } : { q: terms(q), conds: [...conds.values()] };
 }
 
 export function applyRecordFilter(records: Rec[], f: RecordFilter): Rec[] {
@@ -111,20 +123,27 @@ const unb64url = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.
 
 /** cursor は「どこまで読んだか（offset）」と「どの条件か」を詰めた不透明な文字列。サーバーに状態は持たない */
 export const encodeCursor = (offset: number, key: string) => b64url(JSON.stringify({ o: offset, k: key }));
-export function decodeCursor(cursor: string, key: string): number | string {
+export function decodeCursor(cursor: string, key: string): number | Fail {
   try {
     const { o, k } = JSON.parse(unb64url(cursor));
     if (!Number.isInteger(o) || o < 0) throw new Error();
     if (k !== key)
-      return "cursor: 別の絞り込み条件で発行された cursor です。前の応答と同じ q / filter / min / max を付けるか、links.next の URL をそのまま使ってください";
+      return {
+        issues: [
+          {
+            parameter: "cursor",
+            detail: "別の絞り込み条件で発行された cursor です。前の応答と同じ q / filter / min / max を付けるか、links.next の URL をそのまま使ってください",
+          },
+        ],
+      };
     return o;
   } catch {
-    return "cursor: 不正な値です。前の応答の meta.nextCursor か links.next の URL をそのまま使ってください";
+    return { issues: [{ parameter: "cursor", detail: "不正な値です。前の応答の meta.nextCursor か links.next の URL をそのまま使ってください" }] };
   }
 }
 
 /** fields=列名,列名（繰り返しも可）。未指定なら null（全列） */
-export function parseFields(url: string, columns: Column[]): Column[] | null | string {
+export function parseFields(url: string, columns: Column[]): Column[] | null | Fail {
   const raw = new URL(url).searchParams.getAll("fields");
   if (!raw.length) return null;
   const byName = new Map(columns.map((c) => [c.name, c]));
@@ -139,8 +158,17 @@ export function parseFields(url: string, columns: Column[]): Column[] | null | s
     if (!col) missing.push(name);
     else if (!picked.includes(col)) picked.push(col);
   }
-  if (missing.length) return `fields: 列「${missing.join("」「")}」はありません。使える列: ${columns.map((c) => c.name).join(", ")}`;
-  if (!picked.length) return "fields: 列名をカンマ区切りで指定してください";
+  const names = columns.map((c) => c.name);
+  if (missing.length)
+    return {
+      issues: missing.map((name) => ({
+        parameter: "fields",
+        detail: `列「${name}」はありません。列名は validValues から選んでください`,
+        didYouMean: suggest(name, names),
+        validValues: names,
+      })),
+    };
+  if (!picked.length) return { issues: [{ parameter: "fields", detail: "列名をカンマ区切りで指定してください", validValues: names }] };
   return picked;
 }
 
