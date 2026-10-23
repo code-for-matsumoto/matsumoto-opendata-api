@@ -1,0 +1,6 @@
+// データ整備スクリプト（Node.js）用。Worker 側（ルートの tsconfig）と型定義が衝突するので分ける
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"], "lib": ["ES2022", "DOM"] },
+  "include": [".", "../src/types.ts", "../vitest.config.ts"]
+}

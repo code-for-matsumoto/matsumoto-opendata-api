@@ -1,0 +1,17 @@
+// ローカル開発（wrangler dev）とテスト用の設定。デプロイはしない（AGENTS.md 参照）
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "matsumoto-opendata-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  // レコード本体（data/records/*.json）は静的アセットとして同梱し、Worker から ASSETS 経由で読む。
+  // run_worker_first: true なので、アセットが直接 URL で公開されることはない
+  "assets": { "directory": "./data/records", "binding": "ASSETS", "run_worker_first": true },
+  "vars": {
+    // レスポンス中のリンクに使う公開URL。空ならリクエストのオリジンを使う
+    "PUBLIC_BASE_URL": ""
+  }
+  // 本番予定（未設定・未デプロイ）:
+  // "vars": { "PUBLIC_BASE_URL": "https://api.code4matsumoto.org" },
+  // "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }]
+}

@@ -1,0 +1,103 @@
+// スクリプト共通処理（Node 22 で実行。Worker には含めない）
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+
+export const UA = "matsumoto-opendata-api/0.1 (+https://github.com/ryoma93/matsumoto-opendata-api)";
+
+export async function get(url: string): Promise<{ body: Buffer; lastModified: string | null }> {
+  for (let i = 0; ; i++) {
+    try {
+      const res = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(60_000) });
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      return { body: Buffer.from(await res.arrayBuffer()), lastModified: res.headers.get("last-modified") };
+    } catch (e) {
+      if (i >= 2) throw e;
+      await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
+    }
+  }
+}
+
+/** UTF-8（BOM付き可）か Shift_JIS(cp932) かを判定してデコード */
+export function decodeText(buf: Buffer): string {
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buf).replace(/^\uFEFF/, "");
+  } catch {
+    return new TextDecoder("shift_jis").decode(buf);
+  }
+}
+
+/** LinkData の「#LINK」形式 TSV を読む。ヘッダ行（#key\tvalue...）と表データを返す */
+export function parseLinkData(text: string) {
+  const meta: Record<string, string[]> = {};
+  const rows: string[][] = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const cells = line.split("\t");
+    if (line.startsWith("#")) meta[cells[0].slice(1)] = cells.slice(1);
+    else rows.push(cells);
+  }
+  const columns = meta.property ?? [];
+  // 先頭列は LinkData の行番号（サブジェクト）なので除く
+  return { meta, columns, rows: rows.map((r) => columns.map((_, i) => r[i + 1] ?? "")) };
+}
+
+/** RFC 4180 程度の CSV パーサ（ダブルクォート・改行入りセル対応） */
+export function parseCsv(text: string): string[][] {
+  const out: string[][] = [];
+  let row: string[] = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); out.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); out.push(row); }
+  return out.filter((r) => r.some((v) => v !== ""));
+}
+
+export type Column = { name: string; type: "string" | "number"; description?: string; unit?: string };
+export type Rec = Record<string, string | number | null>;
+
+// コード・番号類は先頭ゼロや桁の意味があるので数値にしない
+const KEEP_STRING = /コード|番号|電話|FAX|ＦＡＸ|郵便|〒|ID|ＩＤ|No|許可|届出/i;
+const NUM = /^-?(0|[1-9]\d*)(\.\d+)?$/;
+
+/** 表（見出し＋文字列行）をレコードに。空文字は null、数値だけの列は number にする */
+export function toRecords(columns: string[], rows: string[][]): { columns: Column[]; records: Rec[] } {
+  const names = uniqueNames(columns);
+  const cleaned = rows.map((r) => names.map((_, i) => { const v = (r[i] ?? "").trim(); return v === "" ? null : v; }));
+  const cols: Column[] = names.map((name, i) => {
+    const vals = cleaned.map((r) => r[i]).filter((v): v is string => v !== null);
+    const numeric = vals.length > 0 && !KEEP_STRING.test(name) && vals.every((v) => NUM.test(v.replace(/,/g, "")));
+    return { name, type: numeric ? "number" : "string" };
+  });
+  const records = cleaned.map((r) => {
+    const o: Rec = {};
+    cols.forEach((c, i) => { const v = r[i]; o[c.name] = v === null ? null : c.type === "number" ? Number(v.replace(/,/g, "")) : v; });
+    return o;
+  });
+  return { columns: cols, records };
+}
+
+function uniqueNames(cols: string[]) {
+  const seen = new Map<string, number>();
+  return cols.map((c, i) => {
+    const base = (c ?? "").trim() || `列${i + 1}`;
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return n === 1 ? base : `${base}_${n}`;
+  });
+}
+
+export function writeJson(path: string, data: unknown) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(data, null, 1) + "\n");
+}
+
+export const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());

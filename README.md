@@ -1,0 +1,20 @@
+# matsumoto-opendata-api
+
+長野県松本市のオープンデータを JSON で返す API（非公式）。TypeScript + Hono、Cloudflare Workers で動く。
+
+- データ一覧: 松本市が公開するオープンデータ（LinkData、松本デジタルまっぷ、市サイト、GTFS、PLATEAU）
+- 配信: CC BY 4.0 などオープンデータとして明示されたものだけ、各データの最新年分を配信。出典とライセンスはレスポンスに含む
+
+```sh
+npm ci && npm run dev
+curl http://localhost:8787/datasets
+curl http://localhost:8787/datasets/nenreibetsu-danjobetsu/records?limit=10
+```
+
+公開予定のドメインは `api.code4matsumoto.org`（未設定・未デプロイ）。リンクのベース URL は環境変数 `PUBLIC_BASE_URL` で変えられる。
+
+- 使い方と設計方針（API 利用者向け）: [docs/API_DESIGN.md](docs/API_DESIGN.md)
+- 整備状況: [docs/PROGRESS.md](docs/PROGRESS.md)
+- 開発に参加する人・エージェント向け: [AGENTS.md](AGENTS.md)
+
+データの出典: 松本市（各データのライセンスに従う）。このリポジトリは松本市の公式のものではありません。

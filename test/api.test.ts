@@ -1,0 +1,105 @@
+// 実際のルートを Workers ランタイム（Miniflare）上で叩くテスト
+import { exports } from "cloudflare:workers";
+import { describe, expect, it } from "vitest";
+
+const get = async (path: string) => {
+  const res = await exports.default.fetch(`http://example.com${path}`);
+  return { status: res.status, body: (await res.json()) as any, headers: res.headers };
+};
+
+describe("GET /datasets", () => {
+  it("全件を status 付きで返す", async () => {
+    const { status, body } = await get("/datasets");
+    expect(status).toBe(200);
+    expect(body.meta.total).toBe(body.data.length);
+    expect(body.meta.counts.served).toBeGreaterThan(0);
+    expect(body.meta.counts.out_of_scope).toBeGreaterThan(0);
+    for (const d of body.data) {
+      expect(d.license.id).toBeTruthy();
+      if (d.status === "served") expect(d.license.openData).toBe(true);
+    }
+  });
+
+  it("status で絞り込める / 不正な値は 400", async () => {
+    const { body } = await get("/datasets?status=out_of_scope");
+    expect(body.data.every((d: any) => d.status === "out_of_scope" && !d.license.openData)).toBe(true);
+    const bad = await get("/datasets?status=foo");
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.code).toBe("invalid_parameter");
+  });
+});
+
+describe("GET /datasets/:id", () => {
+  it("列定義・出典・ライセンスを返す", async () => {
+    const { status, body } = await get("/datasets/nenreibetsu-danjobetsu");
+    expect(status).toBe(200);
+    expect(body.data.status).toBe("served");
+    expect(body.data.columns.map((c: any) => c.name)).toContain("基準年月");
+    expect(body.data.attribution.text).toContain("出典：");
+    expect(body.data.license.id).toBe("CC-BY-4.0");
+    expect(body.data.links.records).toBe("http://example.com/datasets/nenreibetsu-danjobetsu/records");
+  });
+
+  it("存在しない id は 404 not_found", async () => {
+    const { status, body } = await get("/datasets/nope");
+    expect(status).toBe(404);
+    expect(body.error.code).toBe("not_found");
+  });
+});
+
+describe("GET /datasets/:id/records", () => {
+  it("ページングできる", async () => {
+    const p1 = await get("/datasets/nenreibetsu-danjobetsu/records?limit=2");
+    expect(p1.status).toBe(200);
+    expect(p1.body.data).toHaveLength(2);
+    expect(p1.body.meta).toMatchObject({ limit: 2, offset: 0, nextOffset: 2 });
+    expect(p1.body.meta.attribution.retrievedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const last = await get(`/datasets/nenreibetsu-danjobetsu/records?limit=1000&offset=${p1.body.meta.total - 1}`);
+    expect(last.body.data).toHaveLength(1);
+    expect(last.body.meta.nextOffset).toBeNull();
+  });
+
+  it("列定義どおりの型で返す", async () => {
+    const { body } = await get("/datasets/kanko-riyosha-getsubetsu/records?limit=1000");
+    const r = body.data[0];
+    expect(typeof r["延利用者数"]).toBe("number");
+    expect(r["年"]).toBe(2025);
+  });
+
+  it("配信していないデータは理由付きの 404", async () => {
+    const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
+    expect(status).toBe(404);
+    expect(body.error.code).toBe("records_not_available");
+    const pending = await get("/datasets/homevisitmassage/records");
+    expect(pending.body.error.code).toBe("records_not_available");
+  });
+
+  it("limit の範囲外は 400", async () => {
+    expect((await get("/datasets/kogyo/records?limit=0")).status).toBe(400);
+    expect((await get("/datasets/kogyo/records?limit=1001")).status).toBe(400);
+  });
+
+  it("served の全データセットのレコードが読める", async () => {
+    const { body } = await get("/datasets?status=served");
+    for (const d of body.data) {
+      const r = await get(`/datasets/${d.id}/records?limit=1`);
+      expect(r.status, d.id).toBe(200);
+      expect(r.body.meta.total, d.id).toBe(d.recordCount);
+    }
+  });
+});
+
+describe("その他", () => {
+  it("OpenAPI を返す", async () => {
+    const { status, body } = await get("/openapi.json");
+    expect(status).toBe(200);
+    expect(Object.keys(body.paths)).toEqual(["/datasets", "/datasets/{id}", "/datasets/{id}/records"]);
+  });
+
+  it("CORS ヘッダが付く / 未定義パスは JSON の 404", async () => {
+    const { status, body, headers } = await get("/nothing");
+    expect(status).toBe(404);
+    expect(body.error.code).toBe("not_found");
+    expect(headers.get("access-control-allow-origin")).toBe("*");
+  });
+});

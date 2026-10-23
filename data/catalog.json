@@ -1,0 +1,3220 @@
+[
+ {
+  "id": "nenreibetsu-danjobetsu",
+  "title": "年齢別男女別人口",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s10410i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202601.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202601"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202602.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202602"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202603.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202603"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202604.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202604"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202605.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202605"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202606.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202606"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202607.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202607"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202608.txt",
+    "format": "TSV(LinkData)",
+    "label": "nenreibetsu_danjobetsu_202608"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "2026年1〜8月（各月1日現在）",
+  "updatedAt": "2026-08-12",
+  "description": "令和８年の８月１日現在の年齢別男女別人口データです。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "chikubetsu-nenreibetsu",
+  "title": "地区別年齢別人口",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s10407i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202601.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202601"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202602.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202602"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202603.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202603"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202604.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202604"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202605.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202605"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202606.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202606"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202607.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202607"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202608.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikubetsu_nenreibetsu_202608"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "2026年1〜8月（各月1日現在）",
+  "updatedAt": "2026-08-12",
+  "description": "令和８年の８月１日現在の地区別年齢別人口データです。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "ooazachouchoubetsu",
+  "title": "大字町丁別人口・世帯数",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s10411i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202601.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202601"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202602.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202602"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202603.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202603"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202604.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202604"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202605.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202605"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202606.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202606"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202607.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202607"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202608.txt",
+    "format": "TSV(LinkData)",
+    "label": "ooazachouchoubetsu_202608"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "2026年1〜8月（各月1日現在）",
+  "updatedAt": "2026-08-12",
+  "description": "令和８年の８月１日現在の大字町丁別人口・世帯数データです。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "chikuchoukaibetsu",
+  "title": "地区町会別人口・世帯数",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s10409i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202601.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202601"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202602.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202602"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202603.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202603"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202604.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202604"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202605.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202605"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202606.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202606"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202607.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202607"
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202608.txt",
+    "format": "TSV(LinkData)",
+    "label": "chikuchoukaibetsu_202608"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "2026年1〜8月（各月1日現在）",
+  "updatedAt": "2026-08-12",
+  "description": "令和８年の８月１日現在の地区町会別人口・世帯数データです。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "tosyokan-riyoujoukyou",
+  "title": "図書館利用状況",
+  "category": "子育て・教育",
+  "publisher": "中央図書館",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s7819i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s7819i/link/H30_tosyokan_riyoujoukyou.txt",
+    "format": "TSV(LinkData)",
+    "label": "H30_tosyokan_riyoujoukyou"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成30年度",
+  "updatedAt": "2021-03-10",
+  "description": "松本市の平成30年度における図書館の利用状況",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "menseki-jinkousetai",
+  "title": "地区別面積・人口及び世帯数",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8696i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8696i/link/menseki_jinkousetai.txt",
+    "format": "TSV(LinkData)",
+    "label": "menseki_jinkousetai"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年10月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "choukaijinkou-setai",
+  "title": "町会別人口及び世帯数",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8692i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8692i/link/choukaijinkou_setai.txt",
+    "format": "TSV(LinkData)",
+    "label": "choukaijinkou_setai"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年10月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "jinkou-nenreibetsu",
+  "title": "年齢別人口",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8694i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8694i/link/jinkou_nenreibetsu.txt",
+    "format": "TSV(LinkData)",
+    "label": "jinkou_nenreibetsu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年10月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "jinkou-doutai",
+  "title": "人口動態",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8703i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8703i/link/jinkou_doutai.txt",
+    "format": "TSV(LinkData)",
+    "label": "jinkou_doutai"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "tennyu-todoufuken",
+  "title": "都道府県別・月別転入転出者数",
+  "category": "人口・世帯",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8691i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8691i/link/tennyu_todoufuken.txt",
+    "format": "TSV(LinkData)",
+    "label": "tennyu_todoufuken"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "iryou-byousho",
+  "title": "医療施設の状況（病床数）",
+  "category": "福祉・保健・衛生",
+  "publisher": "保健総務課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8693i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8693i/link/iryou_byousho.txt",
+    "format": "TSV(LinkData)",
+    "label": "iryou_byousho"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年12月31日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "iryou-shisetsu",
+  "title": "医療施設の状況（施設数）",
+  "category": "福祉・保健・衛生",
+  "publisher": "保健総務課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8693i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8693i/link/iryou_shisetsu.txt",
+    "format": "TSV(LinkData)",
+    "label": "iryou_shisetsu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年12月31日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "river-suishitsu",
+  "title": "河川水質調査状況",
+  "category": "福祉・保健・衛生",
+  "publisher": "環境保全課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8720i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8720i/link/river_suishitsu.txt",
+    "format": "TSV(LinkData)",
+    "label": "river_suishitsu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "nogyo",
+  "title": "農業の状況",
+  "category": "農業",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8221i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8221i/link/matsumoto_nogyo.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_nogyo"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2023-03-29",
+  "description": "松本市の農家の状況",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "nouchi-tenyo",
+  "title": "地区別農地転用の状況",
+  "category": "農業",
+  "publisher": "農業委員会事務局",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8721i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8721i/link/nouchi_tenyo.txt",
+    "format": "TSV(LinkData)",
+    "label": "nouchi_tenyo"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年12月31日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "noyochi-riyoken",
+  "title": "農用地利用権設定状況",
+  "category": "農業",
+  "publisher": "農業委員会事務局",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8722i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8722i/link/noyochi_riyoken.txt",
+    "format": "TSV(LinkData)",
+    "label": "noyochi_riyoken"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "kogyo",
+  "title": "工業の状況",
+  "category": "工業",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8220i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8220i/link/matsumoto_kogyo.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_kogyo"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2023-03-29",
+  "description": "松本市の従業員4人以上の事業所のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "syogyo",
+  "title": "商業の状況",
+  "category": "商業",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8219i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8219i/link/matsumoto_syogyo.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_syogyo"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2023-03-29",
+  "description": "松本市の商店数、従業者数、年間商品販売数及び売上面積データ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "gakkou-souran",
+  "title": "学校総覧",
+  "category": "子育て・教育",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8690i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8690i/link/matsumoto_gakkou_souran.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_gakkou_souran"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "shogakkou-gaikyou",
+  "title": "小学校の概況",
+  "category": "子育て・教育",
+  "publisher": "学校教育課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8704i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8704i/link/shogakkou_gaikyou.txt",
+    "format": "TSV(LinkData)",
+    "label": "shogakkou_gaikyou"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年度5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "chugakkou-gaikyou",
+  "title": "中学校の概況",
+  "category": "子育て・教育",
+  "publisher": "学校教育課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8708i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8708i/link/chugakkou_gaikyou.txt",
+    "format": "TSV(LinkData)",
+    "label": "chugakkou_gaikyou"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年度5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "gakkou-shisetsu",
+  "title": "学校施設の概況",
+  "category": "子育て・教育",
+  "publisher": "学校教育課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8719i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8719i/link/gakkou_shisetsu.txt",
+    "format": "TSV(LinkData)",
+    "label": "gakkou_shisetsu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年度5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "koukou-seitosu",
+  "title": "高等学校概況（生徒数）",
+  "category": "子育て・教育",
+  "publisher": "学校教育課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8718i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8718i/link/koukou_seitosu.txt",
+    "format": "TSV(LinkData)",
+    "label": "koukou_seitosu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年度5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "koukou-teacher",
+  "title": "高等学校概況（教員数）",
+  "category": "子育て・教育",
+  "publisher": "学校教育課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8718i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8718i/link/koukou_teacher.txt",
+    "format": "TSV(LinkData)",
+    "label": "koukou_teacher"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-10",
+  "description": "松本市の統計参照、各年度5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "museum-jyoukyo",
+  "title": "市立博物館観覧状況",
+  "category": "子育て・教育",
+  "publisher": "博物館",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8717i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8717i/link/matsumoto_museum_jyoukyo.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_museum_jyoukyo"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-11",
+  "description": "松本市の統計参照、各年度5月1日現在のデータ、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "kisho",
+  "title": "気象実況",
+  "category": "その他",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8695i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8695i/link/matsumoto_kisho.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_kisho"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成12年度から令和5年度",
+  "updatedAt": "2025-06-11",
+  "description": "松本市の統計参照、平成12年度から令和5年度までのデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "elementary-and-junior-high-school-district-choukaibetsu",
+  "title": "小中学校通学区域",
+  "category": "子育て・教育",
+  "publisher": "学校教育課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9891i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9891i/link/matsumoto_elementary_and_junior_high_school_district_choukaibetsu.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_elementary_and_junior_high_school_district_choukaibetsu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2023-03-29",
+  "description": "令和5年4月1日時点の小中学校通学区域（町会別）です。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "kenchiku-kensuu",
+  "title": "建築確認・工事届・除却届件数",
+  "category": "建設",
+  "publisher": "建築指導課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s7816i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s7816i/link/kenchiku_kensuu.txt",
+    "format": "TSV(LinkData)",
+    "label": "kenchiku_kensuu"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成25年度～令和5年度",
+  "updatedAt": "2025-01-22",
+  "description": "松本市の平成25年度～令和5年度における建築確認・工事届・除却届件数",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "matsumotojou-riyoujoukyou",
+  "title": "松本城利用状況",
+  "category": "観光",
+  "publisher": "松本城管理課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s7815i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s7815i/link/matsumotojou_riyoujoukyou.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumotojou_riyoujoukyou"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "平成22年度～令和5年度",
+  "updatedAt": "2025-01-22",
+  "description": "平成22年度～令和5年度における松本城の利用状況",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "opendata-list-matsumoto-city-digital-map",
+  "title": "松本デジタルまっぷで掲載中のオープンデータ一覧",
+  "category": "その他",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9163i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9163i/link/matsumoto_opendata_list_matsumoto_city_digital_map.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_opendata_list_matsumoto_city_digital_map"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2023-04-27",
+  "description": "松本デジタルまっぷで掲載中のオープンデータ一覧",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "cashless-public-list",
+  "title": "キャッシュレス決済導入窓口等一覧表",
+  "category": "その他",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s10182i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10182i/link/matsumoto_cashless_public_list.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_cashless_public_list"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2025-02-21",
+  "description": "松本市のキャッシュレス決済導入窓口等一覧表です。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "public-facility",
+  "title": "公共施設データ",
+  "category": "その他",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9911i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9911i/link/matsumoto_public_facility.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_public_facility"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2025-05-27",
+  "description": "松本デジタルまっぷ掲載中の公共施設マップからAED設置個所、公衆トイレ、公衆無線アクセスポイントを除いたデータです。",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "medicalcorporation-hospital",
+  "title": "医療法人名簿（病院）",
+  "category": "福祉・保健・衛生",
+  "publisher": "保健総務課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9152i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9152i/link/matsumoto_04_medicalcorporation_hospital.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_04_medicalcorporation_hospital"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-03-23",
+  "description": "医療法人名簿（病院）",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "medicalcorporation-clinic",
+  "title": "医療法人名簿（診察所）",
+  "category": "福祉・保健・衛生",
+  "publisher": "保健総務課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9152i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9152i/link/matsumoto_05_medicalcorporation_clinic.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_05_medicalcorporation_clinic"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-03-23",
+  "description": "医療法人名簿（診察所）",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "homevisitmassage",
+  "title": "出張施術者",
+  "category": "福祉・保健・衛生",
+  "publisher": "保健総務課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9152i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9152i/link/matsumoto_08_homevisitmassage.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_08_homevisitmassage"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "2025年10月1日時点",
+  "updatedAt": "2026-03-23",
+  "description": "出張施術者の2025年10月1日時点データ",
+  "notes": [
+   "個人の氏名と開業年月日の一覧のため、API での再配信は保留（配信するかは要判断）"
+  ],
+  "converter": null
+ },
+ {
+  "id": "haikibutsu-unpan",
+  "title": "産業廃棄物収集運搬業",
+  "category": "福祉・保健・衛生",
+  "publisher": "廃棄物対策課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9890i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_01_haikibutsu_unpan.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_01_haikibutsu_unpan"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "令和8年4月1日時点",
+  "updatedAt": "2026-04-06",
+  "description": "産業廃棄物収集運搬業の令和8年4月1日時点データ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "haikibutsu-shobun",
+  "title": "産業廃棄物処分業",
+  "category": "福祉・保健・衛生",
+  "publisher": "廃棄物対策課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9890i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_02_haikibutsu_shobun.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_02_haikibutsu_shobun"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "令和8年4月1日時点",
+  "updatedAt": "2026-04-06",
+  "description": "産業廃棄物処分業の令和8年4月1日時点データ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "tokubetsu-haikibutsu-unpan",
+  "title": "特別管理産業廃棄物収集運搬業",
+  "category": "福祉・保健・衛生",
+  "publisher": "廃棄物対策課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9890i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_03_tokubetsu_haikibutsu_unpan.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_03_tokubetsu_haikibutsu_unpan"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "令和8年4月1日時点",
+  "updatedAt": "2026-04-06",
+  "description": "特別管理産業廃棄物収集運搬業の令和8年4月1日時点データ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "tokubetsu-haikibutsu-shobun",
+  "title": "特別管理産業廃棄物処分業",
+  "category": "福祉・保健・衛生",
+  "publisher": "廃棄物対策課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9890i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_04_tokubetsu_haikibutsu_shobun.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_04_tokubetsu_haikibutsu_shobun"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": "令和8年4月1日時点",
+  "updatedAt": "2026-04-06",
+  "description": "特別管理産業廃棄物処分業の令和8年4月1日時点データ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "ivento-itiran",
+  "title": "イベント一覧",
+  "category": "その他",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9164i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9164i/link/ivento_itiran.txt",
+    "format": "TSV(LinkData)",
+    "label": "ivento_itiran"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-04-20",
+  "description": "令和8年度に松本市で開催されるイベント一覧",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "shokuhin-kyoka-eigyo",
+  "title": "食品営業許可台帳",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8748i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8748i/link/shokuhin_kyoka_eigyo_matsumoto.txt",
+    "format": "TSV(LinkData)",
+    "label": "shokuhin_kyoka_eigyo_matsumoto"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-06",
+  "description": "松本市の食品営業許可台帳",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "barber",
+  "title": "理容所のデータ",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8757i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_barber.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_barber"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-15",
+  "description": "松本市の理容所のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "bath",
+  "title": "公衆浴場のデータ",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8757i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_bath.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_bath"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-15",
+  "description": "松本市の公衆浴場のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "beauty",
+  "title": "美容所のデータ",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8757i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_beauty.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_beauty"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-15",
+  "description": "松本市の美容所のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "cleaning",
+  "title": "クリーニング場のデータ",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8757i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_cleaning.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_cleaning"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-15",
+  "description": "松本市のクリーニング場のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "hall",
+  "title": "興行場のデータ",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8757i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_hall.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_hall"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-15",
+  "description": "松本市の興行場のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "hotel",
+  "title": "旅館業のデータ",
+  "category": "福祉・保健・衛生",
+  "publisher": "食品・生活衛生課",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s8757i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_hotel.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_hotel"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-07-15",
+  "description": "松本市の旅館業のデータ",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "opendata-list-linkdata",
+  "title": "LINKDATAで掲載中のオープンデータ一覧",
+  "category": "その他",
+  "publisher": "DX推進本部",
+  "source": "linkdata",
+  "sourcePageUrl": "https://linkdata.org/work/rdf1s9163i",
+  "files": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9163i/link/matsumoto_opendata_list_linkdata.txt",
+    "format": "TSV(LinkData)",
+    "label": "matsumoto_opendata_list_linkdata"
+   }
+  ],
+  "format": "TSV / Excel / RDF（LinkData）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）に「公開しているデータについてはCC-BY4.0の下に提供」と記載。LinkDataの一覧上のライセンス欄は「CC BY」"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2022-03-29",
+  "description": "LINKDATAで掲載中のオープンデータ一覧",
+  "notes": [],
+  "converter": "linkdata"
+ },
+ {
+  "id": "wagmap-23",
+  "title": "庁舎",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=23&mids=3",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_23.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_23.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_23.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-24",
+  "title": "教育・文化・スポーツ",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=24&mids=3",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_24.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_24.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_24.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-25",
+  "title": "消防・防災",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=25&mids=3",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_25.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_25.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_25.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-26",
+  "title": "福祉・保健",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=26&mids=3",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_26.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_26.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_26.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-28",
+  "title": "上下水道",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=28&mids=3",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_28.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_28.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_28.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-29",
+  "title": "その他",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=29&mids=3",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_29.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_29.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_29.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1101",
+  "title": "病院",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1101&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1101.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1101.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1101.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1101.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1102",
+  "title": "一般診療所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1102&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1102.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1102.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1102.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1102.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1103",
+  "title": "歯科診療所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1103&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1103.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1103.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1103.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1103.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1104",
+  "title": "助産所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1104&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1104.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1104.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1104.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1104.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1105",
+  "title": "あん摩マッサージ指圧・はり・きゅう施術所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1105&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1105.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1105.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1105.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1105.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1106",
+  "title": "柔道整復施術所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1106&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1106.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1106.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1106.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1106.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1107",
+  "title": "歯科技工所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1107&mids=50",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1107.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/SHAPE/opendata_1107.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/KML/opendata_1107.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/JSON/opendata_1107.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-223",
+  "title": "バス停留所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "公共交通課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=223&mids=8",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_223.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/SHAPE/opendata_223.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/KML/opendata_223.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-30",
+  "title": "ＡＥＤ設置箇所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "健康づくり課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=30&mids=21",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_30.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_30.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_30.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-34",
+  "title": "介護サービス事業所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "高齢福祉課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=34&mids=22",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_22/CSV/opendata_34.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_22/SHAPE/opendata_34.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_22/KML/opendata_34.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-32",
+  "title": "公衆無線LANアクセスポイント",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "DX推進本部",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=32&mids=23",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_32.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_32.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_32.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-31",
+  "title": "公衆トイレ",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "環境保全課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=31&mids=24",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_31.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_31.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_31.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-27",
+  "title": "子育て施設",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保育課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=27&mids=25",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_27.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/SHAPE/opendata_27.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/KML/opendata_27.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-901",
+  "title": "シェアサイクルステーション",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "自転車推進課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=901&mids=29",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/CSV/opendata_901.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/SHAPE/opendata_901.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/KML/opendata_901.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-1100",
+  "title": "医療救護所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "保健総務課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=1100&mids=41",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_40/CSV/opendata_1100.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_40/SHAPE/opendata_1100.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_40/KML/opendata_1100.kml",
+    "format": "KML"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_40/JSON/opendata_1100.geojson",
+    "format": "GEOJSON"
+   }
+  ],
+  "format": "CSV / Shapefile / KML / GEOJSON",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-66",
+  "title": "避難所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "消防防災課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=66&mids=4",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_66.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/SHAPE/opendata_66.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/KML/opendata_66.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-67",
+  "title": "避難場所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "消防防災課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=67&mids=5",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_67.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/SHAPE/opendata_67.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/KML/opendata_67.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-123",
+  "title": "福祉避難所",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "消防防災課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=123&mids=4",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_123.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/SHAPE/opendata_123.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/KML/opendata_123.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-250",
+  "title": "消火栓",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "上水道課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=250&mids=9",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/CSV/opendata_250.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/SHAPE/opendata_250.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/KML/opendata_250.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-251",
+  "title": "防火水槽",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "消防防災課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=251&mids=9",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/CSV/opendata_251.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/SHAPE/opendata_251.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/KML/opendata_251.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-261",
+  "title": "指定文化財",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "文化財課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=261&mids=27",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_27/CSV/opendata_261.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_27/SHAPE/opendata_261.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_27/KML/opendata_261.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-33",
+  "title": "博物館",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "博物館",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=33&mids=28",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_20/CSV/opendata_33.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_20/SHAPE/opendata_33.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_20/KML/opendata_33.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-35",
+  "title": "観光",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "観光プロモーション課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenDataDetail?lid=35&mids=28",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_28/CSV/opendata_35.csv",
+    "format": "CSV"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_28/SHAPE/opendata_35.zip",
+    "format": "ZIP"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_28/KML/opendata_35.kml",
+    "format": "KML"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "wagmap-bus-routes",
+  "title": "バス路線（37レイヤー統合）",
+  "category": "地図データ（松本デジタルまっぷ）",
+  "publisher": "公共交通課",
+  "source": "wagmap",
+  "sourcePageUrl": "https://www2.wagmap.jp/matsumoto/OpenData?mids=8&pno=1",
+  "files": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_197.csv",
+    "format": "CSV",
+    "label": "鹿教湯温泉線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_186.csv",
+    "format": "CSV",
+    "label": "梓川_波田線_C線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_200.csv",
+    "format": "CSV",
+    "label": "上高地線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_198.csv",
+    "format": "CSV",
+    "label": "寿台線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_214.csv",
+    "format": "CSV",
+    "label": "波田循環バス_温泉便東部"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_217.csv",
+    "format": "CSV",
+    "label": "波田循環バス_買物便東部"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_187.csv",
+    "format": "CSV",
+    "label": "稲核線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_180.csv",
+    "format": "CSV",
+    "label": "アルプス公園線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_193.csv",
+    "format": "CSV",
+    "label": "四賀線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_188.csv",
+    "format": "CSV",
+    "label": "横田信大循環線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_203.csv",
+    "format": "CSV",
+    "label": "新村_平田線_B線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_190.csv",
+    "format": "CSV",
+    "label": "空港_朝日線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_194.csv",
+    "format": "CSV",
+    "label": "市営バス四賀線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_195.csv",
+    "format": "CSV",
+    "label": "市営バス奈川線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_208.csv",
+    "format": "CSV",
+    "label": "朝日村村営バス広丘線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_216.csv",
+    "format": "CSV",
+    "label": "波田循環バス_買物便中部"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_192.csv",
+    "format": "CSV",
+    "label": "山形線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_183.csv",
+    "format": "CSV",
+    "label": "タウンスニーカー南コース"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_181.csv",
+    "format": "CSV",
+    "label": "タウンスニーカー西コース"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_182.csv",
+    "format": "CSV",
+    "label": "タウンスニーカー東コース"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_211.csv",
+    "format": "CSV",
+    "label": "南部循環線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_189.csv",
+    "format": "CSV",
+    "label": "岡田線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_199.csv",
+    "format": "CSV",
+    "label": "松原線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_196.csv",
+    "format": "CSV",
+    "label": "市営四賀線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_209.csv",
+    "format": "CSV",
+    "label": "島内_新村線_A線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_185.csv",
+    "format": "CSV",
+    "label": "ほしみ線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_202.csv",
+    "format": "CSV",
+    "label": "新浅間線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_206.csv",
+    "format": "CSV",
+    "label": "大久保工場団地線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_210.csv",
+    "format": "CSV",
+    "label": "内田線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_215.csv",
+    "format": "CSV",
+    "label": "波田循環バス_買物便西部"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_207.csv",
+    "format": "CSV",
+    "label": "中山線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_191.csv",
+    "format": "CSV",
+    "label": "今井_村井線_D線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_213.csv",
+    "format": "CSV",
+    "label": "波田循環バス_温泉便中部"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_184.csv",
+    "format": "CSV",
+    "label": "タウンスニーカー北コース"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_212.csv",
+    "format": "CSV",
+    "label": "入山辺線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_201.csv",
+    "format": "CSV",
+    "label": "信大横田循環線"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_205.csv",
+    "format": "CSV",
+    "label": "浅間線"
+   }
+  ],
+  "format": "CSV / Shapefile / KML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本デジタルまっぷの各データ詳細にCC BYのアイコン、同サイトの利用規約（平成30年10月1日策定の松本市オープンデータ利用規約）でCC BY 4.0に従った出典記載を求めている。松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）にもCC-BY4.0と記載"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-22",
+  "description": null,
+  "notes": [
+   "バス路線の各レイヤーを1つに統合。路線名は各行の「バス系統」「分類」列を参照（一覧上のデータ名と説明が食い違うレイヤーがあるため）"
+  ],
+  "converter": "wagmap-csv"
+ },
+ {
+  "id": "kanko-riyosha-nenbetsu",
+  "title": "松本市観光地延利用者数（年別）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133149.xls",
+    "format": "XLS"
+   }
+  ],
+  "format": "Excel(.xls) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "平成7年〜令和7年（各年1〜12月）",
+  "updatedAt": "2026-08-25",
+  "description": "観光地（施設）別・年別の延利用者数（観光入込客数）",
+  "notes": [
+   "オープンデータ一覧の担当課表記は「観光プロモーション課」"
+  ],
+  "converter": "kanko-nenbetsu"
+ },
+ {
+  "id": "kanko-riyosha-getsubetsu",
+  "title": "松本市観光地延利用者数（月別・最新年）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133151.xls",
+    "format": "XLS"
+   }
+  ],
+  "format": "Excel(.xls) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "令和7年（2025年）1〜12月",
+  "updatedAt": "2026-08-25",
+  "description": "観光地（施設）別・月別の延利用者数。ファイルは2年比較のシート構成で、最新年（最終シートの下段）だけを取り出す",
+  "notes": [],
+  "converter": "kanko-riyosha-getsubetsu"
+ },
+ {
+  "id": "gaikokujin-shukuhaku-nenbetsu",
+  "title": "松本市外国人宿泊者数（年別）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/130239.xlsx",
+    "format": "XLSX"
+   }
+  ],
+  "format": "Excel(.xlsx) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "平成19年〜令和7年（各年1〜12月）",
+  "updatedAt": "2026-06-19",
+  "description": "国・地域別、エリア別の外国人延宿泊者数（人泊）",
+  "notes": [],
+  "converter": "gaikokujin-nenbetsu"
+ },
+ {
+  "id": "gaikokujin-shukuhaku-getsubetsu",
+  "title": "松本市外国人宿泊者数（月別・最新年）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/130242.xls",
+    "format": "XLS"
+   }
+  ],
+  "format": "Excel(.xls) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "令和7年（2025年）1〜12月",
+  "updatedAt": "2026-06-19",
+  "description": "国・地域別・月別の外国人延宿泊者数（人泊）。最新年のシートだけを取り出す",
+  "notes": [],
+  "converter": "gaikokujin-getsubetsu"
+ },
+ {
+  "id": "nihonjin-shukuhaku",
+  "title": "日本人宿泊者数【参考値】",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/131281.xlsx",
+    "format": "XLSX"
+   }
+  ],
+  "format": "Excel(.xlsx) / PDF",
+  "license": {
+   "id": "unknown",
+   "name": "不明（オープンデータ一覧に記載なし）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "観光統計ページに掲載されているが、松本市オープンデータサイトの一覧に名前がない。CC BY 4.0 の対象か不明（市に確認が必要）"
+  },
+  "latestPeriod": "平成25年〜令和7年",
+  "updatedAt": "2026-07-08",
+  "description": null,
+  "notes": [
+   "機械判読はできるがライセンス対象かグレー。市（観光ブランド課）への確認待ち"
+  ],
+  "converter": null
+ },
+ {
+  "id": "kanko-tokei-bunseki",
+  "title": "松本市の観光統計分析",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133152.pdf",
+    "format": "PDF"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし。NTTドコモ「モバイル空間統計」など第三者の数値・図を含む"
+  },
+  "latestPeriod": "令和8年8月25日時点",
+  "updatedAt": "2026-08-25",
+  "description": null,
+  "notes": [],
+  "converter": null
+ },
+ {
+  "id": "kanko-doko-chosa",
+  "title": "観光動向調査報告書（令和7年度）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/128265.pdf",
+    "format": "PDF"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/128266.pdf",
+    "format": "PDF",
+    "label": "概要版"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし"
+  },
+  "latestPeriod": "令和7年度",
+  "updatedAt": "2026-05-01",
+  "description": null,
+  "notes": [
+   "令和4〜6年度版も同ページに掲載"
+  ],
+  "converter": null
+ },
+ {
+  "id": "kanko-data-bunseki-report",
+  "title": "観光データ調査分析事業レポート・インバウンド分析レポート（令和4年度）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/74660.pdf",
+    "format": "PDF"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/93328.pdf",
+    "format": "PDF",
+    "label": "別冊"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/74662.pdf",
+    "format": "PDF",
+    "label": "抜粋版"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/72174.pdf",
+    "format": "PDF",
+    "label": "インバウンド分析"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし。NTTタウンページ、Vpon JAPAN、Mapbox/OpenStreetMap、Google map など第三者の権利表示あり"
+  },
+  "latestPeriod": "令和4年度",
+  "updatedAt": "2024-06-10",
+  "description": null,
+  "notes": [],
+  "converter": null
+ },
+ {
+  "id": "kanko-shimin-ishiki-chosa",
+  "title": "観光における市民意識調査結果（令和7年度）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/123534.pdf",
+    "format": "PDF"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし"
+  },
+  "latestPeriod": "令和7年度",
+  "updatedAt": "2026-02-26",
+  "description": null,
+  "notes": [
+   "令和6年度版も同ページに掲載"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "信大横田循環線、浅間線、美ヶ原温泉線、岡田線、空港今井線など17路線",
+  "notes": [
+   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2",
+  "title": "バス情報データ（GTFS-JP）地域連携バス",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "タウンスニーカー各コース、南部循環線、四賀循環線、波田循環バスなど20路線",
+  "notes": [
+   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+  ],
+  "converter": null
+ },
+ {
+  "id": "plateau-3d-city-model",
+  "title": "3D都市モデル（Project PLATEAU）松本市（2020年度）",
+  "category": "建設",
+  "publisher": "都市計画課（データ整備: 国土交通省 都市局）",
+  "source": "g-spatial",
+  "sourcePageUrl": "https://www.geospatial.jp/ckan/dataset/plateau-20202-matsumoto-shi-2020",
+  "files": [
+   {
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20202-matsumoto-shi-2020",
+    "format": "CityGML ほか"
+   }
+  ],
+  "format": "CityGML / 3D Tiles / MVT など",
+  "license": {
+   "id": "PLATEAU-Site-Policy",
+   "name": "PLATEAU Site Policy「3. 著作権について」",
+   "url": "https://www.mlit.go.jp/plateau/site-policy/",
+   "openData": true,
+   "basis": "市の3D都市モデルページ（https://www.city.matsumoto.nagano.jp/soshiki/81/5301.html）に「G空間情報センターでオープンデータ化されており、誰でも自由に使用」と記載。G空間情報センター上のライセンス表記は PLATEAU Site Policy"
+  },
+  "latestPeriod": "2020年度",
+  "updatedAt": "2026-09-08",
+  "description": null,
+  "notes": [
+   "大容量の3Dデータで、レコード形式のAPIには向かない。配信方法（R2に原本を置く等）を別途検討"
+  ],
+  "converter": null
+ },
+ {
+  "id": "chiku-chokai-ichiran",
+  "title": "松本市地区別町会一覧",
+  "category": "人口・世帯",
+  "publisher": "地域づくり課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3577.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/70201.pdf",
+    "format": "PDF"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和5年4月1日現在",
+  "updatedAt": "2023-04-01",
+  "description": null,
+  "notes": [
+   "PDFのみ。表の抽出が必要"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gomi-wakekata",
+  "title": "家庭ごみ・資源物の分け方・出し方（令和8年度）",
+  "category": "福祉・保健・衛生",
+  "publisher": "環境業務課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/2831.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133616.pdf",
+    "format": "PDF",
+    "label": "日本語"
+   }
+  ],
+  "format": "PDF（9言語）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和8年度",
+  "updatedAt": "2026-04-01",
+  "description": null,
+  "notes": [
+   "PDFのみ（日本語版と8言語版）"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gomi-shushu-nittei",
+  "title": "ごみ・資源物収集日程表（令和8年度）",
+  "category": "福祉・保健・衛生",
+  "publisher": "環境業務課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+    "format": "PDF（地区別41ファイル）+ HTML表"
+   }
+  ],
+  "format": "PDF / HTML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和8年度",
+  "updatedAt": "2026-04-01",
+  "description": null,
+  "notes": [
+   "地区別のPDFカレンダー41件と、ページ内の地区・町会対応表（HTML）"
+  ],
+  "converter": null
+ },
+ {
+  "id": "shimin-katsudo-dantai",
+  "title": "市民活動サポートセンター登録団体一覧",
+  "category": "その他",
+  "publisher": "地域づくり課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
+    "format": "HTML"
+   }
+  ],
+  "format": "HTML（表）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-14",
+  "description": null,
+  "notes": [
+   "HTMLの表のみ。代表者の個人名を含むので、配信するかは要判断"
+  ],
+  "converter": null
+ }
+]

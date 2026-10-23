@@ -1,0 +1,73 @@
+# AGENTS.md（このリポジトリで作業する人・エージェント向け）
+
+松本市のオープンデータを JSON API として配信する Cloudflare Workers アプリ（TypeScript + Hono）。
+API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)、整備状況は [docs/PROGRESS.md](docs/PROGRESS.md)。
+
+## 絶対に守ること
+
+- **デプロイしない**。`wrangler deploy`（`--dry-run` を除く）、Cloudflare のリソース作成、ドメイン設定、本番環境への操作は、オーナーの明示的な指示があるまでしない。予定ドメイン `api.code4matsumoto.org` は `wrangler.jsonc` にコメントで書いてあるだけ
+- **main に直接 push しない・force push しない**。作業はブランチを切り、PR を出す（`feat/…`, `data/…`, `fix/…`, `docs/…`）
+- **オープンデータとして明示されたものだけ配信する**（下の「ライセンスのルール」）
+- 秘密情報・`node_modules`・`.wrangler` などをコミットしない（`.gitignore` 済み）
+
+## セットアップ
+
+Node.js 22 以上（wrangler の要件）。npm は 11 系を推奨（npm 10.9 で `edgesOut` のエラーが出る環境があった）。
+
+```sh
+npm ci            # 失敗したら npx -y npm@11 ci
+npm test          # vitest（Workers ランタイム上で実ルートを叩く）
+npm run typecheck
+npm run dev       # wrangler dev → http://localhost:8787
+```
+
+## コマンド
+
+| コマンド | 内容 |
+|---|---|
+| `npm run catalog` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す |
+| `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る |
+| `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |
+| `npm test` / `npm run typecheck` / `npm run dev` | 上記 |
+
+データを更新したら `npm run data && npm run progress && npm test` を通してからコミットする。
+
+## 構成
+
+```
+catalog/manual.json     LinkData・デジタルまっぷ以外（市サイト、GTFS、PLATEAU 等）を手で書いた一覧
+scripts/build-catalog.ts 一覧の生成（LinkData 一覧 TSV、デジタルまっぷの一覧ページ、manual.json）
+scripts/fetch-data.ts    取得と変換（converter ごとの関数）
+scripts/progress.ts      PROGRESS.md 生成
+data/catalog.json        データ一覧（生成物・コミットする）
+data/records/*.json      レコード（生成物・コミットする）。Worker の静的アセットとして同梱
+data/records-index.json  レコードの列定義・件数など（生成物）。Worker にバンドル
+src/index.ts             API（@hono/zod-openapi。OpenAPI はルート定義から生成）
+src/types.ts             catalog / records の型
+test/api.test.ts         API テスト
+```
+
+## データセットを追加・整備する手順
+
+1. 一覧に無ければ追加する。LinkData・デジタルまっぷにあるものは `npm run catalog` で自動で入る。それ以外は `catalog/manual.json` に書く（`id`, `title`, `category`, `publisher`, `source`, `sourcePageUrl`, `files`, `format`, `license`, `latestPeriod`, `updatedAt`, `description`, `notes`, `converter`）
+2. ライセンスを一次情報で確認し、`license.basis` に「どのページに何と書いてあったか」を書く
+3. 既存の converter（`linkdata`, `wagmap-csv`）で足りなければ `scripts/fetch-data.ts` に関数を足す。返す `processing` には加工内容を日本語で書く（CC BY の「変更した旨」の表示に使われる）。列に単位・説明が必要なら `columns` に書く
+4. `npm run data -- <id>` → 出力を目で確認 → `npm run progress` → `npm test`
+5. ブランチを切ってコミットし、PR を出す。対応する GitHub Issue をリンクする
+
+## 規約
+
+- **ID**: 英小文字・数字・ハイフン。一度公開したら変えない。LinkData は作品ファイル名から年月を除いたもの（`nenreibetsu-danjobetsu`）、デジタルまっぷは `wagmap-<レイヤーID>`
+- **最新年のみ**: 各データの最新年のファイルだけを対象にする（月次なら最新年の全月）。過去年は別 Issue
+- **列名**: 公開元の表記を保つ。独自変換するときは縦持ちにし、単位を `unit` に書く
+- **値**: 空欄は `null`。数値列の判定は `scripts/lib.ts` の `toRecords`（コード・番号・電話等は文字列のまま）
+- **日付・時刻**: 取得日は JST の `YYYY-MM-DD`
+- **ドキュメントは日本語**
+- 小さく書く。足す前に削れないか考える。完了と言う前に実データ・実ルートで確かめる
+
+## ライセンスのルール
+
+- `license.openData: true` は、公開元がオープンデータ（CC BY 4.0 など再配布可能なライセンス）として**明示**しているものだけ
+- 明示が無い・不明なものは `openData: false`（`license.id: "unknown"`）にして一覧にだけ載せる。推測で true にしない
+- 個人名を含むなど、ライセンス上は可能でも配信に注意が要るものは `converter: null` にして保留し、`notes` に理由を書く（例: `homevisitmassage`）
+- 配信するデータには出典・ライセンス・取得日・加工内容が必ずレスポンスに入る（`src/index.ts` の `attribution`）

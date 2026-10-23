@@ -1,0 +1,477 @@
+[
+ {
+  "id": "kanko-riyosha-nenbetsu",
+  "title": "松本市観光地延利用者数（年別）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133149.xls",
+    "format": "XLS"
+   }
+  ],
+  "format": "Excel(.xls) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "平成7年〜令和7年（各年1〜12月）",
+  "updatedAt": "2026-08-25",
+  "description": "観光地（施設）別・年別の延利用者数（観光入込客数）",
+  "notes": [
+   "オープンデータ一覧の担当課表記は「観光プロモーション課」"
+  ],
+  "converter": "kanko-nenbetsu"
+ },
+ {
+  "id": "kanko-riyosha-getsubetsu",
+  "title": "松本市観光地延利用者数（月別・最新年）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133151.xls",
+    "format": "XLS"
+   }
+  ],
+  "format": "Excel(.xls) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "令和7年（2025年）1〜12月",
+  "updatedAt": "2026-08-25",
+  "description": "観光地（施設）別・月別の延利用者数。ファイルは2年比較のシート構成で、最新年（最終シートの下段）だけを取り出す",
+  "notes": [],
+  "converter": "kanko-riyosha-getsubetsu"
+ },
+ {
+  "id": "gaikokujin-shukuhaku-nenbetsu",
+  "title": "松本市外国人宿泊者数（年別）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/130239.xlsx",
+    "format": "XLSX"
+   }
+  ],
+  "format": "Excel(.xlsx) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "平成19年〜令和7年（各年1〜12月）",
+  "updatedAt": "2026-06-19",
+  "description": "国・地域別、エリア別の外国人延宿泊者数（人泊）",
+  "notes": [],
+  "converter": "gaikokujin-nenbetsu"
+ },
+ {
+  "id": "gaikokujin-shukuhaku-getsubetsu",
+  "title": "松本市外国人宿泊者数（月別・最新年）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/130242.xls",
+    "format": "XLS"
+   }
+  ],
+  "format": "Excel(.xls) / PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の「観光」欄に観光統計ページと「松本市観光地延利用客数（観光入込客数）」「松本市外国人宿泊者数」が掲載され、同サイトでCC-BY4.0と明記。観光統計ページ自体にはライセンス表示なし"
+  },
+  "latestPeriod": "令和7年（2025年）1〜12月",
+  "updatedAt": "2026-06-19",
+  "description": "国・地域別・月別の外国人延宿泊者数（人泊）。最新年のシートだけを取り出す",
+  "notes": [],
+  "converter": "gaikokujin-getsubetsu"
+ },
+ {
+  "id": "nihonjin-shukuhaku",
+  "title": "日本人宿泊者数【参考値】",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/131281.xlsx",
+    "format": "XLSX"
+   }
+  ],
+  "format": "Excel(.xlsx) / PDF",
+  "license": {
+   "id": "unknown",
+   "name": "不明（オープンデータ一覧に記載なし）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "観光統計ページに掲載されているが、松本市オープンデータサイトの一覧に名前がない。CC BY 4.0 の対象か不明（市に確認が必要）"
+  },
+  "latestPeriod": "平成25年〜令和7年",
+  "updatedAt": "2026-07-08",
+  "description": null,
+  "notes": [
+   "機械判読はできるがライセンス対象かグレー。市（観光ブランド課）への確認待ち"
+  ],
+  "converter": null
+ },
+ {
+  "id": "kanko-tokei-bunseki",
+  "title": "松本市の観光統計分析",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133152.pdf",
+    "format": "PDF"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし。NTTドコモ「モバイル空間統計」など第三者の数値・図を含む"
+  },
+  "latestPeriod": "令和8年8月25日時点",
+  "updatedAt": "2026-08-25",
+  "description": null,
+  "notes": [],
+  "converter": null
+ },
+ {
+  "id": "kanko-doko-chosa",
+  "title": "観光動向調査報告書（令和7年度）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/128265.pdf",
+    "format": "PDF"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/128266.pdf",
+    "format": "PDF",
+    "label": "概要版"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし"
+  },
+  "latestPeriod": "令和7年度",
+  "updatedAt": "2026-05-01",
+  "description": null,
+  "notes": [
+   "令和4〜6年度版も同ページに掲載"
+  ],
+  "converter": null
+ },
+ {
+  "id": "kanko-data-bunseki-report",
+  "title": "観光データ調査分析事業レポート・インバウンド分析レポート（令和4年度）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/74660.pdf",
+    "format": "PDF"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/93328.pdf",
+    "format": "PDF",
+    "label": "別冊"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/74662.pdf",
+    "format": "PDF",
+    "label": "抜粋版"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/72174.pdf",
+    "format": "PDF",
+    "label": "インバウンド分析"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし。NTTタウンページ、Vpon JAPAN、Mapbox/OpenStreetMap、Google map など第三者の権利表示あり"
+  },
+  "latestPeriod": "令和4年度",
+  "updatedAt": "2024-06-10",
+  "description": null,
+  "notes": [],
+  "converter": null
+ },
+ {
+  "id": "kanko-shimin-ishiki-chosa",
+  "title": "観光における市民意識調査結果（令和7年度）",
+  "category": "観光",
+  "publisher": "観光ブランド課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/76/70854.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/123534.pdf",
+    "format": "PDF"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "unknown",
+   "name": "ライセンス表示なし（サイト全体の著作権表示が適用）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "オープンデータ一覧に記載なし"
+  },
+  "latestPeriod": "令和7年度",
+  "updatedAt": "2026-02-26",
+  "description": null,
+  "notes": [
+   "令和6年度版も同ページに掲載"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "信大横田循環線、浅間線、美ヶ原温泉線、岡田線、空港今井線など17路線",
+  "notes": [
+   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2",
+  "title": "バス情報データ（GTFS-JP）地域連携バス",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "タウンスニーカー各コース、南部循環線、四賀循環線、波田循環バスなど20路線",
+  "notes": [
+   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+  ],
+  "converter": null
+ },
+ {
+  "id": "plateau-3d-city-model",
+  "title": "3D都市モデル（Project PLATEAU）松本市（2020年度）",
+  "category": "建設",
+  "publisher": "都市計画課（データ整備: 国土交通省 都市局）",
+  "source": "g-spatial",
+  "sourcePageUrl": "https://www.geospatial.jp/ckan/dataset/plateau-20202-matsumoto-shi-2020",
+  "files": [
+   {
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20202-matsumoto-shi-2020",
+    "format": "CityGML ほか"
+   }
+  ],
+  "format": "CityGML / 3D Tiles / MVT など",
+  "license": {
+   "id": "PLATEAU-Site-Policy",
+   "name": "PLATEAU Site Policy「3. 著作権について」",
+   "url": "https://www.mlit.go.jp/plateau/site-policy/",
+   "openData": true,
+   "basis": "市の3D都市モデルページ（https://www.city.matsumoto.nagano.jp/soshiki/81/5301.html）に「G空間情報センターでオープンデータ化されており、誰でも自由に使用」と記載。G空間情報センター上のライセンス表記は PLATEAU Site Policy"
+  },
+  "latestPeriod": "2020年度",
+  "updatedAt": "2026-09-08",
+  "description": null,
+  "notes": [
+   "大容量の3Dデータで、レコード形式のAPIには向かない。配信方法（R2に原本を置く等）を別途検討"
+  ],
+  "converter": null
+ },
+ {
+  "id": "chiku-chokai-ichiran",
+  "title": "松本市地区別町会一覧",
+  "category": "人口・世帯",
+  "publisher": "地域づくり課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3577.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/70201.pdf",
+    "format": "PDF"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和5年4月1日現在",
+  "updatedAt": "2023-04-01",
+  "description": null,
+  "notes": [
+   "PDFのみ。表の抽出が必要"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gomi-wakekata",
+  "title": "家庭ごみ・資源物の分け方・出し方（令和8年度）",
+  "category": "福祉・保健・衛生",
+  "publisher": "環境業務課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/2831.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133616.pdf",
+    "format": "PDF",
+    "label": "日本語"
+   }
+  ],
+  "format": "PDF（9言語）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和8年度",
+  "updatedAt": "2026-04-01",
+  "description": null,
+  "notes": [
+   "PDFのみ（日本語版と8言語版）"
+  ],
+  "converter": null
+ },
+ {
+  "id": "gomi-shushu-nittei",
+  "title": "ごみ・資源物収集日程表（令和8年度）",
+  "category": "福祉・保健・衛生",
+  "publisher": "環境業務課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+    "format": "PDF（地区別41ファイル）+ HTML表"
+   }
+  ],
+  "format": "PDF / HTML",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和8年度",
+  "updatedAt": "2026-04-01",
+  "description": null,
+  "notes": [
+   "地区別のPDFカレンダー41件と、ページ内の地区・町会対応表（HTML）"
+  ],
+  "converter": null
+ },
+ {
+  "id": "shimin-katsudo-dantai",
+  "title": "市民活動サポートセンター登録団体一覧",
+  "category": "その他",
+  "publisher": "地域づくり課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
+    "format": "HTML"
+   }
+  ],
+  "format": "HTML（表）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": null,
+  "updatedAt": "2026-10-14",
+  "description": null,
+  "notes": [
+   "HTMLの表のみ。代表者の個人名を含むので、配信するかは要判断"
+  ],
+  "converter": null
+ }
+]

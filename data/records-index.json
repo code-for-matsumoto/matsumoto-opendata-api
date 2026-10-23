@@ -1,0 +1,6514 @@
+{
+ "barber": {
+  "datasetId": "barber",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_barber.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "施設郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "施設所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業者",
+    "type": "string"
+   },
+   {
+    "name": "検査確認日",
+    "type": "string"
+   },
+   {
+    "name": "検査確認番号",
+    "type": "string"
+   }
+  ],
+  "total": 165
+ },
+ "bath": {
+  "datasetId": "bath",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_bath.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "施設郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "施設所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業者",
+    "type": "string"
+   },
+   {
+    "name": "種別",
+    "type": "string"
+   },
+   {
+    "name": "許可日",
+    "type": "string"
+   },
+   {
+    "name": "許可番号",
+    "type": "string"
+   }
+  ],
+  "total": 126
+ },
+ "beauty": {
+  "datasetId": "beauty",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_beauty.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "施設郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "施設所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業者",
+    "type": "string"
+   },
+   {
+    "name": "検査確認日",
+    "type": "string"
+   },
+   {
+    "name": "検査確認番号",
+    "type": "string"
+   }
+  ],
+  "total": 710
+ },
+ "cashless-public-list": {
+  "datasetId": "cashless-public-list",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10182i/link/matsumoto_cashless_public_list.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名,",
+    "type": "string"
+   },
+   {
+    "name": "所属名または施設種別名",
+    "type": "string"
+   },
+   {
+    "name": "歳入１",
+    "type": "string"
+   },
+   {
+    "name": "歳入２",
+    "type": "string"
+   },
+   {
+    "name": "歳入３",
+    "type": "string"
+   },
+   {
+    "name": "歳入４",
+    "type": "string"
+   },
+   {
+    "name": "歳入５",
+    "type": "string"
+   },
+   {
+    "name": "歳入６",
+    "type": "string"
+   },
+   {
+    "name": "歳入７",
+    "type": "string"
+   },
+   {
+    "name": "歳入８",
+    "type": "string"
+   },
+   {
+    "name": "歳入９",
+    "type": "string"
+   },
+   {
+    "name": "歳入１０",
+    "type": "string"
+   },
+   {
+    "name": "歳入１１",
+    "type": "string"
+   },
+   {
+    "name": "歳入１２",
+    "type": "string"
+   },
+   {
+    "name": "歳入１３",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   }
+  ],
+  "total": 101
+ },
+ "chikubetsu-nenreibetsu": {
+  "datasetId": "chikubetsu-nenreibetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202601.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202602.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202603.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202604.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202605.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202606.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202607.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10407i/link/chikubetsu_nenreibetsu_202608.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換し、月別ファイルを「基準年月」列付きで連結。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "地区名",
+    "type": "string"
+   },
+   {
+    "name": "0歳男",
+    "type": "number"
+   },
+   {
+    "name": "0歳女",
+    "type": "number"
+   },
+   {
+    "name": "1歳男",
+    "type": "number"
+   },
+   {
+    "name": "1歳女",
+    "type": "number"
+   },
+   {
+    "name": "2歳男",
+    "type": "number"
+   },
+   {
+    "name": "2歳女",
+    "type": "number"
+   },
+   {
+    "name": "3歳男",
+    "type": "number"
+   },
+   {
+    "name": "3歳女",
+    "type": "number"
+   },
+   {
+    "name": "4歳男",
+    "type": "number"
+   },
+   {
+    "name": "4歳女",
+    "type": "number"
+   },
+   {
+    "name": "5歳男",
+    "type": "number"
+   },
+   {
+    "name": "5歳女",
+    "type": "number"
+   },
+   {
+    "name": "6歳男",
+    "type": "number"
+   },
+   {
+    "name": "6歳女",
+    "type": "number"
+   },
+   {
+    "name": "7歳男",
+    "type": "number"
+   },
+   {
+    "name": "7歳女",
+    "type": "number"
+   },
+   {
+    "name": "8歳男",
+    "type": "number"
+   },
+   {
+    "name": "8歳女",
+    "type": "number"
+   },
+   {
+    "name": "9歳男",
+    "type": "number"
+   },
+   {
+    "name": "9歳女",
+    "type": "number"
+   },
+   {
+    "name": "10歳男",
+    "type": "number"
+   },
+   {
+    "name": "10歳女",
+    "type": "number"
+   },
+   {
+    "name": "11歳男",
+    "type": "number"
+   },
+   {
+    "name": "11歳女",
+    "type": "number"
+   },
+   {
+    "name": "12歳男",
+    "type": "number"
+   },
+   {
+    "name": "12歳女",
+    "type": "number"
+   },
+   {
+    "name": "13歳男",
+    "type": "number"
+   },
+   {
+    "name": "13歳女",
+    "type": "number"
+   },
+   {
+    "name": "14歳男",
+    "type": "number"
+   },
+   {
+    "name": "14歳女",
+    "type": "number"
+   },
+   {
+    "name": "15歳男",
+    "type": "number"
+   },
+   {
+    "name": "15歳女",
+    "type": "number"
+   },
+   {
+    "name": "16歳男",
+    "type": "number"
+   },
+   {
+    "name": "16歳女",
+    "type": "number"
+   },
+   {
+    "name": "17歳男",
+    "type": "number"
+   },
+   {
+    "name": "17歳女",
+    "type": "number"
+   },
+   {
+    "name": "18歳男",
+    "type": "number"
+   },
+   {
+    "name": "18歳女",
+    "type": "number"
+   },
+   {
+    "name": "19歳男",
+    "type": "number"
+   },
+   {
+    "name": "19歳女",
+    "type": "number"
+   },
+   {
+    "name": "20歳男",
+    "type": "number"
+   },
+   {
+    "name": "20歳女",
+    "type": "number"
+   },
+   {
+    "name": "21歳男",
+    "type": "number"
+   },
+   {
+    "name": "21歳女",
+    "type": "number"
+   },
+   {
+    "name": "22歳男",
+    "type": "number"
+   },
+   {
+    "name": "22歳女",
+    "type": "number"
+   },
+   {
+    "name": "23歳男",
+    "type": "number"
+   },
+   {
+    "name": "23歳女",
+    "type": "number"
+   },
+   {
+    "name": "24歳男",
+    "type": "number"
+   },
+   {
+    "name": "24歳女",
+    "type": "number"
+   },
+   {
+    "name": "25歳男",
+    "type": "number"
+   },
+   {
+    "name": "25歳女",
+    "type": "number"
+   },
+   {
+    "name": "26歳男",
+    "type": "number"
+   },
+   {
+    "name": "26歳女",
+    "type": "number"
+   },
+   {
+    "name": "27歳男",
+    "type": "number"
+   },
+   {
+    "name": "27歳女",
+    "type": "number"
+   },
+   {
+    "name": "28歳男",
+    "type": "number"
+   },
+   {
+    "name": "28歳女",
+    "type": "number"
+   },
+   {
+    "name": "29歳男",
+    "type": "number"
+   },
+   {
+    "name": "29歳女",
+    "type": "number"
+   },
+   {
+    "name": "30歳男",
+    "type": "number"
+   },
+   {
+    "name": "30歳女",
+    "type": "number"
+   },
+   {
+    "name": "31歳男",
+    "type": "number"
+   },
+   {
+    "name": "31歳女",
+    "type": "number"
+   },
+   {
+    "name": "32歳男",
+    "type": "number"
+   },
+   {
+    "name": "32歳女",
+    "type": "number"
+   },
+   {
+    "name": "33歳男",
+    "type": "number"
+   },
+   {
+    "name": "33歳女",
+    "type": "number"
+   },
+   {
+    "name": "34歳男",
+    "type": "number"
+   },
+   {
+    "name": "34歳女",
+    "type": "number"
+   },
+   {
+    "name": "35歳男",
+    "type": "number"
+   },
+   {
+    "name": "35歳女",
+    "type": "number"
+   },
+   {
+    "name": "36歳男",
+    "type": "number"
+   },
+   {
+    "name": "36歳女",
+    "type": "number"
+   },
+   {
+    "name": "37歳男",
+    "type": "number"
+   },
+   {
+    "name": "37歳女",
+    "type": "number"
+   },
+   {
+    "name": "38歳男",
+    "type": "number"
+   },
+   {
+    "name": "38歳女",
+    "type": "number"
+   },
+   {
+    "name": "39歳男",
+    "type": "number"
+   },
+   {
+    "name": "39歳女",
+    "type": "number"
+   },
+   {
+    "name": "40歳男",
+    "type": "number"
+   },
+   {
+    "name": "40歳女",
+    "type": "number"
+   },
+   {
+    "name": "41歳男",
+    "type": "number"
+   },
+   {
+    "name": "41歳女",
+    "type": "number"
+   },
+   {
+    "name": "42歳男",
+    "type": "number"
+   },
+   {
+    "name": "42歳女",
+    "type": "number"
+   },
+   {
+    "name": "43歳男",
+    "type": "number"
+   },
+   {
+    "name": "43歳女",
+    "type": "number"
+   },
+   {
+    "name": "44歳男",
+    "type": "number"
+   },
+   {
+    "name": "44歳女",
+    "type": "number"
+   },
+   {
+    "name": "45歳男",
+    "type": "number"
+   },
+   {
+    "name": "45歳女",
+    "type": "number"
+   },
+   {
+    "name": "46歳男",
+    "type": "number"
+   },
+   {
+    "name": "46歳女",
+    "type": "number"
+   },
+   {
+    "name": "47歳男",
+    "type": "number"
+   },
+   {
+    "name": "47歳女",
+    "type": "number"
+   },
+   {
+    "name": "48歳男",
+    "type": "number"
+   },
+   {
+    "name": "48歳女",
+    "type": "number"
+   },
+   {
+    "name": "49歳男",
+    "type": "number"
+   },
+   {
+    "name": "49歳女",
+    "type": "number"
+   },
+   {
+    "name": "50歳男",
+    "type": "number"
+   },
+   {
+    "name": "50歳女",
+    "type": "number"
+   },
+   {
+    "name": "51歳男",
+    "type": "number"
+   },
+   {
+    "name": "51歳女",
+    "type": "number"
+   },
+   {
+    "name": "52歳男",
+    "type": "number"
+   },
+   {
+    "name": "52歳女",
+    "type": "number"
+   },
+   {
+    "name": "53歳男",
+    "type": "number"
+   },
+   {
+    "name": "53歳女",
+    "type": "number"
+   },
+   {
+    "name": "54歳男",
+    "type": "number"
+   },
+   {
+    "name": "54歳女",
+    "type": "number"
+   },
+   {
+    "name": "55歳男",
+    "type": "number"
+   },
+   {
+    "name": "55歳女",
+    "type": "number"
+   },
+   {
+    "name": "56歳男",
+    "type": "number"
+   },
+   {
+    "name": "56歳女",
+    "type": "number"
+   },
+   {
+    "name": "57歳男",
+    "type": "number"
+   },
+   {
+    "name": "57歳女",
+    "type": "number"
+   },
+   {
+    "name": "58歳男",
+    "type": "number"
+   },
+   {
+    "name": "58歳女",
+    "type": "number"
+   },
+   {
+    "name": "59歳男",
+    "type": "number"
+   },
+   {
+    "name": "59歳女",
+    "type": "number"
+   },
+   {
+    "name": "60歳男",
+    "type": "number"
+   },
+   {
+    "name": "60歳女",
+    "type": "number"
+   },
+   {
+    "name": "61歳男",
+    "type": "number"
+   },
+   {
+    "name": "61歳女",
+    "type": "number"
+   },
+   {
+    "name": "62歳男",
+    "type": "number"
+   },
+   {
+    "name": "62歳女",
+    "type": "number"
+   },
+   {
+    "name": "63歳男",
+    "type": "number"
+   },
+   {
+    "name": "63歳女",
+    "type": "number"
+   },
+   {
+    "name": "64歳男",
+    "type": "number"
+   },
+   {
+    "name": "64歳女",
+    "type": "number"
+   },
+   {
+    "name": "65歳男",
+    "type": "number"
+   },
+   {
+    "name": "65歳女",
+    "type": "number"
+   },
+   {
+    "name": "66歳男",
+    "type": "number"
+   },
+   {
+    "name": "66歳女",
+    "type": "number"
+   },
+   {
+    "name": "67歳男",
+    "type": "number"
+   },
+   {
+    "name": "67歳女",
+    "type": "number"
+   },
+   {
+    "name": "68歳男",
+    "type": "number"
+   },
+   {
+    "name": "68歳女",
+    "type": "number"
+   },
+   {
+    "name": "69歳男",
+    "type": "number"
+   },
+   {
+    "name": "69歳女",
+    "type": "number"
+   },
+   {
+    "name": "70歳男",
+    "type": "number"
+   },
+   {
+    "name": "70歳女",
+    "type": "number"
+   },
+   {
+    "name": "71歳男",
+    "type": "number"
+   },
+   {
+    "name": "71歳女",
+    "type": "number"
+   },
+   {
+    "name": "72歳男",
+    "type": "number"
+   },
+   {
+    "name": "72歳女",
+    "type": "number"
+   },
+   {
+    "name": "73歳男",
+    "type": "number"
+   },
+   {
+    "name": "73歳女",
+    "type": "number"
+   },
+   {
+    "name": "74歳男",
+    "type": "number"
+   },
+   {
+    "name": "74歳女",
+    "type": "number"
+   },
+   {
+    "name": "75歳男",
+    "type": "number"
+   },
+   {
+    "name": "75歳女",
+    "type": "number"
+   },
+   {
+    "name": "76歳男",
+    "type": "number"
+   },
+   {
+    "name": "76歳女",
+    "type": "number"
+   },
+   {
+    "name": "77歳男",
+    "type": "number"
+   },
+   {
+    "name": "77歳女",
+    "type": "number"
+   },
+   {
+    "name": "78歳男",
+    "type": "number"
+   },
+   {
+    "name": "78歳女",
+    "type": "number"
+   },
+   {
+    "name": "79歳男",
+    "type": "number"
+   },
+   {
+    "name": "79歳女",
+    "type": "number"
+   },
+   {
+    "name": "80歳男",
+    "type": "number"
+   },
+   {
+    "name": "80歳女",
+    "type": "number"
+   },
+   {
+    "name": "81歳男",
+    "type": "number"
+   },
+   {
+    "name": "81歳女",
+    "type": "number"
+   },
+   {
+    "name": "82歳男",
+    "type": "number"
+   },
+   {
+    "name": "82歳女",
+    "type": "number"
+   },
+   {
+    "name": "83歳男",
+    "type": "number"
+   },
+   {
+    "name": "83歳女",
+    "type": "number"
+   },
+   {
+    "name": "84歳男",
+    "type": "number"
+   },
+   {
+    "name": "84歳女",
+    "type": "number"
+   },
+   {
+    "name": "85歳男",
+    "type": "number"
+   },
+   {
+    "name": "85歳女",
+    "type": "number"
+   },
+   {
+    "name": "86歳男",
+    "type": "number"
+   },
+   {
+    "name": "86歳女",
+    "type": "number"
+   },
+   {
+    "name": "87歳男",
+    "type": "number"
+   },
+   {
+    "name": "87歳女",
+    "type": "number"
+   },
+   {
+    "name": "88歳男",
+    "type": "number"
+   },
+   {
+    "name": "88歳女",
+    "type": "number"
+   },
+   {
+    "name": "89歳男",
+    "type": "number"
+   },
+   {
+    "name": "89歳女",
+    "type": "number"
+   },
+   {
+    "name": "90歳男",
+    "type": "number"
+   },
+   {
+    "name": "90歳女",
+    "type": "number"
+   },
+   {
+    "name": "91歳男",
+    "type": "number"
+   },
+   {
+    "name": "91歳女",
+    "type": "number"
+   },
+   {
+    "name": "92歳男",
+    "type": "number"
+   },
+   {
+    "name": "92歳女",
+    "type": "number"
+   },
+   {
+    "name": "93歳男",
+    "type": "number"
+   },
+   {
+    "name": "93歳女",
+    "type": "number"
+   },
+   {
+    "name": "94歳男",
+    "type": "number"
+   },
+   {
+    "name": "94歳女",
+    "type": "number"
+   },
+   {
+    "name": "95歳男",
+    "type": "number"
+   },
+   {
+    "name": "95歳女",
+    "type": "number"
+   },
+   {
+    "name": "96歳男",
+    "type": "number"
+   },
+   {
+    "name": "96歳女",
+    "type": "number"
+   },
+   {
+    "name": "97歳男",
+    "type": "number"
+   },
+   {
+    "name": "97歳女",
+    "type": "number"
+   },
+   {
+    "name": "98歳男",
+    "type": "number"
+   },
+   {
+    "name": "98歳女",
+    "type": "number"
+   },
+   {
+    "name": "99歳男",
+    "type": "number"
+   },
+   {
+    "name": "99歳女",
+    "type": "number"
+   },
+   {
+    "name": "100歳男",
+    "type": "number"
+   },
+   {
+    "name": "100歳女",
+    "type": "number"
+   },
+   {
+    "name": "101歳男",
+    "type": "number"
+   },
+   {
+    "name": "101歳女",
+    "type": "number"
+   },
+   {
+    "name": "102歳男",
+    "type": "number"
+   },
+   {
+    "name": "102歳女",
+    "type": "number"
+   },
+   {
+    "name": "103歳男",
+    "type": "number"
+   },
+   {
+    "name": "103歳女",
+    "type": "number"
+   },
+   {
+    "name": "104歳男",
+    "type": "number"
+   },
+   {
+    "name": "104歳女",
+    "type": "number"
+   },
+   {
+    "name": "105歳男",
+    "type": "number"
+   },
+   {
+    "name": "105歳女",
+    "type": "number"
+   },
+   {
+    "name": "106歳男",
+    "type": "number"
+   },
+   {
+    "name": "106歳女",
+    "type": "number"
+   },
+   {
+    "name": "107歳男",
+    "type": "number"
+   },
+   {
+    "name": "107歳女",
+    "type": "number"
+   },
+   {
+    "name": "108歳男",
+    "type": "number"
+   },
+   {
+    "name": "108歳女",
+    "type": "number"
+   },
+   {
+    "name": "109歳男",
+    "type": "number"
+   },
+   {
+    "name": "109歳女",
+    "type": "number"
+   },
+   {
+    "name": "基準年月",
+    "type": "string",
+    "description": "データの基準日（各月1日現在）の年月。ファイル名から付与"
+   }
+  ],
+  "total": 280
+ },
+ "chikuchoukaibetsu": {
+  "datasetId": "chikuchoukaibetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202601.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202602.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202603.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202604.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202605.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202606.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202607.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10409i/link/chikuchoukaibetsu_202608.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換し、月別ファイルを「基準年月」列付きで連結。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "地区名",
+    "type": "string"
+   },
+   {
+    "name": "町会名",
+    "type": "string"
+   },
+   {
+    "name": "世帯数",
+    "type": "number"
+   },
+   {
+    "name": "男",
+    "type": "number"
+   },
+   {
+    "name": "女",
+    "type": "number"
+   },
+   {
+    "name": "計",
+    "type": "number"
+   },
+   {
+    "name": "基準年月",
+    "type": "string",
+    "description": "データの基準日（各月1日現在）の年月。ファイル名から付与"
+   }
+  ],
+  "total": 3880
+ },
+ "choukaijinkou-setai": {
+  "datasetId": "choukaijinkou-setai",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8692i/link/choukaijinkou_setai.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "地区名",
+    "type": "string"
+   },
+   {
+    "name": "町会名",
+    "type": "string"
+   },
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "世帯数",
+    "type": "number"
+   },
+   {
+    "name": "男",
+    "type": "number"
+   },
+   {
+    "name": "女",
+    "type": "number"
+   }
+  ],
+  "total": 11235
+ },
+ "chugakkou-gaikyou": {
+  "datasetId": "chugakkou-gaikyou",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8708i/link/chugakkou_gaikyou.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "学校名",
+    "type": "string"
+   },
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "単式学級数",
+    "type": "number"
+   },
+   {
+    "name": "複式学級数",
+    "type": "number"
+   },
+   {
+    "name": "81条学級",
+    "type": "number"
+   },
+   {
+    "name": "１学年数",
+    "type": "number"
+   },
+   {
+    "name": "２学年数",
+    "type": "number"
+   },
+   {
+    "name": "３学年数",
+    "type": "number"
+   },
+   {
+    "name": "本務教員(男)",
+    "type": "number"
+   },
+   {
+    "name": "本務教員(女)",
+    "type": "number"
+   },
+   {
+    "name": "職員数",
+    "type": "number"
+   }
+  ],
+  "total": 542
+ },
+ "cleaning": {
+  "datasetId": "cleaning",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_cleaning.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "施設郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "施設所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業者",
+    "type": "string"
+   },
+   {
+    "name": "種別",
+    "type": "string"
+   },
+   {
+    "name": "検査確認日",
+    "type": "string"
+   },
+   {
+    "name": "検査確認番号",
+    "type": "string"
+   }
+  ],
+  "total": 117
+ },
+ "elementary-and-junior-high-school-district-choukaibetsu": {
+  "datasetId": "elementary-and-junior-high-school-district-choukaibetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9891i/link/matsumoto_elementary_and_junior_high_school_district_choukaibetsu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "学校ID",
+    "type": "string"
+   },
+   {
+    "name": "学校所在地_都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "学校所在地_郡名",
+    "type": "string"
+   },
+   {
+    "name": "学校所在地_市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "学校所在地_行政区名",
+    "type": "string"
+   },
+   {
+    "name": "学校所在地_全国地方公共団体コード",
+    "type": "string"
+   },
+   {
+    "name": "学校名称",
+    "type": "string"
+   },
+   {
+    "name": "学校名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "行政サービス拠点種別",
+    "type": "string"
+   },
+   {
+    "name": "通学区域_登録年月日",
+    "type": "string"
+   },
+   {
+    "name": "通学区域_廃止日",
+    "type": "string"
+   },
+   {
+    "name": "通学区域の町会",
+    "type": "string"
+   },
+   {
+    "name": "特記事項",
+    "type": "string"
+   },
+   {
+    "name": "ポリゴン_ファイル名",
+    "type": "string"
+   }
+  ],
+  "total": 49
+ },
+ "gaikokujin-shukuhaku-getsubetsu": {
+  "datasetId": "gaikokujin-shukuhaku-getsubetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/130242.xls",
+    "lastModified": "2026-06-19T09:00:36.000Z"
+   }
+  ],
+  "processing": "Excelの最新年シート「2025R7」だけを取り出し、国・地域×月を縦持ちに変換。結合セルの地域区分を各行に展開、合計列・合計行を除外",
+  "columns": [
+   {
+    "name": "地域",
+    "type": "string",
+    "description": "東アジア等の大区分"
+   },
+   {
+    "name": "国・地域",
+    "type": "string"
+   },
+   {
+    "name": "年",
+    "type": "number",
+    "description": "西暦年"
+   },
+   {
+    "name": "月",
+    "type": "number",
+    "description": "1〜12"
+   },
+   {
+    "name": "宿泊者数",
+    "type": "number",
+    "unit": "人泊"
+   }
+  ],
+  "total": 324
+ },
+ "gaikokujin-shukuhaku-nenbetsu": {
+  "datasetId": "gaikokujin-shukuhaku-nenbetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/130239.xlsx",
+    "lastModified": "2026-06-19T09:00:36.000Z"
+   }
+  ],
+  "processing": "Excelの2シート（国・地域別、エリア別）を縦持ちに変換し連結。結合セルの地域区分を各行に展開、和暦を西暦に変換、合計行・対前年比行を除外",
+  "columns": [
+   {
+    "name": "集計区分",
+    "type": "string",
+    "description": "「国・地域別」（元シート1）または「エリア別」（元シート2、市内の宿泊エリア）"
+   },
+   {
+    "name": "地域",
+    "type": "string",
+    "description": "国・地域別のときは東アジア等の大区分、エリア別のときは市内エリア名"
+   },
+   {
+    "name": "国・地域",
+    "type": "string",
+    "description": "国・地域名（エリア別のときは null）"
+   },
+   {
+    "name": "年",
+    "type": "number",
+    "description": "西暦年（各年1〜12月）"
+   },
+   {
+    "name": "宿泊者数",
+    "type": "number",
+    "unit": "人泊",
+    "description": "延宿泊者数。元ファイルで空欄の年は null"
+   }
+  ],
+  "total": 585
+ },
+ "gakkou-shisetsu": {
+  "datasetId": "gakkou-shisetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8719i/link/gakkou_shisetsu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "学校名",
+    "type": "string"
+   },
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "保有普通教室数",
+    "type": "number"
+   },
+   {
+    "name": "保有特別教室数",
+    "type": "number"
+   },
+   {
+    "name": "木造校舎(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "鉄筋ｺﾝｸﾘｰﾄ校舎(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "その他校舎(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "屋内運動場保有面積(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "校地保有面積(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "借用面積(㎡)",
+    "type": "number"
+   }
+  ],
+  "total": 1192
+ },
+ "gakkou-souran": {
+  "datasetId": "gakkou-souran",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8690i/link/matsumoto_gakkou_souran.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "学校",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "学校総数",
+    "type": "number"
+   },
+   {
+    "name": "本校数",
+    "type": "number"
+   },
+   {
+    "name": "分校数",
+    "type": "number"
+   },
+   {
+    "name": "学級数",
+    "type": "string"
+   },
+   {
+    "name": "幼児・児童・生徒・学生数（総数）",
+    "type": "number"
+   },
+   {
+    "name": "幼児・児童・生徒・学生数（男）",
+    "type": "string"
+   },
+   {
+    "name": "幼児・児童・生徒・学生数（女）",
+    "type": "string"
+   },
+   {
+    "name": "本務教員・教官数（総数）",
+    "type": "number"
+   },
+   {
+    "name": "本務教員・教官数（男）",
+    "type": "string"
+   },
+   {
+    "name": "本務教員・教官数（女）",
+    "type": "string"
+   }
+  ],
+  "total": 502
+ },
+ "haikibutsu-shobun": {
+  "datasetId": "haikibutsu-shobun",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_02_haikibutsu_shobun.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "許可番号",
+    "type": "string"
+   },
+   {
+    "name": "氏名又は名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所又は所在地",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "処分方法",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(燃え殻)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(廃油)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(廃プラスチック類)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(紙くず)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(木くず)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(繊維くず)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(動植物性残さ)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(動物系固形不要物)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(ゴムくず)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(金属くず)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(ガラ陶くず)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(鉱さい)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(がれき類)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(家畜ふん尿)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(家畜の死体)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(ばいじん)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(13号廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目の限定あり",
+    "type": "string"
+   },
+   {
+    "name": "水銀関係取扱い",
+    "type": "number"
+   },
+   {
+    "name": "施設設置場所",
+    "type": "string"
+   },
+   {
+    "name": "許可有効期限",
+    "type": "string"
+   },
+   {
+    "name": "優良産廃処理業者",
+    "type": "number"
+   }
+  ],
+  "total": 93
+ },
+ "haikibutsu-unpan": {
+  "datasetId": "haikibutsu-unpan",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_01_haikibutsu_unpan.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "許可番号",
+    "type": "string"
+   },
+   {
+    "name": "氏名又は名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所又は所在地",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(燃え殻)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃油)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃プラスチック類)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(紙くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(木くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(繊維くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(動植物性残さ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(動物系固形不要物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(ゴムくず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(金属くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(ガラ陶くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(鉱さい)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(がれき類)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(家畜ふん尿)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(家畜の死体)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(ばいじん)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(13号廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり　許可品目の限定あり",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり（石綿含有産業廃棄物含む)",
+    "type": "number"
+   },
+   {
+    "name": "積替え保管あり(水銀使用製品産業廃棄物含む)",
+    "type": "number"
+   },
+   {
+    "name": "積替え保管あり(水銀含有ばいじん等含む)",
+    "type": "number"
+   },
+   {
+    "name": "積替え保管なし許可品目(燃え殻)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃油)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃プラスチック類)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(紙くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(木くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(繊維くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(動植物性残さ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(動物系固形不要物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(ゴムくず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(金属くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(ガラ陶くず)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(鉱さい)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(がれき類)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(家畜ふん尿)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(家畜の死体)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(ばいじん)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(13号廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし　許可品目の限定あり",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし（石綿含有産業廃棄物含む)",
+    "type": "number"
+   },
+   {
+    "name": "積替え保管なし(水銀使用製品産業廃棄物含む)",
+    "type": "number"
+   },
+   {
+    "name": "積替え保管なし(水銀含有ばいじん等含む)",
+    "type": "number"
+   },
+   {
+    "name": "許可の有効年月日",
+    "type": "string"
+   },
+   {
+    "name": "優良産廃処理業者",
+    "type": "string"
+   }
+  ],
+  "total": 32
+ },
+ "hall": {
+  "datasetId": "hall",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_hall.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "施設郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "施設所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業者",
+    "type": "string"
+   },
+   {
+    "name": "種別",
+    "type": "string"
+   },
+   {
+    "name": "許可日",
+    "type": "string"
+   },
+   {
+    "name": "許可番号",
+    "type": "string"
+   }
+  ],
+  "total": 6
+ },
+ "hotel": {
+  "datasetId": "hotel",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8757i/link/matsumoto_hotel.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "施設郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "施設所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業者",
+    "type": "string"
+   },
+   {
+    "name": "種別",
+    "type": "string"
+   },
+   {
+    "name": "室数",
+    "type": "number"
+   },
+   {
+    "name": "定員数",
+    "type": "number"
+   },
+   {
+    "name": "許可日",
+    "type": "string"
+   },
+   {
+    "name": "許可番号",
+    "type": "string"
+   }
+  ],
+  "total": 428
+ },
+ "iryou-byousho": {
+  "datasetId": "iryou-byousho",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8693i/link/iryou_byousho.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "病院",
+    "type": "number"
+   },
+   {
+    "name": "一般診療所",
+    "type": "number"
+   },
+   {
+    "name": "歯科診療所",
+    "type": "number"
+   }
+  ],
+  "total": 78
+ },
+ "iryou-shisetsu": {
+  "datasetId": "iryou-shisetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8693i/link/iryou_shisetsu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "病院",
+    "type": "number"
+   },
+   {
+    "name": "一般診療所",
+    "type": "number"
+   },
+   {
+    "name": "歯科診療所",
+    "type": "number"
+   }
+  ],
+  "total": 78
+ },
+ "ivento-itiran": {
+  "datasetId": "ivento-itiran",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9164i/link/ivento_itiran.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "主なイベント事業名",
+    "type": "string"
+   },
+   {
+    "name": "イベント名（カナ）",
+    "type": "string"
+   },
+   {
+    "name": "カテゴリー",
+    "type": "string"
+   },
+   {
+    "name": "開催時期",
+    "type": "string"
+   },
+   {
+    "name": "開催時期特記事項",
+    "type": "string"
+   },
+   {
+    "name": "場所",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "内容",
+    "type": "string"
+   },
+   {
+    "name": "問合先名称",
+    "type": "string"
+   },
+   {
+    "name": "問合先電話番号",
+    "type": "string"
+   },
+   {
+    "name": "URL",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   }
+  ],
+  "total": 54
+ },
+ "jinkou-doutai": {
+  "datasetId": "jinkou-doutai",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8703i/link/jinkou_doutai.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "出生",
+    "type": "number"
+   },
+   {
+    "name": "死亡",
+    "type": "number"
+   },
+   {
+    "name": "県内転入者",
+    "type": "number"
+   },
+   {
+    "name": "県外転入者",
+    "type": "number"
+   },
+   {
+    "name": "県内転出者",
+    "type": "number"
+   },
+   {
+    "name": "県外転出者",
+    "type": "number"
+   },
+   {
+    "name": "その他",
+    "type": "number"
+   }
+  ],
+  "total": 288
+ },
+ "jinkou-nenreibetsu": {
+  "datasetId": "jinkou-nenreibetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8694i/link/jinkou_nenreibetsu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "年齢",
+    "type": "string"
+   },
+   {
+    "name": "男",
+    "type": "number"
+   },
+   {
+    "name": "女",
+    "type": "number"
+   }
+  ],
+  "total": 2590
+ },
+ "kanko-riyosha-getsubetsu": {
+  "datasetId": "kanko-riyosha-getsubetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133151.xls",
+    "lastModified": "2026-08-26T00:16:20.000Z"
+   }
+  ],
+  "processing": "Excelの最終シート「R6~R7」の当年（下段）だけを取り出し、施設×月を縦持ちに変換。計・対前年比・合計行・前年比行を除外",
+  "columns": [
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "年",
+    "type": "number",
+    "description": "西暦年"
+   },
+   {
+    "name": "月",
+    "type": "number",
+    "description": "1〜12"
+   },
+   {
+    "name": "延利用者数",
+    "type": "number",
+    "unit": "人"
+   }
+  ],
+  "total": 168
+ },
+ "kanko-riyosha-nenbetsu": {
+  "datasetId": "kanko-riyosha-nenbetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/133149.xls",
+    "lastModified": "2026-08-26T00:16:20.000Z"
+   }
+  ],
+  "processing": "Excelのクロス表（施設×年）を縦持ちに変換。和暦を西暦に変換、「－」をnullに、合計行・前年比の行と列を除外",
+  "columns": [
+   {
+    "name": "施設名",
+    "type": "string",
+    "description": "観光地・施設名（セル内改行は除去）"
+   },
+   {
+    "name": "年",
+    "type": "number",
+    "description": "西暦年（各年1〜12月）"
+   },
+   {
+    "name": "和暦",
+    "type": "string",
+    "description": "元ファイルの年表記（H=平成, R=令和）"
+   },
+   {
+    "name": "延利用者数",
+    "type": "number",
+    "unit": "人",
+    "description": "延利用者数（観光入込客数）。元ファイルで「－」の年は null"
+   }
+  ],
+  "total": 497
+ },
+ "kenchiku-kensuu": {
+  "datasetId": "kenchiku-kensuu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s7816i/link/kenchiku_kensuu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年度",
+    "type": "string"
+   },
+   {
+    "name": "建築確認件数",
+    "type": "number"
+   },
+   {
+    "name": "工事届件数",
+    "type": "number"
+   },
+   {
+    "name": "除却届件数",
+    "type": "number"
+   }
+  ],
+  "total": 11
+ },
+ "kisho": {
+  "datasetId": "kisho",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8695i/link/matsumoto_kisho.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "平均気温(℃）",
+    "type": "number"
+   },
+   {
+    "name": "最高気温(℃）",
+    "type": "number"
+   },
+   {
+    "name": "最低気温(℃）",
+    "type": "number"
+   },
+   {
+    "name": "総降水量(㎜)",
+    "type": "number"
+   },
+   {
+    "name": "最大日降水量(㎜)",
+    "type": "number"
+   },
+   {
+    "name": "平均風速(m/sec)",
+    "type": "number"
+   },
+   {
+    "name": "最大風速(m/sec)",
+    "type": "number"
+   },
+   {
+    "name": "最大瞬間風速(m/sec)",
+    "type": "number"
+   },
+   {
+    "name": "平均湿度(%)",
+    "type": "number"
+   },
+   {
+    "name": "日照時間(hour)",
+    "type": "number"
+   },
+   {
+    "name": "平均海面気圧(hpa)",
+    "type": "number"
+   }
+  ],
+  "total": 288
+ },
+ "kogyo": {
+  "datasetId": "kogyo",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8220i/link/matsumoto_kogyo.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "事業所数（事業所）",
+    "type": "number"
+   },
+   {
+    "name": "従業者数（人）",
+    "type": "number"
+   },
+   {
+    "name": "製造品出荷額等（万円）",
+    "type": "number"
+   }
+  ],
+  "total": 21
+ },
+ "koukou-seitosu": {
+  "datasetId": "koukou-seitosu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8718i/link/koukou_seitosu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "分類",
+    "type": "string"
+   },
+   {
+    "name": "種類",
+    "type": "string"
+   },
+   {
+    "name": "学校名",
+    "type": "string"
+   },
+   {
+    "name": "学科名",
+    "type": "string"
+   },
+   {
+    "name": "年度",
+    "type": "string"
+   },
+   {
+    "name": "１学年(男)",
+    "type": "string"
+   },
+   {
+    "name": "１学年(女)",
+    "type": "string"
+   },
+   {
+    "name": "２学年(男)",
+    "type": "string"
+   },
+   {
+    "name": "２学年(女)",
+    "type": "string"
+   },
+   {
+    "name": "３学年(男)",
+    "type": "string"
+   },
+   {
+    "name": "３学年(女)",
+    "type": "string"
+   },
+   {
+    "name": "４学年(男)",
+    "type": "string"
+   },
+   {
+    "name": "４学年(女)",
+    "type": "string"
+   }
+  ],
+  "total": 474
+ },
+ "koukou-teacher": {
+  "datasetId": "koukou-teacher",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8718i/link/koukou_teacher.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "分類",
+    "type": "string"
+   },
+   {
+    "name": "種類",
+    "type": "string"
+   },
+   {
+    "name": "学校名",
+    "type": "string"
+   },
+   {
+    "name": "年度",
+    "type": "string"
+   },
+   {
+    "name": "本務教員数(男)",
+    "type": "number"
+   },
+   {
+    "name": "本務教員数(女)",
+    "type": "number"
+   },
+   {
+    "name": "職員数",
+    "type": "number"
+   }
+  ],
+  "total": 273
+ },
+ "matsumotojou-riyoujoukyou": {
+  "datasetId": "matsumotojou-riyoujoukyou",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s7815i/link/matsumotojou_riyoujoukyou.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年度",
+    "type": "string"
+   },
+   {
+    "name": "観覧者数－総数",
+    "type": "number"
+   },
+   {
+    "name": "有料観覧者数－総数",
+    "type": "number"
+   },
+   {
+    "name": "有料観覧者数－日本人",
+    "type": "number"
+   },
+   {
+    "name": "有料観覧者数－外国人",
+    "type": "number"
+   },
+   {
+    "name": "無料観覧者数",
+    "type": "number"
+   }
+  ],
+  "total": 14
+ },
+ "medicalcorporation-clinic": {
+  "datasetId": "medicalcorporation-clinic",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9152i/link/matsumoto_05_medicalcorporation_clinic.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "http://www.w3.org/2003/01/geo/wgs84_pos#lat",
+    "type": "string"
+   },
+   {
+    "name": "http://www.w3.org/2003/01/geo/wgs84_pos#long",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "理事長名",
+    "type": "string"
+   },
+   {
+    "name": "認可年月日",
+    "type": "string"
+   },
+   {
+    "name": "医療機関名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   }
+  ],
+  "total": 112
+ },
+ "medicalcorporation-hospital": {
+  "datasetId": "medicalcorporation-hospital",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9152i/link/matsumoto_04_medicalcorporation_hospital.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "http://www.w3.org/2003/01/geo/wgs84_pos#lat",
+    "type": "string"
+   },
+   {
+    "name": "http://www.w3.org/2003/01/geo/wgs84_pos#long",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "理事長名",
+    "type": "string"
+   },
+   {
+    "name": "認可年月日",
+    "type": "string"
+   },
+   {
+    "name": "医療機関名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "施設",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   }
+  ],
+  "total": 12
+ },
+ "menseki-jinkousetai": {
+  "datasetId": "menseki-jinkousetai",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8696i/link/menseki_jinkousetai.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "地区",
+    "type": "string"
+   },
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "面積(k㎡)",
+    "type": "number"
+   },
+   {
+    "name": "世帯数",
+    "type": "number"
+   },
+   {
+    "name": "男",
+    "type": "number"
+   },
+   {
+    "name": "女",
+    "type": "number"
+   }
+  ],
+  "total": 482
+ },
+ "museum-jyoukyo": {
+  "datasetId": "museum-jyoukyo",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8717i/link/matsumoto_museum_jyoukyo.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設",
+    "type": "string"
+   },
+   {
+    "name": "年度",
+    "type": "string"
+   },
+   {
+    "name": "公開日数",
+    "type": "number"
+   },
+   {
+    "name": "観覧料総額(千円)",
+    "type": "number"
+   },
+   {
+    "name": "有料個人観覧者",
+    "type": "number"
+   },
+   {
+    "name": "有料団体観覧者",
+    "type": "number"
+   },
+   {
+    "name": "無料観覧者",
+    "type": "number"
+   }
+  ],
+  "total": 331
+ },
+ "nenreibetsu-danjobetsu": {
+  "datasetId": "nenreibetsu-danjobetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202601.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202602.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202603.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202604.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202605.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202606.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202607.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10410i/link/nenreibetsu_danjobetsu_202608.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換し、月別ファイルを「基準年月」列付きで連結。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年齢",
+    "type": "string"
+   },
+   {
+    "name": "総数",
+    "type": "number"
+   },
+   {
+    "name": "男",
+    "type": "number"
+   },
+   {
+    "name": "女",
+    "type": "number"
+   },
+   {
+    "name": "基準年月",
+    "type": "string",
+    "description": "データの基準日（各月1日現在）の年月。ファイル名から付与"
+   }
+  ],
+  "total": 880
+ },
+ "nogyo": {
+  "datasetId": "nogyo",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8221i/link/matsumoto_nogyo.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年次",
+    "type": "number"
+   },
+   {
+    "name": "農家数（戸）",
+    "type": "number"
+   },
+   {
+    "name": "自給的農家（戸）",
+    "type": "number"
+   },
+   {
+    "name": "販売農家（戸）",
+    "type": "number"
+   },
+   {
+    "name": "専業農家数（戸）",
+    "type": "string"
+   },
+   {
+    "name": "兼業農家数計（戸）",
+    "type": "string"
+   },
+   {
+    "name": "兼業農家（第1種）（戸）",
+    "type": "string"
+   },
+   {
+    "name": "兼業農家（第2種）（戸）",
+    "type": "string"
+   },
+   {
+    "name": "経営耕地面積(ha)",
+    "type": "number"
+   },
+   {
+    "name": "経営耕地面積（田）(ha)",
+    "type": "number"
+   },
+   {
+    "name": "経営耕地面積（畑）(ha)",
+    "type": "number"
+   },
+   {
+    "name": "経営耕地面積（樹園地）(ha)",
+    "type": "number"
+   }
+  ],
+  "total": 5
+ },
+ "nouchi-tenyo": {
+  "datasetId": "nouchi-tenyo",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8721i/link/nouchi_tenyo.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "地区別",
+    "type": "string"
+   },
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "農業用施設用地件数",
+    "type": "number"
+   },
+   {
+    "name": "農業用施設用地面積(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "住宅敷地件数",
+    "type": "number"
+   },
+   {
+    "name": "住宅敷地面積(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "その他の建物用地件数",
+    "type": "number"
+   },
+   {
+    "name": "その他の建物用地面積(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "道路敷地件数",
+    "type": "number"
+   },
+   {
+    "name": "道路敷地面積(㎡)",
+    "type": "number"
+   },
+   {
+    "name": "道路敷地面積(㎡)_2",
+    "type": "number"
+   },
+   {
+    "name": "道路敷地面積(㎡)_3",
+    "type": "number"
+   }
+  ],
+  "total": 474
+ },
+ "noyochi-riyoken": {
+  "datasetId": "noyochi-riyoken",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8722i/link/noyochi_riyoken.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "地区名",
+    "type": "string"
+   },
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "年度別利用権設定面積実績(ha)",
+    "type": "number"
+   },
+   {
+    "name": "年度別利用権設定実績貸手数",
+    "type": "number"
+   },
+   {
+    "name": "年度別利用権設定実績借手数",
+    "type": "number"
+   }
+  ],
+  "total": 470
+ },
+ "ooazachouchoubetsu": {
+  "datasetId": "ooazachouchoubetsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202601.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202602.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202603.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202604.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202605.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202606.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202607.txt",
+    "lastModified": null
+   },
+   {
+    "url": "https://linkdata.org/download/rdf1s10411i/link/ooazachouchoubetsu_202608.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換し、月別ファイルを「基準年月」列付きで連結。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "大字町丁名",
+    "type": "string"
+   },
+   {
+    "name": "世帯数",
+    "type": "number"
+   },
+   {
+    "name": "男",
+    "type": "number"
+   },
+   {
+    "name": "女",
+    "type": "number"
+   },
+   {
+    "name": "計",
+    "type": "number"
+   },
+   {
+    "name": "基準年月",
+    "type": "string",
+    "description": "データの基準日（各月1日現在）の年月。ファイル名から付与"
+   }
+  ],
+  "total": 1752
+ },
+ "opendata-list-linkdata": {
+  "datasetId": "opendata-list-linkdata",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9163i/link/matsumoto_opendata_list_linkdata.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "データ名称",
+    "type": "string"
+   },
+   {
+    "name": "ファイル名",
+    "type": "string"
+   },
+   {
+    "name": "データ概要",
+    "type": "string"
+   },
+   {
+    "name": "データ形式",
+    "type": "string"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   },
+   {
+    "name": "URL",
+    "type": "string"
+   },
+   {
+    "name": "ライセンス",
+    "type": "string"
+   },
+   {
+    "name": "データ提供所属",
+    "type": "string"
+   },
+   {
+    "name": "登録日",
+    "type": "string"
+   },
+   {
+    "name": "最終更新日",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   }
+  ],
+  "total": 508
+ },
+ "opendata-list-matsumoto-city-digital-map": {
+  "datasetId": "opendata-list-matsumoto-city-digital-map",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9163i/link/matsumoto_opendata_list_matsumoto_city_digital_map.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "データ名称",
+    "type": "string"
+   },
+   {
+    "name": "ファイル名",
+    "type": "string"
+   },
+   {
+    "name": "データ概要",
+    "type": "string"
+   },
+   {
+    "name": "データ形式",
+    "type": "string"
+   },
+   {
+    "name": "カテゴリ",
+    "type": "string"
+   },
+   {
+    "name": "URL",
+    "type": "string"
+   },
+   {
+    "name": "ライセンス",
+    "type": "string"
+   },
+   {
+    "name": "データ提供所属",
+    "type": "string"
+   },
+   {
+    "name": "登録日",
+    "type": "string"
+   },
+   {
+    "name": "最終更新日",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   }
+  ],
+  "total": 67
+ },
+ "public-facility": {
+  "datasetId": "public-facility",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9911i/link/matsumoto_public_facility.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "緯度",
+    "type": "number"
+   },
+   {
+    "name": "経度",
+    "type": "number"
+   }
+  ],
+  "total": 1050
+ },
+ "river-suishitsu": {
+  "datasetId": "river-suishitsu",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8720i/link/river_suishitsu.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "所管",
+    "type": "string"
+   },
+   {
+    "name": "測定川",
+    "type": "string"
+   },
+   {
+    "name": "測定場所",
+    "type": "string"
+   },
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "透視度(cm)",
+    "type": "string"
+   },
+   {
+    "name": "pH",
+    "type": "number"
+   },
+   {
+    "name": "生物化学的酸素要求量[BOD](mg/L)",
+    "type": "string"
+   },
+   {
+    "name": "浮遊物質[SS](mg/L)",
+    "type": "string"
+   },
+   {
+    "name": "溶存酸素[DO](mg/L)",
+    "type": "string"
+   },
+   {
+    "name": "大腸菌群数[E'colis](MPN/100mL)",
+    "type": "string"
+   },
+   {
+    "name": "メチレンブル一活性物質[MBAS](mg/L)",
+    "type": "string"
+   }
+  ],
+  "total": 789
+ },
+ "shogakkou-gaikyou": {
+  "datasetId": "shogakkou-gaikyou",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8704i/link/shogakkou_gaikyou.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "学校名",
+    "type": "string"
+   },
+   {
+    "name": "時間軸コード",
+    "type": "string"
+   },
+   {
+    "name": "単式学級数",
+    "type": "number"
+   },
+   {
+    "name": "複式学級数",
+    "type": "number"
+   },
+   {
+    "name": "81条学級",
+    "type": "number"
+   },
+   {
+    "name": "１学年数",
+    "type": "number"
+   },
+   {
+    "name": "２学年数",
+    "type": "number"
+   },
+   {
+    "name": "３学年数",
+    "type": "number"
+   },
+   {
+    "name": "４学年数",
+    "type": "number"
+   },
+   {
+    "name": "５学年数",
+    "type": "number"
+   },
+   {
+    "name": "６学年数",
+    "type": "number"
+   },
+   {
+    "name": "本務教員(男)",
+    "type": "number"
+   },
+   {
+    "name": "本務教員(女)",
+    "type": "number"
+   },
+   {
+    "name": "職員数",
+    "type": "number"
+   }
+  ],
+  "total": 743
+ },
+ "shokuhin-kyoka-eigyo": {
+  "datasetId": "shokuhin-kyoka-eigyo",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8748i/link/shokuhin_kyoka_eigyo_matsumoto.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "営業所郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "営業所所在地",
+    "type": "string"
+   },
+   {
+    "name": "営業所名称",
+    "type": "string"
+   },
+   {
+    "name": "業種",
+    "type": "string"
+   },
+   {
+    "name": "種目１",
+    "type": "string"
+   },
+   {
+    "name": "種目２",
+    "type": "string"
+   },
+   {
+    "name": "種目３",
+    "type": "string"
+   },
+   {
+    "name": "種目４",
+    "type": "string"
+   },
+   {
+    "name": "種目５",
+    "type": "string"
+   },
+   {
+    "name": "許可番号",
+    "type": "string"
+   },
+   {
+    "name": "許可開始日",
+    "type": "string"
+   },
+   {
+    "name": "許可満了日",
+    "type": "string"
+   },
+   {
+    "name": "許可年月日（最新）",
+    "type": "string"
+   },
+   {
+    "name": "初回許可年月日",
+    "type": "string"
+   }
+  ],
+  "total": 444
+ },
+ "syogyo": {
+  "datasetId": "syogyo",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8219i/link/matsumoto_syogyo.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "年次",
+    "type": "number"
+   },
+   {
+    "name": "事務所数（事業所）",
+    "type": "number"
+   },
+   {
+    "name": "従業員数（人）",
+    "type": "number"
+   },
+   {
+    "name": "年間商品販売金額（百万円）",
+    "type": "number"
+   },
+   {
+    "name": "売場面積（㎡）",
+    "type": "number"
+   }
+  ],
+  "total": 18
+ },
+ "tennyu-todoufuken": {
+  "datasetId": "tennyu-todoufuken",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s8691i/link/tennyu_todoufuken.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "年次",
+    "type": "string"
+   },
+   {
+    "name": "都道府県別",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "１月",
+    "type": "number"
+   },
+   {
+    "name": "２月",
+    "type": "number"
+   },
+   {
+    "name": "３月",
+    "type": "number"
+   },
+   {
+    "name": "４月",
+    "type": "number"
+   },
+   {
+    "name": "５月",
+    "type": "number"
+   },
+   {
+    "name": "６月",
+    "type": "number"
+   },
+   {
+    "name": "７月",
+    "type": "number"
+   },
+   {
+    "name": "８月",
+    "type": "number"
+   },
+   {
+    "name": "９月",
+    "type": "number"
+   },
+   {
+    "name": "１０月",
+    "type": "number"
+   },
+   {
+    "name": "１１月",
+    "type": "number"
+   },
+   {
+    "name": "１２月",
+    "type": "number"
+   }
+  ],
+  "total": 2352
+ },
+ "tokubetsu-haikibutsu-shobun": {
+  "datasetId": "tokubetsu-haikibutsu-shobun",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_04_tokubetsu_haikibutsu_shobun.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "許可番号",
+    "type": "string"
+   },
+   {
+    "name": "氏名又は名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所又は所在地",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "処分方法",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(引火性廃油)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(腐食性廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(腐食性廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(感染性産業廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/廃ＰＣＢ等)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/ＰＣＢ汚染物)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/廃水銀等)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/指定下水汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害鉱さい)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/廃石綿等)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害ばいじん)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害燃え殻)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害廃油)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目(特定有害産業廃棄物/有害13号廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "許可品目の限定あり",
+    "type": "string"
+   },
+   {
+    "name": "施設設置場所",
+    "type": "string"
+   },
+   {
+    "name": "有効年月日",
+    "type": "string"
+   },
+   {
+    "name": "優良産廃処理業者",
+    "type": "number"
+   }
+  ],
+  "total": 5
+ },
+ "tokubetsu-haikibutsu-unpan": {
+  "datasetId": "tokubetsu-haikibutsu-unpan",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_03_tokubetsu_haikibutsu_unpan.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "許可番号,",
+    "type": "string"
+   },
+   {
+    "name": "氏名又は名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所又は所在地",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(引火性廃油)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(腐食性廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(腐食性廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(感染性廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃ＰＣＢ等)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(ＰＣＢ汚染物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(ＰＣＢ処理物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃水銀等)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(指定下水汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害鉱さい)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(廃石綿等)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害ばいじん)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害燃え殻)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害廃油)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり許可品目(有害13号廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり　許可品目の限定あり",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(引火性廃油)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(腐食性廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(腐食性廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(感染性廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃ＰＣＢ等)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(ＰＣＢ汚染物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(ＰＣＢ処理物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃水銀等)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(指定下水汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害鉱さい)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(廃石綿等)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害ばいじん)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害燃え殻)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害汚泥)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害廃油)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害廃酸)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害廃アルカリ)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管なし許可品目(有害13号廃棄物)",
+    "type": "string"
+   },
+   {
+    "name": "積替え保管あり　許可品目の限定あり_2",
+    "type": "string"
+   },
+   {
+    "name": "許可の有効年月日",
+    "type": "string"
+   },
+   {
+    "name": "優良産廃処理業者",
+    "type": "string"
+   }
+  ],
+  "total": 4
+ },
+ "tosyokan-riyoujoukyou": {
+  "datasetId": "tosyokan-riyoujoukyou",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://linkdata.org/download/rdf1s7819i/link/H30_tosyokan_riyoujoukyou.txt",
+    "lastModified": null
+   }
+  ],
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "図書館名",
+    "type": "string"
+   },
+   {
+    "name": "開館日数",
+    "type": "number"
+   },
+   {
+    "name": "蔵書数",
+    "type": "number"
+   },
+   {
+    "name": "登録者数－総数",
+    "type": "number"
+   },
+   {
+    "name": "登録者数－児童",
+    "type": "number"
+   },
+   {
+    "name": "貸出冊数－総数",
+    "type": "number"
+   },
+   {
+    "name": "貸出冊数－児童",
+    "type": "number"
+   },
+   {
+    "name": "調査相談",
+    "type": "number"
+   },
+   {
+    "name": "予約冊数",
+    "type": "number"
+   },
+   {
+    "name": "団体貸出",
+    "type": "number"
+   }
+  ],
+  "total": 11
+ },
+ "wagmap-1100": {
+  "datasetId": "wagmap-1100",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_40/CSV/opendata_1100.csv",
+    "lastModified": "2026-10-21T16:07:13.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "救護所開設先",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 23
+ },
+ "wagmap-1101": {
+  "datasetId": "wagmap-1101",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1101.csv",
+    "lastModified": "2026-10-21T16:07:24.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "病院名",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "診療科目",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 16
+ },
+ "wagmap-1102": {
+  "datasetId": "wagmap-1102",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1102.csv",
+    "lastModified": "2026-10-21T16:07:37.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "診察科目",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 235
+ },
+ "wagmap-1103": {
+  "datasetId": "wagmap-1103",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1103.csv",
+    "lastModified": "2026-10-21T16:07:49.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "診療科目",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 140
+ },
+ "wagmap-1104": {
+  "datasetId": "wagmap-1104",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1104.csv",
+    "lastModified": "2026-10-21T16:07:59.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 11
+ },
+ "wagmap-1105": {
+  "datasetId": "wagmap-1105",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1105.csv",
+    "lastModified": "2026-10-21T16:08:12.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "あん摩ﾏｯｻｰｼﾞ指圧",
+    "type": "string"
+   },
+   {
+    "name": "はり",
+    "type": "string"
+   },
+   {
+    "name": "きゅう",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 159
+ },
+ "wagmap-1106": {
+  "datasetId": "wagmap-1106",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1106.csv",
+    "lastModified": "2026-10-21T16:08:23.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 112
+ },
+ "wagmap-1107": {
+  "datasetId": "wagmap-1107",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_50/CSV/opendata_1107.csv",
+    "lastModified": "2026-10-21T16:08:34.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 43
+ },
+ "wagmap-123": {
+  "datasetId": "wagmap-123",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_123.csv",
+    "lastModified": "2026-10-21T16:18:12.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "かな",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "No",
+    "type": "string"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "経度_2",
+    "type": "number"
+   },
+   {
+    "name": "緯度_2",
+    "type": "number"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 60
+ },
+ "wagmap-223": {
+  "datasetId": "wagmap-223",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_223.csv",
+    "lastModified": "2026-10-21T16:18:31.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "バス停名",
+    "type": "string"
+   },
+   {
+    "name": "バス系統",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 685
+ },
+ "wagmap-23": {
+  "datasetId": "wagmap-23",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_23.csv",
+    "lastModified": "2026-10-21T16:06:48.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 13
+ },
+ "wagmap-24": {
+  "datasetId": "wagmap-24",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_24.csv",
+    "lastModified": "2026-10-21T16:08:47.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 222
+ },
+ "wagmap-25": {
+  "datasetId": "wagmap-25",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_25.csv",
+    "lastModified": "2026-10-21T16:09:04.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 75
+ },
+ "wagmap-250": {
+  "datasetId": "wagmap-250",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/CSV/opendata_250.csv",
+    "lastModified": "2026-10-21T16:15:16.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "KEY_NAME",
+    "type": "string"
+   },
+   {
+    "name": "SETUP_YEAR",
+    "type": "string"
+   },
+   {
+    "name": "GROUND_LEV",
+    "type": "string"
+   },
+   {
+    "name": "ATR4",
+    "type": "string"
+   },
+   {
+    "name": "DIAMETER",
+    "type": "string"
+   },
+   {
+    "name": "ATR26",
+    "type": "string"
+   },
+   {
+    "name": "KIND",
+    "type": "number"
+   },
+   {
+    "name": "ATR56",
+    "type": "string"
+   },
+   {
+    "name": "ATR57",
+    "type": "string"
+   },
+   {
+    "name": "ATR58",
+    "type": "string"
+   },
+   {
+    "name": "ATR59",
+    "type": "string"
+   },
+   {
+    "name": "ATR60",
+    "type": "string"
+   },
+   {
+    "name": "ATR61",
+    "type": "string"
+   },
+   {
+    "name": "ATR62",
+    "type": "string"
+   },
+   {
+    "name": "ATR67",
+    "type": "string"
+   },
+   {
+    "name": "ATR68",
+    "type": "string"
+   },
+   {
+    "name": "ATR14",
+    "type": "string"
+   },
+   {
+    "name": "ATR64",
+    "type": "string"
+   },
+   {
+    "name": "ATR65",
+    "type": "string"
+   },
+   {
+    "name": "ATR69",
+    "type": "string"
+   },
+   {
+    "name": "ATR70",
+    "type": "string"
+   },
+   {
+    "name": "ATR12",
+    "type": "string"
+   },
+   {
+    "name": "ATR13",
+    "type": "string"
+   },
+   {
+    "name": "BLOCK_NAME",
+    "type": "string"
+   },
+   {
+    "name": "ATR6",
+    "type": "string"
+   },
+   {
+    "name": "ATR71",
+    "type": "string"
+   },
+   {
+    "name": "ATR15",
+    "type": "string"
+   },
+   {
+    "name": "ATR16",
+    "type": "string"
+   },
+   {
+    "name": "ATR17",
+    "type": "string"
+   },
+   {
+    "name": "ATR149",
+    "type": "string"
+   },
+   {
+    "name": "ATR23",
+    "type": "string"
+   },
+   {
+    "name": "CREATED_TY",
+    "type": "string"
+   },
+   {
+    "name": "wAngle",
+    "type": "string"
+   },
+   {
+    "name": "wText",
+    "type": "string"
+   },
+   {
+    "name": "wHeight",
+    "type": "string"
+   },
+   {
+    "name": "wDirection",
+    "type": "string"
+   },
+   {
+    "name": "wOrigin",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 6802
+ },
+ "wagmap-251": {
+  "datasetId": "wagmap-251",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/CSV/opendata_251.csv",
+    "lastModified": "2026-10-21T16:15:47.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "水利管理番号",
+    "type": "string"
+   },
+   {
+    "name": "設置場所",
+    "type": "string"
+   },
+   {
+    "name": "容量（台帳）",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 1789
+ },
+ "wagmap-26": {
+  "datasetId": "wagmap-26",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_26.csv",
+    "lastModified": "2026-10-21T16:16:10.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 178
+ },
+ "wagmap-261": {
+  "datasetId": "wagmap-261",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_27/CSV/opendata_261.csv",
+    "lastModified": "2026-10-21T16:16:00.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "番号",
+    "type": "string"
+   },
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "指定別",
+    "type": "string"
+   },
+   {
+    "name": "文化財分類",
+    "type": "string"
+   },
+   {
+    "name": "種類",
+    "type": "string"
+   },
+   {
+    "name": "場所名称",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "員数",
+    "type": "string"
+   },
+   {
+    "name": "所有者_管理者等",
+    "type": "string"
+   },
+   {
+    "name": "文化財指定日",
+    "type": "string"
+   },
+   {
+    "name": "公開の有無",
+    "type": "string"
+   },
+   {
+    "name": "問い合せ先",
+    "type": "string"
+   },
+   {
+    "name": "問い合せ番号",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "経度_2",
+    "type": "number"
+   },
+   {
+    "name": "緯度_2",
+    "type": "number"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 398
+ },
+ "wagmap-27": {
+  "datasetId": "wagmap-27",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_27.csv",
+    "lastModified": "2026-10-21T16:16:20.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "番号",
+    "type": "string"
+   },
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "種別",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "アクセス方法",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "FAX番号",
+    "type": "string"
+   },
+   {
+    "name": "法人番号",
+    "type": "string"
+   },
+   {
+    "name": "団体名",
+    "type": "string"
+   },
+   {
+    "name": "認可等年月日",
+    "type": "string"
+   },
+   {
+    "name": "収容定員",
+    "type": "number"
+   },
+   {
+    "name": "受入年齢",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能日時特記事項",
+    "type": "string"
+   },
+   {
+    "name": "一時預かりの有無",
+    "type": "string"
+   },
+   {
+    "name": "URL",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "種別2",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 78
+ },
+ "wagmap-28": {
+  "datasetId": "wagmap-28",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_28.csv",
+    "lastModified": "2026-10-21T16:16:29.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 22
+ },
+ "wagmap-29": {
+  "datasetId": "wagmap-29",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_29.csv",
+    "lastModified": "2026-10-21T16:16:43.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 328
+ },
+ "wagmap-30": {
+  "datasetId": "wagmap-30",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_30.csv",
+    "lastModified": "2026-10-21T16:17:06.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "番号",
+    "type": "string"
+   },
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "設置位置",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能日時特記事項",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 195
+ },
+ "wagmap-31": {
+  "datasetId": "wagmap-31",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_31.csv",
+    "lastModified": "2026-10-21T16:17:20.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "番号",
+    "type": "string"
+   },
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "管理番号",
+    "type": "string"
+   },
+   {
+    "name": "所管課",
+    "type": "string"
+   },
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "読み",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "大便器_洋式",
+    "type": "number"
+   },
+   {
+    "name": "大便器_和式",
+    "type": "number"
+   },
+   {
+    "name": "小便器",
+    "type": "number"
+   },
+   {
+    "name": "身障者用",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 248
+ },
+ "wagmap-32": {
+  "datasetId": "wagmap-32",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_32.csv",
+    "lastModified": "2026-10-21T16:17:31.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "項番",
+    "type": "number"
+   },
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "SSID",
+    "type": "string"
+   },
+   {
+    "name": "AP数",
+    "type": "number"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 84
+ },
+ "wagmap-33": {
+  "datasetId": "wagmap-33",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_20/CSV/opendata_33.csv",
+    "lastModified": "2026-10-21T16:17:41.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設番号",
+    "type": "string"
+   },
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "地域区分",
+    "type": "string"
+   },
+   {
+    "name": "所属コード",
+    "type": "string"
+   },
+   {
+    "name": "部局名",
+    "type": "string"
+   },
+   {
+    "name": "課名",
+    "type": "string"
+   },
+   {
+    "name": "区分",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 16
+ },
+ "wagmap-34": {
+  "datasetId": "wagmap-34",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_22/CSV/opendata_34.csv",
+    "lastModified": "2026-10-21T16:18:01.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "検索NO",
+    "type": "string"
+   },
+   {
+    "name": "市区町村コード",
+    "type": "string"
+   },
+   {
+    "name": "都道府県名",
+    "type": "string"
+   },
+   {
+    "name": "市区町村名",
+    "type": "string"
+   },
+   {
+    "name": "介護事業所番号",
+    "type": "string"
+   },
+   {
+    "name": "事業所名称",
+    "type": "string"
+   },
+   {
+    "name": "名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "実施サービス",
+    "type": "string"
+   },
+   {
+    "name": "郵便番号",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "FAX番号",
+    "type": "string"
+   },
+   {
+    "name": "法人番号",
+    "type": "string"
+   },
+   {
+    "name": "法人の名称",
+    "type": "string"
+   },
+   {
+    "name": "営業日_日",
+    "type": "string"
+   },
+   {
+    "name": "営業日_月",
+    "type": "string"
+   },
+   {
+    "name": "営業日_火",
+    "type": "string"
+   },
+   {
+    "name": "営業日_水",
+    "type": "string"
+   },
+   {
+    "name": "営業日_木",
+    "type": "string"
+   },
+   {
+    "name": "営業日_金",
+    "type": "string"
+   },
+   {
+    "name": "営業日_土",
+    "type": "string"
+   },
+   {
+    "name": "営業日_祝",
+    "type": "string"
+   },
+   {
+    "name": "他年間休日",
+    "type": "string"
+   },
+   {
+    "name": "定員",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 787
+ },
+ "wagmap-35": {
+  "datasetId": "wagmap-35",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_28/CSV/opendata_35.csv",
+    "lastModified": "2026-10-21T16:16:54.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "名称",
+    "type": "string"
+   },
+   {
+    "name": "番号",
+    "type": "string"
+   },
+   {
+    "name": "名称_カナ",
+    "type": "string"
+   },
+   {
+    "name": "名称_英語",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "方書",
+    "type": "string"
+   },
+   {
+    "name": "利用可能曜日",
+    "type": "string"
+   },
+   {
+    "name": "開始時間",
+    "type": "string"
+   },
+   {
+    "name": "終了時間",
+    "type": "string"
+   },
+   {
+    "name": "利用可能時間特記事項",
+    "type": "string"
+   },
+   {
+    "name": "料金_基本",
+    "type": "string"
+   },
+   {
+    "name": "料金_詳細",
+    "type": "string"
+   },
+   {
+    "name": "説明",
+    "type": "string"
+   },
+   {
+    "name": "アクセス方法",
+    "type": "string"
+   },
+   {
+    "name": "バリアフリー情報",
+    "type": "string"
+   },
+   {
+    "name": "連絡先名称",
+    "type": "string"
+   },
+   {
+    "name": "連絡先電話番号",
+    "type": "string"
+   },
+   {
+    "name": "URL",
+    "type": "string"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "提供元",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 111
+ },
+ "wagmap-66": {
+  "datasetId": "wagmap-66",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_66.csv",
+    "lastModified": "2026-10-21T16:06:58.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "想定収容人",
+    "type": "string"
+   },
+   {
+    "name": "要援護者優",
+    "type": "string"
+   },
+   {
+    "name": "医療救護所",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "対象災害",
+    "type": "string"
+   },
+   {
+    "name": "経度_2",
+    "type": "number"
+   },
+   {
+    "name": "緯度_2",
+    "type": "number"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 159
+ },
+ "wagmap-67": {
+  "datasetId": "wagmap-67",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_67.csv",
+    "lastModified": "2026-10-21T16:08:55.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名",
+    "type": "string"
+   },
+   {
+    "name": "所在地",
+    "type": "string"
+   },
+   {
+    "name": "洪水",
+    "type": "string"
+   },
+   {
+    "name": "崖崩れ_土",
+    "type": "string"
+   },
+   {
+    "name": "想定収容人",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "備考",
+    "type": "string"
+   },
+   {
+    "name": "災害対象",
+    "type": "string"
+   },
+   {
+    "name": "経度_2",
+    "type": "number"
+   },
+   {
+    "name": "緯度_2",
+    "type": "number"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 58
+ },
+ "wagmap-901": {
+  "datasetId": "wagmap-901",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/CSV/opendata_901.csv",
+    "lastModified": "2026-10-21T16:07:06.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "施設名称",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "電話番号",
+    "type": "string"
+   },
+   {
+    "name": "リンク先URL",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 42
+ },
+ "wagmap-bus-routes": {
+  "datasetId": "wagmap-bus-routes",
+  "retrievedAt": "2026-10-23",
+  "sourceFiles": [
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_197.csv",
+    "lastModified": "2026-10-21T16:11:17.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_186.csv",
+    "lastModified": "2026-10-21T16:09:54.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_200.csv",
+    "lastModified": "2026-10-21T16:11:40.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_198.csv",
+    "lastModified": "2026-10-21T16:11:25.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_214.csv",
+    "lastModified": "2026-10-21T16:13:15.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_217.csv",
+    "lastModified": "2026-10-21T16:13:37.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_187.csv",
+    "lastModified": "2026-10-21T16:10:02.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_180.csv",
+    "lastModified": "2026-10-21T16:09:11.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_193.csv",
+    "lastModified": "2026-10-21T16:10:46.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_188.csv",
+    "lastModified": "2026-10-21T16:10:09.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_203.csv",
+    "lastModified": "2026-10-21T16:12:02.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_190.csv",
+    "lastModified": "2026-10-21T16:10:23.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_194.csv",
+    "lastModified": "2026-10-21T16:10:53.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_195.csv",
+    "lastModified": "2026-10-21T16:11:00.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_208.csv",
+    "lastModified": "2026-10-21T16:12:31.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_216.csv",
+    "lastModified": "2026-10-21T16:13:29.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_192.csv",
+    "lastModified": "2026-10-21T16:10:38.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_183.csv",
+    "lastModified": "2026-10-21T16:09:33.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_181.csv",
+    "lastModified": "2026-10-21T16:09:18.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_182.csv",
+    "lastModified": "2026-10-21T16:09:25.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_211.csv",
+    "lastModified": "2026-10-21T16:12:53.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_189.csv",
+    "lastModified": "2026-10-21T16:10:16.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_199.csv",
+    "lastModified": "2026-10-21T16:11:33.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_196.csv",
+    "lastModified": "2026-10-21T16:11:08.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_209.csv",
+    "lastModified": "2026-10-21T16:12:38.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_185.csv",
+    "lastModified": "2026-10-21T16:09:47.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_202.csv",
+    "lastModified": "2026-10-21T16:11:55.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_206.csv",
+    "lastModified": "2026-10-21T16:12:16.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_210.csv",
+    "lastModified": "2026-10-21T16:12:45.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_215.csv",
+    "lastModified": "2026-10-21T16:13:22.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_207.csv",
+    "lastModified": "2026-10-21T16:12:24.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_191.csv",
+    "lastModified": "2026-10-21T16:10:31.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_213.csv",
+    "lastModified": "2026-10-21T16:13:08.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_184.csv",
+    "lastModified": "2026-10-21T16:09:40.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_212.csv",
+    "lastModified": "2026-10-21T16:13:00.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_201.csv",
+    "lastModified": "2026-10-21T16:11:48.000Z"
+   },
+   {
+    "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_8/CSV/opendata_205.csv",
+    "lastModified": "2026-10-21T16:12:09.000Z"
+   }
+  ],
+  "processing": "松本デジタルまっぷのCSVをJSONに変換（37ファイルを連結）。空欄はnull、数値だけの列は数値型に変換",
+  "columns": [
+   {
+    "name": "バス系統",
+    "type": "string"
+   },
+   {
+    "name": "バス区分",
+    "type": "string"
+   },
+   {
+    "name": "業者名",
+    "type": "string"
+   },
+   {
+    "name": "平日頻度",
+    "type": "number"
+   },
+   {
+    "name": "土曜頻度",
+    "type": "number"
+   },
+   {
+    "name": "日祝日頻度",
+    "type": "number"
+   },
+   {
+    "name": "高速バス",
+    "type": "string"
+   },
+   {
+    "name": "経度",
+    "type": "number",
+    "description": "経度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "緯度",
+    "type": "number",
+    "description": "緯度（世界測地系、度）",
+    "unit": "度"
+   },
+   {
+    "name": "分類",
+    "type": "string"
+   }
+  ],
+  "total": 96
+ }
+}
