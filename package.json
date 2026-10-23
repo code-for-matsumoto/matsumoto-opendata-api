@@ -15,7 +15,8 @@
     "terms": "tsx scripts/build-terms.ts",
     "check": "tsx scripts/check-data.ts",
     "scan": "tsx scripts/scan-records.ts",
-    "progress": "tsx scripts/progress.ts"
+    "progress": "tsx scripts/progress.ts",
+    "bulk": "tsx scripts/build-bulk.ts"
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.3",
@@ -28,6 +29,8 @@
     "@cloudflare/vitest-plugin": "^1.4.7",
     "@cloudflare/workers-types": "^5.20261023.1",
     "@types/node": "^26.6.5",
+    "hyparquet": "1.31.5",
+    "hyparquet-writer": "0.17.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^4.1.12",

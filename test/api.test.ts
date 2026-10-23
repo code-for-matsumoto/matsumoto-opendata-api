@@ -175,6 +175,7 @@ describe("その他", () => {
       "/datasets",
       "/datasets/{id}",
       "/datasets/{id}/aggregate",
+      "/datasets/{id}/download",
       "/datasets/{id}/records",
       "/errors",
       "/llms.txt",
@@ -331,6 +332,58 @@ describe("その他", () => {
     expect(again.headers.get("cache-control")).toBe("public, max-age=300");
     const e = await exports.default.fetch("http://example.com/datasets/nope");
     expect(e.headers.get("cache-control")).toBe("no-store");
+  });
+});
+
+describe("GET /datasets/:id/download", () => {
+  const ID = "nenreibetsu-danjobetsu";
+  const raw = (path: string, init?: RequestInit) => exports.default.fetch(`http://example.com${path}`, init);
+
+  it("詳細に downloads の URL がある（served 以外は null）", async () => {
+    const r = await get(`/datasets/${ID}`);
+    expect(r.body.data.downloads).toEqual({
+      csv: `http://example.com/datasets/${ID}/download?format=csv`,
+      parquet: `http://example.com/datasets/${ID}/download?format=parquet`,
+      json: `http://example.com/datasets/${ID}/download?format=json`,
+    });
+    expect((await get("/datasets/nihonjin-shukuhaku")).body.data.downloads).toBeNull();
+  });
+
+  it("CSV（既定）: BOM・CRLF・列名の行・全件。ETag で 304", async () => {
+    const detail = (await get(`/datasets/${ID}`)).body.data;
+    const res = await raw(`/datasets/${ID}/download`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toMatch(/^text\/csv/);
+    expect(res.headers.get("content-disposition")).toBe(`attachment; filename="${ID}.csv"`);
+    const text = new TextDecoder("utf-8", { ignoreBOM: true, fatal: false }).decode(await res.arrayBuffer());
+    expect(text.startsWith("\ufeff")).toBe(true);
+    const lines = text.slice(1).split("\r\n");
+    expect(lines.at(-1)).toBe("");
+    expect(lines[0]).toBe(detail.columns.map((c: any) => c.name).join(","));
+    expect(lines.length - 2).toBe(detail.recordCount);
+    const tag = res.headers.get("etag");
+    expect(tag).toBeTruthy();
+    expect((await raw(`/datasets/${ID}/download`, { headers: { "If-None-Match": tag! } })).status).toBe(304);
+  });
+
+  it("Parquet: 読み戻すと records と同じ値・型、メタデータに出典とライセンス", async () => {
+    const { parquetMetadata, parquetReadObjects } = await import("hyparquet");
+    const res = await raw(`/datasets/${ID}/download?format=parquet`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/vnd.apache.parquet");
+    const buf = await res.arrayBuffer();
+    const rows = await parquetReadObjects({ file: buf });
+    const first = (await get(`/datasets/${ID}/records?limit=3`)).body.data;
+    expect(rows.slice(0, 3).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === "bigint" ? Number(v) : v])))).toEqual(first);
+    const kv = Object.fromEntries((parquetMetadata(buf).key_value_metadata ?? []).map((e) => [e.key, e.value]));
+    expect(kv.datasetId).toBe(ID);
+    expect(kv.license).toContain("CC");
+  });
+
+  it("format の誤りは validValues 付きの 400", async () => {
+    const r = await get(`/datasets/${ID}/download?format=xlsx`);
+    expect(r.status).toBe(400);
+    expect(r.body.errors[0]).toMatchObject({ parameter: "format", validValues: ["csv", "parquet", "json"] });
   });
 });
 

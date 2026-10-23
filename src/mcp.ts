@@ -93,7 +93,7 @@ export function createServer(call: Call, version: string) {
     {
       title: "データセットの列定義・ライセンスを見る",
       description:
-        "データセットの説明、列（name・type・説明・単位・コード表）、ライセンス、出典表記を返す。query_records の filter / min / max / fields には columns[].name を使う",
+        "データセットの説明、列（name・type・説明・単位・コード表）、ライセンス、出典表記、全件の一括ダウンロード URL（CSV / Parquet / JSON）を返す。query_records の filter / min / max / fields には columns[].name を使う",
       inputSchema: z.object({
         id: z.string().describe("データセット ID（search_datasets の id）"),
       }),
@@ -122,6 +122,7 @@ export function createServer(call: Call, version: string) {
         },
         attribution: d.attribution.text,
         columns: d.columns,
+        downloads: d.downloads,
       });
     },
   );

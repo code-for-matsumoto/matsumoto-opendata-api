@@ -5,3 +5,5 @@ dist/
 .env*
 *.log
 .DS_Store
+# 一括ダウンロードのファイル（npm run bulk の生成物。ビルド・テストのたびに作る）
+data/records/bulk/

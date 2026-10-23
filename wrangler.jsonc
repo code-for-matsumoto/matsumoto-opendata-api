@@ -7,6 +7,8 @@
   // レコード本体（data/records/*.json）は静的アセットとして同梱し、Worker から ASSETS 経由で読む。
   // run_worker_first: true なので、アセットが直接 URL で公開されることはない
   "assets": { "directory": "./data/records", "binding": "ASSETS", "run_worker_first": true },
+  // 一括ダウンロードの CSV / Parquet（data/records/bulk/、コミットしない）を wrangler dev / deploy の前に作る
+  "build": { "command": "npm run bulk" },
   "vars": {
     // レスポンス中のリンクに使う公開URL。空ならリクエストのオリジンを使う
     "PUBLIC_BASE_URL": ""

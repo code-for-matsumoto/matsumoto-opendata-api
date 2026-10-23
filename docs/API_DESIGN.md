@@ -28,6 +28,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | `GET /datasets/:id`                                  | 詳細（説明、元ファイル、列定義、出典、ライセンス）                                                                                             |
 | `GET /datasets/:id/records?limit=50`                 | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
 | `GET /datasets/:id/aggregate?groupBy=&metrics=`      | 集計（グループごとの count・sum・avg・min・max・distinct）。絞り込みは records と同じ。下の「集計」                                           |
+| `GET /datasets/:id/download?format=csv`              | 全件の一括ダウンロード（`csv` / `parquet` / `json`）。下の「一括ダウンロード」                                                                 |
 | `GET /openapi.json`                                  | OpenAPI 3.1                                                                                                                                    |
 | `GET /llms.txt`                                      | LLM 向けの短い案内（概要・使い方・主要リンク。詳しくは OpenAPI）                                                                               |
 | `POST /mcp`                                          | MCP サーバー（Streamable HTTP、状態なし）。下の「MCP」                                                                                         |
@@ -80,6 +81,17 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 - 絞り込み（`q` / `filter[列名]` / `min[列名]` / `max[列名]`）は records と同じで、集計の前にかかる
 - 誤りは records と同じ problem+json（列名の候補、文字列の列に sum なら使える `sum:列` を validValues に）
 
+## 一括ダウンロード
+
+`GET /datasets/{id}/download?format=csv|parquet|json`（既定 `csv`）は全レコードを 1 ファイルで返す（ページ送り不要、`Content-Disposition: attachment`）。URL は詳細の `downloads` にもある（served 以外は null）。
+
+- CSV: RFC 4180、UTF-8（BOM 付き）・CRLF、1 行目は列名、null は空欄。Excel でそのまま開ける
+- Parquet: integer / year は INT64、number は DOUBLE、それ以外（日付・時刻も ISO の文字列）は UTF-8 文字列。key-value メタデータに datasetId・title・publisher・sourcePageUrl・license・retrievedAt・processing
+- JSON: 配信の元ファイル（`data/records/<id>.json`）そのもの
+- CSV / Parquet は `scripts/build-bulk.ts`（`npm run bulk`、hyparquet-writer）でビルド時に `data/records/bulk/` に作り、静的アセットとして返す（コミットしない）。`wrangler dev` / `wrangler deploy` の前に `build.command` で、テストの前に vitest の globalSetup で自動で走る。リクエストごとに変換しないので CPU はほぼ使わない（Parquet を都度作ると大きいデータで 30 ms 超）。ETag はアセットのものをそのまま使う
+- サイズ（112 件合計）: CSV 8.5 MB、Parquet 1.8 MB。最大は GTFS バス1 stop-times の CSV 1.5 MB。静的アセットの上限（1 ファイル 25 MiB、Free で 20,000 ファイル）に十分収まるので R2 は使わない
+- 絞り込みはできない（絞るなら records / aggregate）
+
 ## MCP
 
 `/mcp` は MCP（Model Context Protocol）の Streamable HTTP エンドポイント。Cloudflare Agents SDK の `createMcpHandler`（`agents/mcp/server`）で、リクエストごとにサーバーを作る（セッション・Durable Objects なし）。旧来のクライアント（initialize から始めるもの）も受ける。`GET /mcp` は 405。
@@ -89,7 +101,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | ツール             | 中身                                    | 返すもの                                                                                      |
 | ------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `search_datasets`  | `GET /datasets`（既定 `status=served`） | id・データ名・分類・status・件数・時点だけ（ライセンス・リンクは省く）                        |
-| `describe_dataset` | `GET /datasets/{id}`                    | 説明・列定義（columns）・ライセンス・出典表記の文                                             |
+| `describe_dataset` | `GET /datasets/{id}`                    | 説明・列定義（columns）・ライセンス・出典表記の文・一括ダウンロードの URL（downloads）        |
 | `query_records`    | `GET /datasets/{id}/records`            | レコード・件数・`nextCursor`・（1 ページ目で続きがあれば）hints・出典表記。`limit` は最大 200 |
 | `aggregate_records` | `GET /datasets/{id}/aggregate`         | グループごとの集計・グループ数・`nextOffset`・出典表記。`limit` は最大 200（既定 50）        |
 

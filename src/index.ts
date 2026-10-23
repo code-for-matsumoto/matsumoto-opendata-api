@@ -435,6 +435,17 @@ const DetailSchema = SummarySchema.extend({
     .openapi({
       description: "このAPIが取得した元ファイル。served 以外は null",
     }),
+  downloads: z
+    .object({
+      csv: z.string().openapi({ description: "CSV（UTF-8 BOM 付き）の絶対 URL" }),
+      parquet: z.string().openapi({ description: "Parquet の絶対 URL" }),
+      json: z.string().openapi({ description: "JSON（配信の元ファイル）の絶対 URL" }),
+    })
+    .nullable()
+    .openapi({
+      description:
+        "全レコードの一括ダウンロード（GET /datasets/{id}/download?format=）の URL。served 以外は null",
+    }),
   attribution: AttributionSchema,
 }).openapi("Dataset", { description: "データセットの詳細" });
 const RecordSchema = z
@@ -508,6 +519,14 @@ function detail(d: Dataset, b: string) {
     ...summary(d, b),
     columns: m?.columns ?? null,
     sourceFiles: m?.sourceFiles ?? null,
+    downloads: m
+      ? Object.fromEntries(
+          (["csv", "parquet", "json"] as const).map((f) => [
+            f,
+            `${b}/datasets/${d.id}/download?format=${f}`,
+          ]),
+        ) as Record<"csv" | "parquet" | "json", string>
+      : null,
     attribution: attribution(d),
   };
 }
@@ -598,6 +617,7 @@ const ALLOWED: Record<string, [string[], string[]]> = {
     ["limit", "offset", "cursor", "fields", "q"],
     ["filter", "min", "max"],
   ],
+  "/datasets/:id/download": [["format"], []],
   "/datasets/:id/aggregate": [
     ["groupBy", "metrics", "sort", "limit", "offset", "q"],
     ["filter", "min", "max"],
@@ -642,6 +662,7 @@ const PATHS = [
   "/datasets/{id}",
   "/datasets/{id}/records",
   "/datasets/{id}/aggregate",
+  "/datasets/{id}/download",
   "/errors",
   "/llms.txt",
   "/mcp",
@@ -1154,7 +1175,7 @@ export const routes = {
               nextOffset: 2,
               nextCursor: encodeCursor(2, ""),
               columns: index[EX_ID].columns,
-              license: exDataset.license,
+              license: license(exDataset),
               attribution: attribution(exDataset),
             },
             links: {
@@ -1350,6 +1371,70 @@ export const routes = {
       500: errors[500],
     },
   }),
+  download: createRoute({
+    method: "get",
+    path: "/datasets/{id}/download",
+    operationId: "downloadRecords",
+    tags: ["records"],
+    summary: "全レコードの一括ダウンロード（CSV / Parquet / JSON）",
+    description:
+      "status が served のデータセットの全レコードを 1 ファイルで返す（ページ送り不要）。列の順と型は GET /datasets/{id} の columns と同じ。" +
+      "csv: RFC 4180、UTF-8（BOM 付き）・CRLF、1 行目は列名、null は空欄。parquet: integer / year は INT64、number は DOUBLE、それ以外（日付・時刻も ISO の文字列）は UTF-8 文字列。ファイルのメタデータ（key-value）に出典・ライセンス・取得日・加工内容。json: 配信の元ファイル（records と columns・取得日・加工内容）。" +
+      "絞り込みはできない（絞るなら records か aggregate）。使うときは GET /datasets/{id} の attribution.text を表示する（CC BY）",
+    request: {
+      params: IdParam,
+      query: z.object({
+        format: z
+          .enum(["csv", "parquet", "json"])
+          .default("csv")
+          .openapi({ description: "ファイル形式（既定 csv）", example: "csv" }),
+      }),
+    },
+    responses: {
+      200: {
+        description:
+          "ファイル（Content-Disposition: attachment; filename=<id>.<format>）",
+        content: {
+          "text/csv": { schema: z.string().openapi({ example: "年齢,総数,男,女,基準年月\r\n0歳,1253,675,578,2026-01\r\n" }) },
+          "application/vnd.apache.parquet": {
+            schema: z.string().openapi({ format: "binary" }),
+          },
+          "application/json": {
+            schema: z.looseObject({
+              datasetId: z.string(),
+              retrievedAt: z.string(),
+              processing: z.string(),
+              columns: z.array(ColumnSchema),
+              records: z.array(RecordSchema),
+            }),
+          },
+        },
+      },
+      400: pjson(
+        "invalid_parameter: format が csv / parquet / json 以外、未知のパラメータ",
+        exProblem(
+          `/datasets/${EX_ID}/download?format=xlsx`,
+          "invalid_parameter",
+          "format: 次のどれかを指定してください: csv, parquet, json（値: xlsx）",
+          {
+            errors: [
+              {
+                parameter: "format",
+                detail: "次のどれかを指定してください: csv, parquet, json（値: xlsx）",
+                didYouMean: [],
+                validValues: ["csv", "parquet", "json"],
+              },
+            ],
+          },
+        ),
+      ),
+      404: pjson(
+        "not_found: その ID のデータセットが無い / records_not_available: レコードを配信していない",
+        exProblem("/datasets/nope/download", "not_found", "データセット「nope」はありません。GET /datasets?q=キーワード で ID を探してください"),
+      ),
+      500: errors[500],
+    },
+  }),
 };
 
 // 一覧の q の検索対象（起動時に 1 回だけ作る）
@@ -1399,8 +1484,9 @@ const usage = (b: string) => [
   `2. GET ${b}/datasets/{id} で列定義（columns: 型・説明・単位・コード表）・ライセンス・出典を確かめる`,
   `3. GET ${b}/datasets/{id}/records?filter[列名]=値&min[列名]=値&fields=列,列 でレコードを取る。続きは meta.hasMore が true の間 links.next をたどる`,
   `4. 件数・合計・平均などは GET ${b}/datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列 でサーバーに集計させる（groupBy=列 だけなら値ごとの件数）`,
-  "5. 使うときは meta.attribution.text（出典表記）を表示する（CC BY 4.0）",
-  `6. 失敗時は application/problem+json。code・errors[].didYouMean・example を見て直す（一覧は ${b}/errors）`,
+  `5. 全件を 1 ファイルで欲しいときは GET ${b}/datasets/{id}/download?format=csv|parquet|json（URL は詳細の downloads）`,
+  "6. 使うときは meta.attribution.text（出典表記）を表示する（CC BY 4.0）",
+  `7. 失敗時は application/problem+json。code・errors[].didYouMean・example を見て直す（一覧は ${b}/errors）`,
 ];
 
 app.openapi(routes.root, (c) => {
@@ -1652,6 +1738,38 @@ app.openapi(routes.aggregate, async (c) => {
   );
 });
 
+const FILE_TYPES = {
+  csv: "text/csv; charset=UTF-8; header=present",
+  parquet: "application/vnd.apache.parquet",
+  json: "application/json; charset=UTF-8",
+} as const;
+app.openapi(routes.download, async (c) => {
+  const id = c.req.valid("param").id;
+  const d = byId.get(id);
+  if (!d) return noDataset(c, id);
+  if (!index[d.id]) return notServed(c, d);
+  const [names] = ALLOWED["/datasets/:id/download"];
+  const unknown = unknownParams(c.req.url, names);
+  if (unknown.length)
+    return invalid(
+      c,
+      unknownIssues(unknown, names),
+      `${base(c)}/datasets/${d.id}/download?format=csv`,
+    );
+  const { format } = c.req.valid("query");
+  // CSV / Parquet はビルド時に作った静的アセット（scripts/build-bulk.ts）。JSON は配信の元ファイル
+  const path = format === "json" ? `${d.id}.json` : `bulk/${d.id}.${format}`;
+  const res = await c.env.ASSETS.fetch(`https://assets.local/${path}`);
+  if (!res.ok) throw new Error(`asset ${path}: ${res.status}`);
+  const headers = new Headers({
+    "Content-Type": FILE_TYPES[format],
+    "Content-Disposition": `attachment; filename="${d.id}.${format}"`,
+  });
+  const tag = res.headers.get("ETag");
+  if (tag) headers.set("ETag", tag); // etag() は既存の ETag を使う（本文のハッシュを計算しない）
+  return new Response(res.body, { status: 200, headers }) as never;
+});
+
 // LLM 向けの短い案内（https://llmstxt.org/ の形）。詳しい仕様は OpenAPI
 app.get("/llms.txt", (c) => {
   const b = base(c);
@@ -1775,6 +1893,7 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 2. \`GET /datasets/{id}\` で説明・列定義（\`columns\`）・ライセンス・出典を確認する
 3. \`GET /datasets/{id}/records\` でレコードを取得する。\`filter[列名]\`・\`min[列名]\`・\`max[列名]\`・\`q\` で絞り、\`fields\` で列を選ぶ。続きは \`meta.hasMore\` が true の間 \`links.next\` をたどる（既定 50 件、\`limit\` は最大 1000）
 4. 件数・合計・平均・最小・最大・種類数は \`GET /datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列\` でサーバーに集計させる（全件をページ送りで取って数えなくてよい）
+5. 全件を 1 ファイルで取るなら \`GET /datasets/{id}/download?format=csv|parquet|json\`（CSV は UTF-8 BOM 付き、Parquet は型付きで出典のメタデータ入り。URL は詳細の \`downloads\`）
 
 成功時は必ず \`{ "data": ..., "meta"?: ... }\`。失敗時は必ず RFC 9457 の \`application/problem+json\`（\`type\`・\`title\`・\`status\`・\`detail\`・\`instance\` と、拡張の \`code\`（固定値。Problem スキーマと GET /errors に一覧）・\`errors[]\`（パラメータごとの問題）・\`didYouMean\`（近い候補）・\`validValues\`・\`example\`（正しいリクエストの例））。未知のパラメータは黙って無視せず 400 にする。
 
