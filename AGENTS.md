@@ -69,5 +69,5 @@ test/api.test.ts         API テスト
 
 - `license.openData: true` は、公開元がオープンデータ（CC BY 4.0 など再配布可能なライセンス）として**明示**しているものだけ
 - 明示が無い・不明なものは `openData: false`（`license.id: "unknown"`）にして一覧にだけ載せる。推測で true にしない
-- 個人名を含むなど、ライセンス上は可能でも配信に注意が要るものは、配信する前に原さんに確認する。配信する場合は `scripts/build-catalog.ts` の `CAUTION` に注意書きを足す（例: `homevisitmassage` は 2026-10-24 に配信と決定）。保留する場合は `converter: null` にして `notes` に理由を書く
+- 個人名を含むなど、ライセンス上は可能でも配信に注意が要るものは、配信する前に原さんに確認する。配信する場合は `scripts/build-catalog.ts` の `CAUTION` に注意書きを足す（例: `homevisitmassage`、`shimin-katsudo-dantai`（市民活動団体）は 2026-10-24 に配信と決定）。保留する場合は `converter: null` にして `notes` に理由を書く
 - 配信するデータには出典・ライセンス・取得日・加工内容が必ずレスポンスに入る（`src/index.ts` の `attribution`）
