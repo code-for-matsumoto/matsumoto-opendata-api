@@ -66,6 +66,11 @@ describe("GET /datasets/:id/records", () => {
     expect(r["年"]).toBe(2025);
   });
 
+  it("許可番号は指数表記でなく桁どおりの文字列", async () => {
+    const { body } = await get("/datasets/haikibutsu-shobun/records?limit=1000");
+    for (const r of body.data) expect(r["許可番号"]).toMatch(/^\d{10,11}$/);
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);

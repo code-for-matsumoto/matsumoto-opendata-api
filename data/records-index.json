@@ -2733,7 +2733,7 @@
  },
  "haikibutsu-shobun": {
   "datasetId": "haikibutsu-shobun",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_02_haikibutsu_shobun.txt",
@@ -2744,7 +2744,8 @@
   "columns": [
    {
     "name": "許可番号",
-    "type": "string"
+    "type": "string",
+    "description": "元ファイルで指数表記（例: 1.3620000651E10）になっていた84件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）"
    },
    {
     "name": "氏名又は名称",
@@ -2871,7 +2872,7 @@
  },
  "haikibutsu-unpan": {
   "datasetId": "haikibutsu-unpan",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_01_haikibutsu_unpan.txt",
@@ -2882,7 +2883,8 @@
   "columns": [
    {
     "name": "許可番号",
-    "type": "string"
+    "type": "string",
+    "description": "元ファイルで指数表記（例: 1.3610136707E10）になっていた31件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）"
    },
    {
     "name": "氏名又は名称",
@@ -4889,7 +4891,7 @@
  },
  "tokubetsu-haikibutsu-shobun": {
   "datasetId": "tokubetsu-haikibutsu-shobun",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_04_tokubetsu_haikibutsu_shobun.txt",
@@ -4900,7 +4902,8 @@
   "columns": [
    {
     "name": "許可番号",
-    "type": "string"
+    "type": "string",
+    "description": "元ファイルで指数表記（例: 1.3670005407E10）になっていた5件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）"
    },
    {
     "name": "氏名又は名称",
@@ -5011,7 +5014,7 @@
  },
  "tokubetsu-haikibutsu-unpan": {
   "datasetId": "tokubetsu-haikibutsu-unpan",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s9890i/link/matsumoto_03_tokubetsu_haikibutsu_unpan.txt",
@@ -5022,7 +5025,8 @@
   "columns": [
    {
     "name": "許可番号,",
-    "type": "string"
+    "type": "string",
+    "description": "元ファイルで指数表記（例: 1.3660003787E10）になっていた4件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）"
    },
    {
     "name": "氏名又は名称",
