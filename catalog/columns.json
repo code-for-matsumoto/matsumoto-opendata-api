@@ -1,0 +1,19 @@
+{
+  "$comment": "列の説明の手書き分（データセットID → 列名 → title/titleEn/description/unit/codes/standard。\"*\" はすべてのデータセットに効く）。出典で確かめられたものだけ書く。自治体標準オープンデータセットの英語名と GTFS の説明は catalog/ods-terms.json・gtfs-fields.json から自動で付く（npm run terms）",
+  "*": {
+    "http://www.w3.org/2003/01/geo/wgs84_pos#lat": {
+      "title": "緯度",
+      "titleEn": "latitude",
+      "description": "W3C Basic Geo（WGS84）の緯度",
+      "unit": "度",
+      "standard": "W3C Basic Geo Vocabulary"
+    },
+    "http://www.w3.org/2003/01/geo/wgs84_pos#long": {
+      "title": "経度",
+      "titleEn": "longitude",
+      "description": "W3C Basic Geo（WGS84）の経度",
+      "unit": "度",
+      "standard": "W3C Basic Geo Vocabulary"
+    }
+  }
+}

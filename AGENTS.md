@@ -27,6 +27,8 @@ npm run dev       # wrangler dev → http://localhost:8787
 |---|---|
 | `npm run catalog [-- <id>...]` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す。id を指定するとその項目だけ差し替え（デジタルまっぷの `updatedAt` の毎日の揺れを持ち込まない）。どちらも今の一覧との違いを表示 |
 | `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換に poppler-utils の `pdftotext` を使う） |
+| `npm run index` | 取得せずに `data/records/` から `data/records-index.json` を作り直す（列の型の判定と説明の付与。`catalog/columns.json` などを変えたとき） |
+| `npm run terms` | 列の説明に使う外部の語彙（自治体標準オープンデータセットの項目名英語、GTFS リファレンス）を取得して `catalog/ods-terms.json`・`catalog/gtfs-fields.json` を作り直す |
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
 | `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |
@@ -38,6 +40,10 @@ npm run dev       # wrangler dev → http://localhost:8787
 
 ```
 catalog/manual.json     LinkData・デジタルまっぷ以外（市サイト、GTFS、PLATEAU 等）を手で書いた一覧
+catalog/columns.json    列の説明の手書き分（出典を確かめたものだけ。推測で埋めない）
+catalog/ods-terms.json  自治体標準オープンデータセットの項目名 → 英語名（npm run terms）
+catalog/gtfs-fields.json GTFS の列の説明・コード表（npm run terms）
+scripts/columns.ts       索引（records-index.json）の列の型の判定と説明の付与
 scripts/build-catalog.ts 一覧の生成（LinkData 一覧 TSV、デジタルまっぷの一覧ページ、manual.json）
 scripts/convert.ts       取得と変換（converter ごとの関数）
 scripts/fetch-data.ts    変換結果を data/records と records-index.json に書く

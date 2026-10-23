@@ -62,6 +62,7 @@ export function parseCsv(text: string): string[][] {
   return out.filter((r) => r.some((v) => v !== ""));
 }
 
+// レコードファイルの列（string/number だけ。細かい型・説明は scripts/columns.ts が索引を作るときに足す）
 export type Column = { name: string; type: "string" | "number"; description?: string; unit?: string };
 export type Rec = Record<string, string | number | null>;
 

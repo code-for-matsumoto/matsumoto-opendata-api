@@ -2,10 +2,11 @@
 // 使い方: npm run data            → すべて
 //         npm run data -- <id>...  → 指定したものだけ
 // 取得・変換の中身は scripts/convert.ts
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { writeJson } from "./lib.ts";
 import { build, isTarget } from "./convert.ts";
-import type { Dataset, RecordsFile } from "../src/types.ts";
+import { buildIndex } from "./columns.ts";
+import type { Dataset } from "../src/types.ts";
 
 const catalog = JSON.parse(readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8")) as Dataset[];
 const only = process.argv.slice(2);
@@ -28,13 +29,6 @@ console.log(`${ok}/${targets.length} converted`);
 if (ok < targets.length) process.exitCode = 1;
 
 // Worker に同梱する索引（レコード本体は静的アセットとして別配信）。部分実行でも全ファイルから作り直す
-const recDir = new URL("../data/records/", import.meta.url);
-const index: Record<string, Omit<RecordsFile, "records"> & { total: number }> = {};
-for (const name of readdirSync(recDir).filter((n) => n.endsWith(".json")).sort()) {
-  const { records, ...head } = JSON.parse(readFileSync(new URL(name, recDir), "utf8")) as RecordsFile;
-  const d = catalog.find((x) => x.id === head.datasetId);
-  if (!d?.license.openData || !d.converter) throw new Error(`配信対象でないレコードファイルがある: ${name}（削除すること）`);
-  index[head.datasetId] = { ...head, total: records.length };
-}
+const index = buildIndex(catalog);
 writeJson(new URL("../data/records-index.json", import.meta.url).pathname, index);
 console.log(`records-index: ${Object.keys(index).length}件`);

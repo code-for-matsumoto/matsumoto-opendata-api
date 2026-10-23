@@ -79,9 +79,13 @@ describe("GET /datasets/:id/records", () => {
 
   it("数値の列の記号は null にして注記列に残す", async () => {
     const { body } = await get("/datasets/jinkou-nenreibetsu/records?limit=1000");
-    expect(body.meta.columns.find((c: any) => c.name === "年齢").type).toBe("number");
+    expect(body.meta.columns.find((c: any) => c.name === "年齢").type).toBe("integer");
     const all = [];
-    for (let o = 0; o !== null; ) { const p = await get(`/datasets/jinkou-nenreibetsu/records?limit=1000&offset=${o}`); all.push(...p.body.data); o = p.body.meta.nextOffset; }
+    for (let o = 0; o !== null;) {
+      const p = await get(`/datasets/jinkou-nenreibetsu/records?limit=1000&offset=${o}`);
+      all.push(...p.body.data);
+      o = p.body.meta.nextOffset;
+    }
     const f = all.filter((r: any) => r["年齢_注記"] === "不詳");
     expect(f.length).toBe(7);
     for (const r of f) expect(r["年齢"]).toBeNull();
@@ -140,5 +144,24 @@ describe("その他", () => {
     expect(status).toBe(404);
     expect(body.error.code).toBe("not_found");
     expect(headers.get("access-control-allow-origin")).toBe("*");
+  });
+
+  it("列定義は Table Schema の型と、出典のある説明（自治体標準オープンデータセットの英語名・GTFS のコード表）を持つ", async () => {
+    const types = new Set(["string", "number", "integer", "year", "date", "yearmonth", "time", "datetime"]);
+    const { body } = await get("/datasets?status=served");
+    for (const d of body.data) {
+      const { body: detail } = await get(`/datasets/${d.id}`);
+      for (const c of detail.data.columns) expect(types.has(c.type), `${d.id}.${c.name}`).toBe(true);
+    }
+    const stops = (await get("/datasets/gtfs-guruttomatsumotobus1-stops")).body.data.columns;
+    const lt = stops.find((c: any) => c.name === "location_type");
+    expect(lt.standard).toBe("GTFS");
+    expect(lt.codes["0"]).toBeTruthy();
+    expect(lt.constraints.enum).toContain(0);
+    expect(stops.find((c: any) => c.name === "stop_lat").description).toBeTruthy();
+    const all = await Promise.all(body.data.map((d: any) => get(`/datasets/${d.id}`)));
+    const lat = all.flatMap((r: any) => r.body.data.columns ?? []).find((c: any) => c.name === "緯度");
+    expect(lat.titleEn).toBe("latitude");
+    expect(lat.standard).toBe("自治体標準オープンデータセット");
   });
 });

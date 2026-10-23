@@ -1,7 +1,8 @@
 // 元データの「確実な誤字」だけを変換時に直す対応表。
 // 直したものは列の description と加工内容（processing）に元の表記を残す。
 // 件数（count）が元データと合わなくなったら（元が直った・増えた）変換を止めて見直す。
-import type { Column, Rec } from "./lib.ts";
+import type { Rec } from "./lib.ts";
+import type { Column } from "../src/types.ts";
 
 type ColumnFix = { from: string; to: string; why: string };
 type ValueFix = { column: string; from: string; to: string; count: number; why: string };

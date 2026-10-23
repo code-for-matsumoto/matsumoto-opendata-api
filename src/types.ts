@@ -35,7 +35,30 @@ export type Dataset = {
   converter: string | null;
 };
 
-export type Column = { name: string; type: "string" | "number"; description?: string; unit?: string };
+/**
+ * 列の型。Frictionless Table Schema の型名に合わせる。JSON 上の値は number/integer/year が数値、それ以外は文字列（空欄はどれも null）。
+ * レコードファイル（data/records/<id>.json）の列は string/number だけで、細かい型は索引を作るときに値から決める（scripts/columns.ts）
+ */
+export type ColumnType = "string" | "number" | "integer" | "year" | "date" | "yearmonth" | "time" | "datetime";
+
+/** 列の説明。Table Schema の field descriptor（name/title/type/format/description/constraints）に、titleEn・unit・codes・standard を足したもの */
+export type Column = {
+  name: string;
+  type: ColumnType;
+  /** Table Schema の format（time で hh:mm のときの "%H:%M" など。既定の書式なら省略） */
+  format?: string;
+  /** 日本語のラベル（列名が略号などで分かりにくいときだけ） */
+  title?: string;
+  /** 英語の項目名（自治体標準オープンデータセットの「項目名英語」など） */
+  titleEn?: string;
+  description?: string;
+  unit?: string;
+  /** コード値 → 意味 */
+  codes?: Record<string, string>;
+  constraints?: { enum?: (string | number)[] };
+  /** 列の定義のよりどころ（"自治体標準オープンデータセット" / "GTFS"） */
+  standard?: string;
+};
 export type Rec = Record<string, string | number | null>;
 
 export type RecordsFile = {

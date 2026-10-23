@@ -72,7 +72,9 @@ describe("OpenAPI と実装の一致", () => {
         for (const [k, v] of Object.entries(rec)) {
           const t = s.properties[k]?.type;
           expect(t, `${d.id}: 列 ${k} が列定義に無い`).toBeDefined();
-          expect(t, `${d.id}.${k}=${v}`).toContain(v === null ? "null" : typeof v);
+          const want = v === null ? "null" : typeof v === "number" && t.includes("integer") ? "integer" : typeof v;
+          expect(t, `${d.id}.${k}=${v}`).toContain(want);
+          if (want === "integer") expect(Number.isInteger(v), `${d.id}.${k}=${v}`).toBe(true);
         }
     }
   }, 60_000);

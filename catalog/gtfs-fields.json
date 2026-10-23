@@ -1,0 +1,846 @@
+{
+ "source": "GTFS Schedule リファレンス（gtfs.org 日本語版）",
+ "sourceUrl": "https://gtfs.org/ja/documentation/schedule/reference/",
+ "retrievedAt": "2026-10-24",
+ "files": {
+  "agency": {
+   "agency_id": {
+    "description": "交通事業者と同義であることが多い交通ブランドを識別します。"
+   },
+   "agency_name": {
+    "description": "交通事業者の正式名称。"
+   },
+   "agency_url": {
+    "description": "交通事業者の URL。"
+   },
+   "agency_timezone": {
+    "description": "交通事業者が所在するタイムゾーン。"
+   },
+   "agency_lang": {
+    "description": "この交通事業者が使用する主な言語。"
+   },
+   "agency_phone": {
+    "description": "指定された事業者の音声電話番号。"
+   },
+   "agency_fare_url": {
+    "description": "乗客がその機関のチケットやその他の運賃手段を購入できるウェブページ、またはその機関の運賃に関する情報を含むウェブページの URL。"
+   },
+   "agency_email": {
+    "description": "交通事業者のカスタマー サービス部門によってアクティブに監視されている電子メール アドレス。"
+   },
+   "cemv_support": {
+    "description": "乗客が、運賃検証システム（ペイ・アズ・ユー・ゴーやオープンループシステムなど）において、非接触型EMV（Europay、Mastercard、Visa）カードまたはモバイルデバイスを運賃メディアとして使用することで、この事業者が提供する交通サービス（便）を利用できるかどうかを示します。",
+    "codes": {
+     "0": "この事業者に関連する便に関する cEMV 情報はありません",
+     "1": "この事業者に関連する便では、cEMV を運賃メディアとして利用できます",
+     "2": "この事業者に関連する便では、cEMV は運賃メディアとしてサポートされていません"
+    }
+   }
+  },
+  "stops": {
+   "stop_id": {
+    "description": "場所を識別します: 停留所/プラットフォーム、駅、入口/出口、汎用ノードまたは乗車エリア ( location_type を参照)。"
+   },
+   "stop_code": {
+    "description": "乗客の場所を識別する短いテキストまたは番号。"
+   },
+   "stop_name": {
+    "description": "場所の名前。"
+   },
+   "tts_stop_name": {
+    "description": "stop_name の読み取り可能なバージョンです。"
+   },
+   "stop_desc": {
+    "description": "有用で質の高い情報を提供する場所の説明。"
+   },
+   "stop_lat": {
+    "description": "場所の緯度。"
+   },
+   "stop_lon": {
+    "description": "場所の経度。"
+   },
+   "zone_id": {
+    "description": "停留所の料金ゾーンを識別します。"
+   },
+   "stop_url": {
+    "description": "場所に関する Web ページの URL。"
+   },
+   "location_type": {
+    "description": "場所の種類。",
+    "codes": {
+     "0": "停留所 (または プラットフォーム )",
+     "1": "駅",
+     "2": "入口/出口",
+     "3": "汎用ノード",
+     "4": "乗車エリア"
+    }
+   },
+   "parent_station": {
+    "description": "stops.txt で定義されているさまざまな場所間の階層を定義します。"
+   },
+   "stop_timezone": {
+    "description": "場所のタイムゾーン。"
+   },
+   "wheelchair_boarding": {
+    "description": "場所から車椅子での乗車が可能かどうかを示します。",
+    "codes": {
+     "0": "親で指定されている場合、ステーションの出入口は親ステーションから wheelchair_boarding 動作を継承します",
+     "1": "ステーションの出入口は車椅子でアクセスできます",
+     "2": "ステーションの出入口から停留所/プラットフォームへのアクセス可能なパスはありません"
+    }
+   },
+   "level_id": {
+    "description": "場所のレベル。"
+   },
+   "platform_code": {
+    "description": "プラットフォーム ストップ (駅に属するストップ) のプラットフォーム識別子。"
+   },
+   "stop_access": {
+    "description": "特定の駅に属する停留所（またはプラットフォーム）がどのようにアクセスされるかを示します。",
+    "codes": {
+     "0": "停留所/プラットフォームには道路網から直接アクセスできません",
+     "1": "経路案内アプリケーションは、親駅の入口や構内通路に依存せず、停留所に直接アクセスするための経路を生成すべきです"
+    }
+   }
+  },
+  "routes": {
+   "route_id": {
+    "description": "ルートを識別します。"
+   },
+   "agency_id": {
+    "description": "指定されたルートの事業者。"
+   },
+   "route_short_name": {
+    "description": "ルートの短縮名。"
+   },
+   "route_long_name": {
+    "description": "ルートの完全な名前。"
+   },
+   "route_desc": {
+    "description": "有用で質の高い情報を提供するルートの説明。"
+   },
+   "route_type": {
+    "description": "ルートで使用される交通事業者の種類を示します。",
+    "codes": {
+     "0": "路面電車、路面電車、ライトレール",
+     "1": "地下鉄、メトロ",
+     "2": "鉄道",
+     "3": "バス",
+     "4": "フェリー",
+     "5": "ケーブル トラム",
+     "6": "空中リフト、吊り下げ式ケーブル カー (例: ゴンドラ リフト、空中トラムウェイ)",
+     "7": "ケーブルカー",
+     "11": "トロリーバス",
+     "12": "モノレール"
+    }
+   },
+   "route_url": {
+    "description": "特定のルートに関する Web ページの URL。"
+   },
+   "route_color": {
+    "description": "公開資料に一致するルートの色の指定。"
+   },
+   "route_text_color": {
+    "description": "route_color の背景に描画されるテキストに使用する判読可能な色。"
+   },
+   "route_sort_order": {
+    "description": "顧客へのプレゼンテーションに最適な方法でルートを順序付けます。"
+   },
+   "continuous_pickup": {
+    "description": "ルートのすべての便で、 shapes.txt で説明されているように、乗客が車両の移動経路に沿った任意の地点で交通事業者の車両に乗車できることを示します。",
+    "codes": {
+     "0": "連続停止ピックアップ",
+     "1": "連続停止ピックアップなし",
+     "2": "連続停止ピックアップを手配するには代理店に電話する必要があります",
+     "3": "連続停止ピックアップを手配するにはドライバーと調整する必要があります"
+    }
+   },
+   "continuous_drop_off": {
+    "description": "乗客は、ルートのすべての便において、 shapes.txt で説明されているように、車両の移動経路に沿った任意の地点で交通事業者の車両から降車できることを示します。",
+    "codes": {
+     "0": "連続停車降車",
+     "1": "連続停車降車なし",
+     "2": "連続停車降車を手配するには、代理店に電話する必要があります",
+     "3": "連続停車降車を手配するには、運転手と調整する必要があります"
+    }
+   },
+   "network_id": {
+    "description": "ルート・路線系統のグループを識別します。"
+   },
+   "cemv_support": {
+    "description": "乗客が、運賃検証装置（ペイ・アズ・ユー・ゴーやオープンループシステムなど）において、非接触型EMV（Europay、Mastercard、Visa）カードまたはモバイルデバイスを運賃メディアとして使用することで、このルートに関連する交通サービス（便）を利用できるかどうかを示します。",
+    "codes": {
+     "0": "このルートに関連する便に関する cEMV 情報はありません",
+     "1": "このルートに関連する便では、cEMV を運賃メディアとして利用できます",
+     "2": "このルートに関連する便では、cEMV は運賃メディアとしてサポートされていません"
+    }
+   }
+  },
+  "trips": {
+   "route_id": {
+    "description": "ルートを識別します。"
+   },
+   "service_id": {
+    "description": "1 つ以上のルートでサービスが利用可能な日付のセットを識別します。"
+   },
+   "trip_id": {
+    "description": "便を識別します。"
+   },
+   "trip_headsign": {
+    "description": "便の目的地を乗客に示す標識に表示されるテキスト。"
+   },
+   "trip_short_name": {
+    "description": "乗客に便を識別するために使用される一般向けのテキスト。"
+   },
+   "direction_id": {
+    "description": "便の移動方向を示します。",
+    "codes": {
+     "0": "一方向への移動 (例: 往路)",
+     "1": "反対方向への移動 (例: 復路)"
+    }
+   },
+   "block_id": {
+    "description": "便が属するブロックを識別します。"
+   },
+   "shape_id": {
+    "description": "便の車両移動経路を示す地理空間形状を識別します。"
+   },
+   "wheelchair_accessible": {
+    "description": "車椅子でのアクセス可能性を示します。",
+    "codes": {
+     "0": "便のアクセシビリティ情報がありません",
+     "1": "この特定の便で使用される車両には、少なくとも 1 人の車椅子のライダーを収容できます",
+     "2": "この便では、車椅子のライダーを収容できません"
+    }
+   },
+   "bikes_allowed": {
+    "description": "自転車が許可されているかどうかを示します。"
+   },
+   "cars_allowed": {
+    "description": "車が許可されているかどうかを示します。",
+    "codes": {
+     "0": "旅行の車両情報がありません",
+     "1": "この特定の旅行で使用される車両には、少なくとも 1 台の車を収容できます",
+     "2": "このルートでは車の乗り入れは禁止されています"
+    }
+   },
+   "safe_duration_factor": {
+    "description": "オンデマンド便で計算される移動時間の見積もりに適用される乗数。"
+   },
+   "safe_duration_offset": {
+    "description": "オンデマンド便の旅行時間の見積もりに適用される、秒単位の固定オフセット値。"
+   }
+  },
+  "stop_times": {
+   "trip_id": {
+    "description": "便を識別します。"
+   },
+   "arrival_time": {
+    "description": "stops.stop_timezone ではなく agency.agency_timezone で指定されたタイム ゾーンでの、特定の便 ( stop_times.trip_id で定義) の停留所 ( stop_times.stop_id で定義) への到着時刻。"
+   },
+   "departure_time": {
+    "description": "stops.stop_timezone ではなく agency.agency_timezone で指定されたタイムゾーンでの、特定の旅程 ( stop_times.trip_id で定義) の停留所 ( stop_times.stop_id で定義) からの出発時刻。"
+   },
+   "stop_id": {
+    "description": "運行される停留所を識別します。"
+   },
+   "location_group_id": {
+    "description": "乗客が乗車または降車をリクエストできる停留所のグループを示すサービス対象ロケーション グループを識別します。"
+   },
+   "location_id": {
+    "description": "乗客が乗車または降車をリクエストできるサービス提供ゾーンに対応する GeoJSON ロケーションを識別します。"
+   },
+   "stop_sequence": {
+    "description": "特定の便の停留所、場所グループ、または GeoJSON の場所の順序。"
+   },
+   "stop_headsign": {
+    "description": "乗客に便の目的地を示す標識に表示されるテキスト。"
+   },
+   "start_pickup_drop_off_window": {
+    "description": "GeoJSON の場所、場所グループ、または停留所でオンデマンド サービスが利用可能になる時間。"
+   },
+   "end_pickup_drop_off_window": {
+    "description": "GeoJSON の場所、場所グループ、または停留所でオンデマンド サービスが終了する時間。"
+   },
+   "pickup_type": {
+    "description": "ピックアップ方法を示します。",
+    "codes": {
+     "0": "定期的にスケジュールされたピックアップ",
+     "1": "ピックアップは利用できません",
+     "2": "ピックアップを手配するには代理店に電話する必要があります",
+     "3": "ピックアップを手配するにはドライバーと調整する必要があります"
+    }
+   },
+   "drop_off_type": {
+    "description": "ドロップオフ方法を示します。",
+    "codes": {
+     "0": "定期的に予定されている降車",
+     "1": "降車はありません",
+     "2": "降車を手配するには代理店に電話する必要があります",
+     "3": "降車を手配するには運転手と調整する必要があります"
+    }
+   },
+   "continuous_pickup": {
+    "description": "乗客は、 shapes.txt で説明されているように、この stop_time から便の stop_sequence の次の stop_time まで、車両の移動経路に沿った任意の時点で交通事業者の車両に乗車できることを示します。"
+   },
+   "continuous_drop_off": {
+    "description": "乗客は、 shapes.txt で説明されているように、この stop_time から便の stop_sequence の次の stop_time まで、車両の移動経路に沿った任意の地点で交通事業者の車両から降車できることを示します。",
+    "codes": {
+     "0": "連続停車降車",
+     "1": "連続停車降車なし",
+     "2": "連続停車降車を手配するには、代理店に電話する必要があります",
+     "3": "連続停車降車を手配するには、運転手と調整する必要があります"
+    }
+   },
+   "shape_dist_traveled": {
+    "description": "関連する形状に沿って、最初の停留所からこのレコードで指定された停留所まで実際に移動した距離。"
+   },
+   "timepoint": {
+    "description": "停留所の到着時間と出発時間が車両によって厳密に遵守されているか、または概算時間や補間時間であるかを示します。",
+    "codes": {
+     "0": "時間は概算と見なされます",
+     "1": "時間は正確と見なされます"
+    }
+   },
+   "pickup_booking_rule_id": {
+    "description": "この停車時刻での乗車予約ルールを識別します。"
+   },
+   "drop_off_booking_rule_id": {
+    "description": "この停車時刻での降車予約ルールを識別します。"
+   }
+  },
+  "calendar": {
+   "service_id": {
+    "description": "1 つ以上のルートでサービスが利用可能な日付のセットを識別します。"
+   },
+   "monday": {
+    "description": "start_date および end_date フィールドで指定された日付範囲のすべての月曜日にサービスが実行されるかどうかを示します。",
+    "codes": {
+     "0": "日付範囲の月曜日にはサービスが利用できません",
+     "1": "日付範囲のすべての月曜日にサービスが利用可能です"
+    }
+   },
+   "tuesday": {
+    "description": "火曜日に適用される点を除いて monday と同じように機能します"
+   },
+   "wednesday": {
+    "description": "水曜日に適用される点を除いて monday と同じように機能します"
+   },
+   "thursday": {
+    "description": "木曜日に適用される点を除いて monday と同じように機能します"
+   },
+   "friday": {
+    "description": "金曜日に適用される点を除いて monday と同じように機能します"
+   },
+   "saturday": {
+    "description": "土曜日に適用される点を除いて monday と同じように機能します。"
+   },
+   "sunday": {
+    "description": "日曜日に適用される点を除いて monday と同じように機能します。"
+   },
+   "start_date": {
+    "description": "サービス間隔の開始サービス日。"
+   },
+   "end_date": {
+    "description": "サービス間隔の終了サービス日。"
+   }
+  },
+  "calendar_dates": {
+   "service_id": {
+    "description": "1 つ以上のルートでサービス例外が発生する日付のセットを識別します。"
+   },
+   "date": {
+    "description": "サービス例外が発生した日付。"
+   },
+   "exception_type": {
+    "description": "日付フィールドで指定された日付にサービスが利用可能かどうかを示します。",
+    "codes": {
+     "1": "指定された日付にサービスが追加されました",
+     "2": "指定された日付にサービスが削除されました"
+    }
+   }
+  },
+  "fare_attributes": {
+   "fare_id": {
+    "description": "運賃クラスを識別します。"
+   },
+   "price": {
+    "description": "currency_type で指定された単位の運賃。"
+   },
+   "currency_type": {
+    "description": "運賃の支払いに使用する通貨。"
+   },
+   "payment_method": {
+    "description": "運賃を支払う必要がある時期を示します。",
+    "codes": {
+     "0": "運賃は乗車時に支払います",
+     "1": "運賃は乗車前に支払う必要があります"
+    }
+   },
+   "transfers": {
+    "description": "この運賃で許可される乗り換え回数を示します。",
+    "codes": {
+     "0": "この運賃では乗り換えは許可されません",
+     "1": "乗客は 1 回乗り換えることができます",
+     "2": "乗客は 2 回乗り換えることができます"
+    }
+   },
+   "agency_id": {
+    "description": "運賃の関連代理店を識別します。"
+   },
+   "transfer_duration": {
+    "description": "乗り換えが期限切れになるまでの時間 (秒単位)。"
+   }
+  },
+  "fare_rules": {
+   "fare_id": {
+    "description": "運賃クラスを識別します。"
+   },
+   "route_id": {
+    "description": "運賃クラスに関連付けられたルートを識別します。"
+   },
+   "origin_id": {
+    "description": "出発地ゾーンを識別します。"
+   },
+   "destination_id": {
+    "description": "目的地ゾーンを識別します。"
+   },
+   "contains_id": {
+    "description": "特定の運賃クラスを使用しているときに乗客が進入するゾーンを識別します。"
+   }
+  },
+  "timeframes": {
+   "timeframe_group_id": {
+    "description": "時間枠または時間枠のセットを識別します。"
+   },
+   "start_time": {
+    "description": "時間枠の開始を定義します。"
+   },
+   "end_time": {
+    "description": "時間枠の終了を定義します。"
+   },
+   "service_id": {
+    "description": "期間が有効な日付のセットを識別します。"
+   }
+  },
+  "rider_categories": {
+   "rider_category_id": {
+    "description": "ライダー カテゴリを識別します。"
+   },
+   "rider_category_name": {
+    "description": "乗客に表示される乗客カテゴリ名。"
+   },
+   "is_default_fare_category": {
+    "description": "rider_categories.txt のエントリをデフォルト カテゴリ (つまり、乗客に表示さするべきであるメイン カテゴリ) と見なすするべきであるどうかを指定します。",
+    "codes": {
+     "0": "カテゴリはデフォルトとは見なされません",
+     "1": "カテゴリはデフォルトのものと見なされます"
+    }
+   },
+   "eligibility_url": {
+    "description": "通常は運行事業者が提供する、特定の乗客カテゴリに関する詳細情報を提供したり、その適格基準を説明したりする Web ページの URL。"
+   }
+  },
+  "fare_media": {
+   "fare_media_id": {
+    "description": "運賃メディアを識別します。"
+   },
+   "fare_media_name": {
+    "description": "運賃メディアの名前。"
+   },
+   "fare_media_type": {
+    "description": "運賃メディアのタイプ。"
+   }
+  },
+  "fare_products": {
+   "fare_product_id": {
+    "description": "運賃商品またはチケット商品のセットを識別します。"
+   },
+   "fare_product_name": {
+    "description": "乗客に表示されるチケット商品の名前。"
+   },
+   "rider_category_id": {
+    "description": "運賃商品の対象となるライダー カテゴリを識別します。"
+   },
+   "fare_media_id": {
+    "description": "便中にチケット商品を使用するために使用できる運賃メディアを識別します。"
+   },
+   "amount": {
+    "description": "運賃商品の料金。"
+   },
+   "currency": {
+    "description": "チケット商品のコストの通貨。"
+   }
+  },
+  "fare_leg_rules": {
+   "leg_group_id": {
+    "description": "fare_leg_rules.txt 内のエントリのグループを識別します。"
+   },
+   "network_id": {
+    "description": "運賃区間ルールに適用されるルート ネットワークを識別します。"
+   },
+   "from_area_id": {
+    "description": "出発エリアを識別します。"
+   },
+   "to_area_id": {
+    "description": "到着エリアを識別します。"
+   },
+   "from_timeframe_group_id": {
+    "description": "運賃区間の開始時の運賃検証イベントのタイムフレームを定義します。"
+   },
+   "to_timeframe_group_id": {
+    "description": "運賃区間の終了時の運賃検証イベントのタイムフレームを定義します。"
+   },
+   "fare_product_id": {
+    "description": "区間を移動するために必要なチケット商品。"
+   },
+   "rule_priority": {
+    "description": "マッチング ルールが区間に適用される優先順位を定義し、特定のルールを他のルールよりも優先できるようにします。"
+   }
+  },
+  "fare_leg_join_rules": {
+   "from_network_id": {
+    "description": "指定されたルート ネットワークを使用する乗り換え前の区間と一致します。"
+   },
+   "to_network_id": {
+    "description": "指定されたルート ネットワークを使用する乗り換え後の区間と一致します。"
+   },
+   "from_stop_id": {
+    "description": "指定された停留所 ( location_type=0 または空) または駅 ( location_type=1 ) で終了する乗り換え前の区間と一致します。"
+   },
+   "to_stop_id": {
+    "description": "指定された停留所 ( location_type=0 または空) または駅 ( location_type=1 ) で開始する乗り換え後の区間と一致します。"
+   }
+  },
+  "fare_transfer_rules": {
+   "from_leg_group_id": {
+    "description": "転送前の運賃区間ルールのグループを識別します。"
+   },
+   "to_leg_group_id": {
+    "description": "転送後の運賃区間ルールのグループを識別します。"
+   },
+   "transfer_count": {
+    "description": "乗り換えルールを適用してもよい連続乗り換えの数を定義します。"
+   },
+   "duration_limit": {
+    "description": "乗り換えの期間制限を定義します。"
+   },
+   "duration_limit_type": {
+    "description": "fare_transfer_rules.duration_limit の相対的な開始と終了を定義します。",
+    "codes": {
+     "0": "乗り換えサブ旅程の最初の区間の出発運賃検証と乗り換えサブ旅程の最後の区間の到着運賃検証の間",
+     "1": "乗り換えサブ旅程の最初の区間の出発運賃の検証と、乗り換えサブ旅程の最後の区間の出発運賃の検証の間",
+     "2": "乗り換えサブ旅程の最初の区間の到着運賃検証と乗り換えサブ旅程の最後の区間の出発運賃検証の間",
+     "3": "乗り換えサブ旅程の最初の区間の到着運賃検証と、乗り換えサブ旅程の最後の区間の到着運賃検証の間"
+    }
+   }
+  },
+  "areas": {
+   "area_id": {
+    "description": "エリアを識別します。"
+   },
+   "area_name": {
+    "description": "乗客に表示されるエリアの名前。"
+   }
+  },
+  "stop_areas": {
+   "area_id": {
+    "description": "1 つまたは複数の stop_id が属するエリアを識別します。"
+   },
+   "stop_id": {
+    "description": "停留所を識別します。"
+   }
+  },
+  "networks": {
+   "network_id": {
+    "description": "ネットワークを識別します。"
+   },
+   "network_name": {
+    "description": "運賃区間のルールに適用されるネットワークの名前。"
+   }
+  },
+  "route_networks": {
+   "network_id": {
+    "description": "1 つまたは複数の route_id が属するネットワークを識別します。"
+   },
+   "route_id": {
+    "description": "ルートを識別します。"
+   }
+  },
+  "shapes": {
+   "shape_id": {
+    "description": "形状を識別します。"
+   },
+   "shape_pt_lat": {
+    "description": "形状 ポイントの緯度。"
+   },
+   "shape_pt_lon": {
+    "description": "形状 ポイントの経度。"
+   },
+   "shape_pt_sequence": {
+    "description": "形状 ポイントが接続して形状を形成するシーケンス。"
+   },
+   "shape_dist_traveled": {
+    "description": "最初の形状 ポイントからこのレコードで指定されたポイントまでの形状に沿って実際に移動した距離。"
+   }
+  },
+  "frequencies": {
+   "trip_id": {
+    "description": "指定されたサービス間隔が適用される便を識別します。"
+   },
+   "start_time": {
+    "description": "最初の車両が指定された間隔で便の最初の停留所から出発する時刻。"
+   },
+   "end_time": {
+    "description": "便の最初の停留所でサービスが別の間隔に変更される (または停止する) 時刻。"
+   },
+   "headway_secs": {
+    "description": "start_time と end_time で指定された時間間隔中に、便の同じ停留所 (間隔) から出発する間隔 (秒単位)。"
+   },
+   "exact_times": {
+    "description": "便のサービスの種類を示します。",
+    "codes": {
+     "0": "頻度ベースの便",
+     "1": "一日を通してまったく同じヘッドウェイのスケジュールベースの便"
+    }
+   }
+  },
+  "transfers": {
+   "from_stop_id": {
+    "description": "ルート・路線系統間の接続が始まる停留所 ( location_type=0 ) または駅 ( location_type=1 ) を識別します。"
+   },
+   "to_stop_id": {
+    "description": "ルート・路線系統間の接続が終了する停留所 ( location_type=0 ) または駅 ( location_type=1 ) を識別します。"
+   },
+   "transfer_types to_stop_id": {
+    "description": "ルート・路線系統間の接続が終了する停留所または駅を識別します。"
+   },
+   "from_route_id": {
+    "description": "接続が始まるルートを識別します。"
+   },
+   "to_route_id": {
+    "description": "接続が終了するルートを識別します。"
+   },
+   "from_trip_id": {
+    "description": "ルート・路線系統間の接続が始まる便を識別します。"
+   },
+   "to_trip_id": {
+    "description": "ルート・路線系統間の接続が終了する便を識別します。"
+   },
+   "transfer_type": {
+    "description": "指定された ( from_stop_id 、 to_stop_id ) ペアの接続タイプを示します。"
+   },
+   "min_transfer_time": {
+    "description": "指定された停留所でルート・路線系統間の乗り換えを許可するために利用可能でなけれしなければならない時間 (秒単位)。"
+   }
+  },
+  "pathways": {
+   "pathway_id": {
+    "description": "経路を識別します。"
+   },
+   "from_stop_id": {
+    "description": "経路が始まる場所です。"
+   },
+   "to_stop_id": {
+    "description": "経路が終了する場所です。"
+   },
+   "pathway_mode": {
+    "description": "指定された ( from_stop_id 、 to_stop_id ) ペア間の経路の種類。"
+   },
+   "is_bidirectional": {
+    "description": "経路を進むことができる方向を示します: 0 - from_stop_id から to_stop_id までのみ使用できる一方向経路。"
+   },
+   "length": {
+    "description": "出発地 ( from_stop_id で定義) から目的地 ( to_stop_id で定義) までの経路の水平方向の長さ (メートル単位)。"
+   },
+   "traversal_time": {
+    "description": "出発地 ( from_stop_id で定義) から目的地 ( to_stop_id で定義) までの経路を歩くのにかかる平均時間 (秒単位)。"
+   },
+   "stair_count": {
+    "description": "経路の階段の数。"
+   },
+   "max_slope": {
+    "description": "通路の最大傾斜率。"
+   },
+   "min_width": {
+    "description": "通路の最小幅 (メートル単位)。"
+   },
+   "signposted_as": {
+    "description": "乗客に見える物理的な標識からの一般向けのテキスト。"
+   },
+   "reversed_signposted_as": {
+    "description": "signposted_as と同じですが、経路が to_stop_id から from_stop_id まで使用される場合です。"
+   }
+  },
+  "levels": {
+   "level_id": {
+    "description": "駅内の階を識別します。"
+   },
+   "level_index": {
+    "description": "階の相対位置を示す数値インデックス。"
+   },
+   "level_name": {
+    "description": "建物または駅内の乗客から見た階の名前。"
+   }
+  },
+  "location_groups": {
+   "location_group_id": {
+    "description": "場所グループを識別します。"
+   },
+   "location_group_name": {
+    "description": "乗客に表示されるロケーショングループの名前。"
+   }
+  },
+  "location_group_stops": {
+   "location_group_id": {
+    "description": "1 つまたは複数の stop_id が属する場所グループを識別します。"
+   },
+   "stop_id": {
+    "description": "場所グループに属する停留所を識別します。"
+   }
+  },
+  "booking_rules": {
+   "booking_rule_id": {
+    "description": "ルールを識別します。"
+   },
+   "booking_type": {
+    "description": "どのくらい前に予約できるかを示します。",
+    "codes": {
+     "0": "リアルタイム予約",
+     "1": "事前通知による当日予約まで",
+     "2": "前日予約まで"
+    }
+   },
+   "prior_notice_duration_min": {
+    "description": "リクエストを行う便前の最小分数。"
+   },
+   "prior_notice_duration_max": {
+    "description": "予約リクエストを行う便前の最大分数。"
+   },
+   "prior_notice_last_day": {
+    "description": "予約リクエストを行う便前の最終日。"
+   },
+   "prior_notice_last_time": {
+    "description": "便前日の予約リクエストを行う最終時間。"
+   },
+   "prior_notice_start_day": {
+    "description": "予約リクエストを行う便前の最も早い日。"
+   },
+   "prior_notice_start_time": {
+    "description": "予約リクエストを行う便の最も早い日の最も早い時間。"
+   },
+   "prior_notice_service_id": {
+    "description": "prior_notice_last_day または prior_notice_start_day がカウントされるサービス日を示します。"
+   },
+   "message": {
+    "description": "オンデマンドのピックアップとドロップオフを予約するときに、 stop_time でサービスを利用する乗客へのメッセージ。"
+   },
+   "pickup_message": {
+    "description": "message と同じように機能しますが、乗客がオンデマンドのピックアップのみを利用する場合に使用されます。"
+   },
+   "drop_off_message": {
+    "description": "message と同じように機能しますが、乗客がオンデマンドのドロップオフのみを利用する場合に使用されます。"
+   },
+   "phone_number": {
+    "description": "予約リクエストを行うために電話する電話番号。"
+   },
+   "info_url": {
+    "description": "予約ルールに関する情報を提供する URL。"
+   },
+   "booking_url": {
+    "description": "予約リクエストを行うことができるオンライン インターフェイスまたはアプリへの URL。"
+   }
+  },
+  "translations": {
+   "table_name": {
+    "description": "翻訳するフィールドを含むテーブルを定義します。"
+   },
+   "field_name": {
+    "description": "翻訳するフィールドの名前。"
+   },
+   "language": {
+    "description": "翻訳の言語。"
+   },
+   "translation": {
+    "description": "翻訳された値。"
+   },
+   "record_id": {
+    "description": "翻訳するフィールドに対応するレコードを定義します。"
+   },
+   "record_sub_id": {
+    "description": "テーブルに一意の ID がない場合に、フィールドを含むレコードを翻訳するのに役立ちます。"
+   },
+   "field_value": {
+    "description": "record_id および record_sub_id を使用してどのレコードを翻訳するかを定義する代わりに、このフィールドを使用して翻訳する値を定義できます。"
+   }
+  },
+  "feed_info": {
+   "feed_publisher_name": {
+    "description": "データセットを公開する組織のフルネーム。"
+   },
+   "feed_publisher_url": {
+    "description": "データセットを公開する組織の Web サイトの URL。"
+   },
+   "feed_lang": {
+    "description": "このデータセットのテキストに使用されるデフォルトの言語。"
+   },
+   "default_lang": {
+    "description": "データ利用者が乗客の言語を知らない場合に使用するべきである言語を定義します。"
+   },
+   "feed_start_date": {
+    "description": "データセットは、 feed_start_date 日の開始から feed_end_date``feed_start_date の終了までの期間のサービスの完全で信頼性の高いスケジュール情報を提供します。"
+   },
+   "feed_end_date": {
+    "description": "(上記を参照)"
+   },
+   "feed_version": {
+    "description": "GTFS データセットの現在のバージョンを示すstring。"
+   },
+   "feed_contact_email": {
+    "description": "GTFS データセットとデータ公開方法に関する連絡用のメール アドレス。"
+   },
+   "feed_contact_url": {
+    "description": "GTFS データセットとデータ公開方法に関する連絡用の連絡先情報、ウェブフォーム、サポート デスク、またはその他のツールの feed_contact_url は、GTFS を利用するアプリケーションの技術担当者の連絡先です。"
+   }
+  },
+  "attributions": {
+   "attribution_id": {
+    "description": "データセットまたはそのサブセットの属性を識別します。"
+   },
+   "agency_id": {
+    "description": "属性が適用される事業者。"
+   },
+   "route_id": {
+    "description": "属性がルートに適用される点を除き、 agency_id と同じように機能します。"
+   },
+   "trip_id": {
+    "description": "agency_id と同じように機能しますが、帰属が便に適用されます。"
+   },
+   "organization_name": {
+    "description": "データセットの帰属先となる組織の名前。"
+   },
+   "is_producer": {
+    "description": "組織の役割はプロデューサーです。",
+    "codes": {
+     "0": "組織にこの役割はありません",
+     "1": "組織にこの役割があります"
+    }
+   },
+   "is_operator": {
+    "description": "組織の役割がオペレーターであることを除いて、 is_producer と同じように機能します。"
+   },
+   "is_authority": {
+    "description": "組織の役割が権限である点を除いて、 is_producer と同じように機能します。"
+   },
+   "attribution_url": {
+    "description": "組織の URL。"
+   },
+   "attribution_email": {
+    "description": "組織の電子メール。"
+   },
+   "attribution_phone": {
+    "description": "組織の電話番号。"
+   }
+  }
+ }
+}
