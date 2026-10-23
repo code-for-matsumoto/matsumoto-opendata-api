@@ -59,6 +59,35 @@ const converters: Record<string, (files: Fetched[]) => Out> = {
     columns = columns.map((c) => (c.name === "経度" || c.name === "緯度" ? { ...c, type: "number", description: `${c.name}（世界測地系、度）`, unit: "度" } : c));
     return { columns, records: all, processing: `松本デジタルまっぷのCSVをJSONに変換${csvs.length > 1 ? `（${csvs.length}ファイルを連結）` : ""}。空欄はnull、数値だけの列は数値型に変換` };
   },
+  // 市サイトのページ内の HTML 表。見出し（th）が同じ表は連結し、表が複数なら直前の h2 を「分類」列に、セル内リンクを「リンク」列に入れる
+  "html-table"([f]) {
+    const html = decodeText(f.body);
+    const text = (s: string) => s.replace(/<span class="external_link_text">.*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s*\n\s*/g, "")
+      .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&");
+    const tables = [...html.matchAll(/<table[\s\S]*?<\/table>/g)];
+    let head: string[] = [];
+    const rows: string[][] = [];
+    for (const t of tables) {
+      const h = [...t[0].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => text(m[1]));
+      if (head.length && head.join() !== h.join()) throw new Error(`見出しが表ごとに違う: ${h}`);
+      head = h;
+      const h2 = [...html.slice(0, t.index).matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].at(-1)?.[1] ?? "";
+      for (const tr of t[0].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+        const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+        if (!tds.length) continue;
+        if (tds.length !== h.length) throw new Error(`列数が見出しと違う行: ${text(tds.join(" | "))}`);
+        const href = tr[1].match(/<a [^>]*href="([^"]+)"/)?.[1];
+        const link = href ? new URL(href, f.url).href : "";
+        rows.push([...(tables.length > 1 ? [text(h2)] : []), ...tds.map(text), link]);
+      }
+    }
+    const r = toRecords([...(tables.length > 1 ? ["分類"] : []), ...head, "リンク"], rows);
+    r.columns.forEach((c) => {
+      if (c.name === "分類") c.description = "表の直前の見出し（h2）";
+      if (c.name === "リンク") c.description = "行内のリンク先URL（公開元の表でリンクが張られているもの。相対URLは絶対URLに変換）";
+    });
+    return { ...r, processing: `ページ内のHTMLの表${tables.length > 1 ? `（${tables.length}表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加` : "をJSONに変換し、行内のリンク先を「リンク」列に追加"}。「＜外部リンク＞」の表示とセル内改行は除去、空欄はnull` };
+  },
   // 観光地延利用者数（年別）: 2シート（H7～H27, H28～R7）の施設×年のクロス表 → 縦持ち
   "kanko-nenbetsu"([f]) {
     const wb = XLSX.read(f.body);

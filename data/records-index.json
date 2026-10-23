@@ -3467,6 +3467,50 @@
   ],
   "total": 789
  },
+ "shimin-katsudo-dantai": {
+  "datasetId": "shimin-katsudo-dantai",
+  "retrievedAt": "2026-10-24",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
+    "lastModified": "2026-10-23T16:03:54.000Z"
+   }
+  ],
+  "processing": "ページ内のHTMLの表（21表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加。「＜外部リンク＞」の表示とセル内改行は除去、空欄はnull",
+  "columns": [
+   {
+    "name": "分類",
+    "type": "string",
+    "description": "表の直前の見出し（h2）"
+   },
+   {
+    "name": "団体名",
+    "type": "string"
+   },
+   {
+    "name": "代表者",
+    "type": "string"
+   },
+   {
+    "name": "〒",
+    "type": "string"
+   },
+   {
+    "name": "住所",
+    "type": "string"
+   },
+   {
+    "name": "番号",
+    "type": "string"
+   },
+   {
+    "name": "リンク",
+    "type": "string",
+    "description": "行内のリンク先URL（公開元の表でリンクが張られているもの。相対URLは絶対URLに変換）"
+   }
+  ],
+  "total": 230
+ },
  "shogakkou-gaikyou": {
   "datasetId": "shogakkou-gaikyou",
   "retrievedAt": "2026-10-23",

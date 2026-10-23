@@ -3213,8 +3213,9 @@
   "updatedAt": "2026-10-14",
   "description": null,
   "notes": [
-   "HTMLの表のみ。代表者の個人名を含むので、配信するかは要判断"
+   "HTMLの表から変換",
+   "代表者の個人名を含む"
   ],
-  "converter": null
+  "converter": "html-table"
  }
 ]
