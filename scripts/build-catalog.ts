@@ -1,6 +1,9 @@
 // データ一覧を作る: LinkData の公式ファイル一覧 + 松本デジタルまっぷ + 手書き分（catalog/manual.json）
-// 使い方: npm run catalog  → data/catalog.json を上書き
-import { readFileSync } from "node:fs";
+// 使い方: npm run catalog             → data/catalog.json を上書き
+//         npm run catalog -- <id>...  → 指定した id の項目だけ差し替え・追加（ほかは今の data/catalog.json のまま。
+//                                       デジタルまっぷの updatedAt の毎日の揺れを持ち込まないため）
+// どちらも、今の data/catalog.json との違い（追加・削除・updatedAt 以外の変更）を表示する
+import { existsSync, readFileSync } from "node:fs";
 import { get, decodeText, parseLinkData, writeJson } from "./lib.ts";
 import { gtfsChildId, gtfsTables } from "./convert.ts";
 import type { Dataset, License } from "../src/types.ts";
@@ -163,5 +166,18 @@ const all = [...(await linkdata()), ...(await wagmap()), ...manualAll].map((d) =
 );
 const dup = all.map((d) => d.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (dup.length) throw new Error(`id重複: ${dup}`);
-writeJson(new URL("../data/catalog.json", import.meta.url).pathname, all);
-console.log(`datasets: ${all.length} (openData ${all.filter((d) => d.license.openData).length})`);
+const path = new URL("../data/catalog.json", import.meta.url).pathname;
+const prev = existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as Dataset[]) : [];
+const prevById = new Map(prev.map((d) => [d.id, d]));
+const allById = new Map(all.map((d) => [d.id, d]));
+const strip = ({ updatedAt: _, ...d }: Dataset) => JSON.stringify(d);
+console.log(`追加: ${all.filter((d) => !prevById.has(d.id)).map((d) => d.id).join(", ") || "なし"}`);
+console.log(`削除: ${prev.filter((d) => !allById.has(d.id)).map((d) => d.id).join(", ") || "なし"}`);
+console.log(`変更（updatedAt 以外）: ${all.filter((d) => prevById.has(d.id) && strip(d) !== strip(prevById.get(d.id)!)).map((d) => d.id).join(", ") || "なし"}`);
+
+const only = process.argv.slice(2);
+const unknown = only.filter((id) => !allById.has(id));
+if (unknown.length) throw new Error(`新しい一覧に無い id: ${unknown.join(", ")}`);
+const out = only.length ? [...prev.map((d) => (only.includes(d.id) ? allById.get(d.id)! : d)), ...only.filter((id) => !prevById.has(id)).map((id) => allById.get(id)!)] : all;
+writeJson(path, out);
+console.log(`datasets: ${out.length} (openData ${out.filter((d) => d.license.openData).length})${only.length ? `（${only.length}件だけ更新）` : ""}`);
