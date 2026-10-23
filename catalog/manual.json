@@ -443,9 +443,41 @@
   "updatedAt": "2026-04-01",
   "description": null,
   "notes": [
-   "レコードはページ内の地区・町会対応表（日程表の区分ごとに1行、日程表PDFのURL付き）。収集日そのものは地区別PDFのカレンダーにしかなく、表として抽出できないため未対応"
+   "レコードはページ内の地区・町会対応表（日程表の区分ごとに1行、日程表PDFのURL付き）。収集日（日付×品目）は gomi-shushu-bi に地区別PDFのカレンダーから取り出している"
   ],
   "converter": "gomi-nittei-chokai"
+ },
+ {
+  "id": "gomi-shushu-bi",
+  "title": "ごみ・資源物の収集日（令和8年度・地区別）",
+  "category": "福祉・保健・衛生",
+  "publisher": "環境業務課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+    "format": "HTML（地区別日程表PDFへのリンク）"
+   }
+  ],
+  "format": "PDF",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に掲載され、同サイトでCC-BY4.0と明記"
+  },
+  "latestPeriod": "令和8年度",
+  "updatedAt": "2026-04-01",
+  "description": null,
+  "notes": [
+   "ごみ・資源物収集日程表（gomi-shushu-nittei）の地区別PDFのカレンダーから、日付×品目を1行ずつ取り出したもの。日程表の区分で gomi-shushu-nittei とつながる（町会名→日程表の区分→収集日）",
+   "全日付・曜日・凡例・毎週の収集日の抜けを確かめられない日程表は配信していない（奈川：マスの中に粗大ごみ戸別収集の案内がある、安曇：くらしのカレンダーで様式が違う）",
+   "品目は略号のまま。品目の説明は同じPDFの凡例から。マスの「休」の印と特別収集の会場・品目などの案内は含まない",
+   "PDFの文字の座標で読んで変換（データの更新には poppler-utils の pdftotext が必要）"
+  ],
+  "converter": "gomi-calendar"
  },
  {
   "id": "shimin-katsudo-dantai",

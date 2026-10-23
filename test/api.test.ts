@@ -95,6 +95,18 @@ describe("GET /datasets/:id/records", () => {
     expect(Object.keys(body.data[0])).toContain("メチレンブルー活性物質[MBAS](mg/L)_注記");
   });
 
+  it("ごみの収集日: 2日入りのマスは小さい日付の右の品目をその日にし、確かめられない地区は配信しない", async () => {
+    const day = async (k: string, d: string) =>
+      (await get(`/datasets/gomi-shushu-bi/records?${new URLSearchParams({ "filter[日程表の区分]": k, "filter[日付]": d })}`)).body.data.map((r: any) => r.品目);
+    expect(await day("城北", "2026-08-24")).toEqual(["プラ資・埋"]);
+    expect(await day("城北", "2026-08-31")).toEqual(["プラ資"]);
+    expect(await day("島内B", "2026-09-13")).toEqual(["※", "資源"]);
+    expect(await day("奈川", "2026-04-02")).toEqual([]);
+    const { body } = await get("/datasets/gomi-shushu-nittei/records?limit=100");
+    const keys = new Set(body.data.map((r: any) => r.日程表の区分));
+    expect(keys.has("城北") && keys.has("島内B")).toBe(true);
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);
