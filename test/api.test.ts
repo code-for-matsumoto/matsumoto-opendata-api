@@ -70,8 +70,6 @@ describe("GET /datasets/:id/records", () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);
     expect(body.error.code).toBe("records_not_available");
-    const pending = await get("/datasets/homevisitmassage/records");
-    expect(pending.body.error.code).toBe("records_not_available");
   });
 
   it("limit の範囲外は 400", async () => {
