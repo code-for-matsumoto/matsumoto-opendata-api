@@ -39,7 +39,8 @@
 
 | id | 事実 | 根拠 | 提案 | 対応 |
 |---|---|---|---|---|
-| `haikibutsu-shobun` `haikibutsu-unpan` `tokubetsu-haikibutsu-unpan` `tokubetsu-haikibutsu-shobun` | 「許可番号」が Excel の指数表記（`1.3620005407E10`）になっていて、許可番号として読めない（本来は 11 桁の番号） | 各元ファイル（https://linkdata.org/work/rdf1s9890i ）の許可番号列。124 件 | 市に文字列で出し直してもらう。API で `13620005407` に戻すのは桁落ちの恐れがあるので、やるなら元の桁数を確かめてから | 市へ |
+| `haikibutsu-shobun` `haikibutsu-unpan` `tokubetsu-haikibutsu-unpan` `tokubetsu-haikibutsu-shobun` | 「許可番号」が指数表記（`1.3620005407E10`）。**元ファイル（LinkData の txt）にこの文字列のまま入っている**（変換側ではない）。仮数は11桁ぶんの数字が全部残っていて（`1.361000133E10` のような末尾0の省略だけ）、桁は失われていない。全124件とも `E10`、戻すと 136… で始まる11桁 | 各元ファイル（https://linkdata.org/work/rdf1s9890i ）の許可番号列。全データの文字列列を走査して、指数表記はこの4件の許可番号だけ | 市に文字列で出し直してもらう | API側 済: PR #17（数字の並びのまま `13620005407` に戻す。計算・推測はしない。列の description に記載） |
+| `haikibutsu-unpan` `haikibutsu-shobun` | 許可番号に指数表記でない10桁の値が10件（`2014184281`、`2024143821` など）。ほかは11桁で、先頭の0（長野県の許可の `020…` とみられる）が数値化で落ちた可能性が高い | 元ファイルの許可番号列 | 市に確認。API は推測で0を補わず元のまま | 市へ |
 | `tokubetsu-haikibutsu-unpan` | 列名が「許可番号,」（末尾にカンマ）。「積替え保管あり　許可品目の限定あり」が2回あり、2つ目は「なし」の誤りとみられる（API では `_2` を付けて区別） | 元ファイルの #property 行 | 列名の修正 | 市へ |
 | `haikibutsu-*` | 「許可品目(…)」の 0/1 列が文字列型（列名の「許可」で数値化を止めている） | `scripts/lib.ts` の `KEEP_STRING`。`npm run scan` | `KEEP_STRING` の「許可」を「許可番号」などに絞る（型が変わるので利用者への影響に注意） | API側 |
 | `haikibutsu-shobun` `tokubetsu-haikibutsu-shobun` `public-facility` `river-suishitsu` `wagmap-1106` `wagmap-223` `wagmap-25` | 完全に同じ行が重複（11 / 2 / 227 / 60 / 2 / 2 / 1 件） | `npm run scan` | 元データの重複か、区別する列が抜けているかを市に確認。API は元のまま | 市へ |

@@ -69,6 +69,13 @@ export type Rec = Record<string, string | number | null>;
 const KEEP_STRING = /コード|番号|電話|FAX|ＦＡＸ|郵便|〒|ID|ＩＤ|No|許可|届出/i;
 const NUM = /^-?(0|[1-9]\d*)(\.\d+)?$/;
 
+/** 「1.3610136707E10」→「13610136707」。文字列のまま桁をずらすだけ（小数が残るもの・それ以外はそのまま） */
+export function expandExp(v: string): string {
+  const m = v.match(/^(\d)\.(\d+)E(\d+)$/i);
+  if (!m || Number(m[3]) < m[2].length) return v;
+  return m[1] + m[2] + "0".repeat(Number(m[3]) - m[2].length);
+}
+
 /** 表（見出し＋文字列行）をレコードに。空文字は null、数値だけの列は number にする */
 export function toRecords(columns: string[], rows: string[][]): { columns: Column[]; records: Rec[] } {
   const names = uniqueNames(columns);
@@ -76,11 +83,17 @@ export function toRecords(columns: string[], rows: string[][]): { columns: Colum
   const cols: Column[] = names.map((name, i) => {
     const vals = cleaned.map((r) => r[i]).filter((v): v is string => v !== null);
     const numeric = vals.length > 0 && !KEEP_STRING.test(name) && vals.every((v) => NUM.test(v.replace(/,/g, "")));
-    return { name, type: numeric ? "number" : "string" };
+    const col: Column = { name, type: numeric ? "number" : "string" };
+    // 番号・コード類が元ファイルで指数表記（1.3610136707E10）になっているものは、数字の並びをそのまま整数の表記に戻す
+    if (KEEP_STRING.test(name)) {
+      const n = vals.filter((v) => expandExp(v) !== v).length;
+      if (n) col.description = `元ファイルで指数表記（例: ${vals.find((v) => expandExp(v) !== v)}）になっていた${n}件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）`;
+    }
+    return col;
   });
   const records = cleaned.map((r) => {
     const o: Rec = {};
-    cols.forEach((c, i) => { const v = r[i]; o[c.name] = v === null ? null : c.type === "number" ? Number(v.replace(/,/g, "")) : v; });
+    cols.forEach((c, i) => { const v = r[i]; o[c.name] = v === null ? null : c.type === "number" ? Number(v.replace(/,/g, "")) : KEEP_STRING.test(c.name) ? expandExp(v) : v; });
     return o;
   });
   return { columns: cols, records };
