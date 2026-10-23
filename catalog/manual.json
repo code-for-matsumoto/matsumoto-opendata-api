@@ -361,7 +361,7 @@
   "id": "chiku-chokai-ichiran",
   "title": "松本市地区別町会一覧",
   "category": "人口・世帯",
-  "publisher": "地域づくり課",
+  "publisher": "地域づくり支援課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3577.html",
   "files": [
@@ -391,7 +391,7 @@
   "id": "gomi-wakekata",
   "title": "家庭ごみ・資源物の分け方・出し方（令和8年度）",
   "category": "福祉・保健・衛生",
-  "publisher": "環境業務課",
+  "publisher": "資源循環推進課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/2831.html",
   "files": [
@@ -422,7 +422,7 @@
   "id": "gomi-shushu-nittei",
   "title": "ごみ・資源物収集日程表（令和8年度）",
   "category": "福祉・保健・衛生",
-  "publisher": "環境業務課",
+  "publisher": "資源循環推進課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
   "files": [
@@ -451,7 +451,7 @@
   "id": "gomi-shushu-bi",
   "title": "ごみ・資源物の収集日（令和8年度・地区別）",
   "category": "福祉・保健・衛生",
-  "publisher": "環境業務課",
+  "publisher": "資源循環推進課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
   "files": [
@@ -483,7 +483,7 @@
   "id": "shimin-katsudo-dantai",
   "title": "市民活動サポートセンター登録団体一覧",
   "category": "その他",
-  "publisher": "地域づくり課",
+  "publisher": "地域づくり支援課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
   "files": [
