@@ -31,7 +31,7 @@ for (const name of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
       if (!bad.length) allNum.push(c.name);
     }
   }
-  if (allNum.length) out.push(`全部数値なのに文字列型の列 ${allNum.length}列（列名に「許可」「No」等を含むため lib.ts の KEEP_STRING で数値化していない） 例: ${ex(allNum)}`);
+  if (allNum.length) out.push(`全部数値なのに文字列型の列 ${allNum.length}列（lib.ts の KEEP_STRING に当たる列名か、GTFS の日付・ID のように変換で文字列にしている列） 例: ${ex(allNum)}`);
   const seen = new Map<string, number>();
   for (const r of f.records) seen.set(JSON.stringify(r), (seen.get(JSON.stringify(r)) ?? 0) + 1);
   const dup = [...seen.values()].reduce((a, v) => a + v - 1, 0);

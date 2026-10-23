@@ -17,7 +17,7 @@
 ## 一覧
 
 <!-- この区間は scripts/progress.ts が生成する。手で編集しない -->
-全 94 件: 整備済み 83 / 未着手 6 / 対象外(ライセンス) 5
+全 118 件: 整備済み 109 / 未着手 4 / 対象外(ライセンス) 5
 
 | 状態 | id | データ名 | 分類 | 担当課 | ライセンス | 最新の時点 | メモ |
 |---|---|---|---|---|---|---|---|
@@ -40,8 +40,32 @@
 | 対象外(ライセンス) | `nihonjin-shukuhaku` | 日本人宿泊者数【参考値】 | 観光 | 観光ブランド課 | unknown | 平成25年〜令和7年 | 機械判読はできるがライセンス対象かグレー。市（観光ブランド課）への確認待ち |
 | 整備済み | `kenchiku-kensuu` | 建築確認・工事届・除却届件数 | 建設 | 建築指導課 | CC-BY-4.0 | 平成25年度～令和5年度 | 11件・2026-10-23取得 |
 | 未着手 | `plateau-3d-city-model` | 3D都市モデル（Project PLATEAU）松本市（2020年度） | 建設 | 都市計画課（データ整備: 国土交通省 都市局） | PLATEAU-Site-Policy | 2020年度 | 大容量の3Dデータで、レコード形式のAPIには向かない。配信方法（R2に原本を置く等）を別途検討 |
-| 未着手 | `gtfs-guruttomatsumotobus1` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定 |
-| 未着手 | `gtfs-guruttomatsumotobus2` | バス情報データ（GTFS-JP）地域連携バス | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定 |
+| 整備済み | `gtfs-guruttomatsumotobus1` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 12件・2026-10-24取得 / GTFS-JP の zip。この ID のレコードはテーブルの一覧で、各テーブル（stops, routes, trips, stop_times など）は「<この ID>-<テーブル名>」の別データセットで配信 |
+| 整備済み | `gtfs-guruttomatsumotobus1-agency` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：事業者情報（agency） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 1件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-calendar` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運行区分情報（calendar） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 6件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-calendar-dates` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運行日情報（calendar_dates） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 101件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-fare-attributes` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運賃属性情報（fare_attributes） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 73件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-fare-rules` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運賃定義情報（fare_rules） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 9132件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-feed-info` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：提供情報（feed_info） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 1件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-routes` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：経路情報（routes） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 17件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-shapes` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：描画情報（shapes） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 4545件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-stop-times` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：通過時刻情報（stop_times） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 15538件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-stops` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：停留所・標柱情報（stops） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 462件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-translations` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：翻訳情報（translations） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 926件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus1-trips` | バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：便情報（trips） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 588件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2` | バス情報データ（GTFS-JP）地域連携バス | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 12件・2026-10-24取得 / GTFS-JP の zip。この ID のレコードはテーブルの一覧で、各テーブル（stops, routes, trips, stop_times など）は「<この ID>-<テーブル名>」の別データセットで配信 |
+| 整備済み | `gtfs-guruttomatsumotobus2-agency` | バス情報データ（GTFS-JP）地域連携バス：事業者情報（agency） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 1件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-calendar` | バス情報データ（GTFS-JP）地域連携バス：運行区分情報（calendar） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 24件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-calendar-dates` | バス情報データ（GTFS-JP）地域連携バス：運行日情報（calendar_dates） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 331件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-fare-attributes` | バス情報データ（GTFS-JP）地域連携バス：運賃属性情報（fare_attributes） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 29件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-fare-rules` | バス情報データ（GTFS-JP）地域連携バス：運賃定義情報（fare_rules） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 4826件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-feed-info` | バス情報データ（GTFS-JP）地域連携バス：提供情報（feed_info） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 1件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-routes` | バス情報データ（GTFS-JP）地域連携バス：経路情報（routes） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 17件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-shapes` | バス情報データ（GTFS-JP）地域連携バス：描画情報（shapes） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 33件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-stop-times` | バス情報データ（GTFS-JP）地域連携バス：通過時刻情報（stop_times） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 8242件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-stops` | バス情報データ（GTFS-JP）地域連携バス：停留所・標柱情報（stops） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 561件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-translations` | バス情報データ（GTFS-JP）地域連携バス：翻訳情報（translations） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 1124件・2026-10-24取得 |
+| 整備済み | `gtfs-guruttomatsumotobus2-trips` | バス情報データ（GTFS-JP）地域連携バス：便情報（trips） | 交通 | 公共交通課 | CC-BY-4.0 | 2026-08-01〜2028-03-31（ダイヤ有効期間） | 360件・2026-10-24取得 |
 | 整備済み | `kogyo` | 工業の状況 | 工業 | DX推進本部 | CC-BY-4.0 |  | 21件・2026-10-23取得 |
 | 整備済み | `chugakkou-gaikyou` | 中学校の概況 | 子育て・教育 | 学校教育課 | CC-BY-4.0 | 平成12年度から令和5年度 | 542件・2026-10-23取得 |
 | 整備済み | `elementary-and-junior-high-school-district-choukaibetsu` | 小中学校通学区域 | 子育て・教育 | 学校教育課 | CC-BY-4.0 |  | 49件・2026-10-23取得 |

@@ -1,10 +1,10 @@
 // 元ファイルの取得と変換（converter ごとの関数）。fetch-data.ts（書き出し）と check-data.ts（照合）が使う
 import * as XLSX from "xlsx";
-import { get, decodeText, parseLinkData, parseCsv, toRecords, today } from "./lib.ts";
+import { get, decodeText, parseLinkData, parseCsv, toRecords, today, unzip } from "./lib.ts";
 import type { Column, Dataset, Rec, RecordsFile } from "../src/types.ts";
 
 type Out = { columns: Column[]; records: Rec[]; processing: string };
-type Fetched = { url: string; body: Buffer; lastModified: string | null };
+type Fetched = { url: string; label?: string; body: Buffer; lastModified: string | null };
 
 const sheetRows = (buf: Buffer, sheet?: string | number) => {
   const wb = XLSX.read(buf);
@@ -22,7 +22,7 @@ function seireki(w: string): number {
   return (m[1] === "H" ? 1988 : 2018) + (m[2] === "元" ? 1 : Number(m[2]));
 }
 
-export const converters: Record<string, (files: Fetched[]) => Out> = {
+export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> = {
   // LinkData の #LINK 形式 TSV。月次ファイルは「基準年月」列を足して縦に連結
   linkdata(files) {
     const all: Rec[] = [];
@@ -84,6 +84,28 @@ export const converters: Record<string, (files: Fetched[]) => Out> = {
       if (c.name === "リンク") c.description = "行内のリンク先URL（公開元の表でリンクが張られているもの。相対URLは絶対URLに変換）";
     });
     return { ...r, processing: `ページ内のHTMLの表${tables.length > 1 ? `（${tables.length}表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加` : "をJSONに変換し、行内のリンク先を「リンク」列に追加"}。「＜外部リンク＞」の表示とセル内改行は除去、空欄はnull` };
+  },
+  // GTFS-JP の zip。files[0].label がテーブル名（stops 等）ならそのテーブル、無ければテーブルの一覧（親データセット）
+  gtfs([f], d) {
+    const tables = gtfsTables(f.body);
+    const table = f.label;
+    if (!table) {
+      return {
+        columns: [
+          { name: "テーブル", type: "string", description: "GTFS のファイル名（拡張子なし）" },
+          { name: "データセットID", type: "string", description: "このテーブルのレコードを配信しているデータセット（/datasets/{id}/records）" },
+          { name: "件数", type: "number" },
+        ],
+        records: [...tables].map(([t, rows]) => ({ テーブル: t, データセットID: gtfsChildId(d.id, t), 件数: rows.length - 1 })),
+        processing: "GTFS-JP の zip に含まれるテーブル（中身が空のものを除く）の一覧を作成",
+      };
+    }
+    const [head, ...rows] = tables.get(table) ?? [];
+    if (!head) throw new Error(`zip に ${table}.txt が無い`);
+    // GTFS の値は基本的に文字列（ID・日付・色など）。数値として扱う列だけ number にする
+    const columns: Column[] = head.map((name) => ({ name, type: GTFS_NUMBER.test(name) && rows.every((r) => !r[head.indexOf(name)] || /^-?\d+(\.\d+)?$/.test(r[head.indexOf(name)])) ? "number" : "string" }));
+    const records = rows.map((r) => Object.fromEntries(columns.map((c, i) => { const v = (r[i] ?? "").trim(); return [c.name, v === "" ? null : c.type === "number" ? Number(v) : v]; })));
+    return { columns, records, processing: `GTFS-JP の zip から ${table}.txt を取り出してJSONに変換。空欄はnull、緯度経度・順序・区分などの数値列だけ数値型に変換（ID・日付・時刻・色は文字列のまま）` };
   },
   // 観光地延利用者数（年別）: 2シート（H7～H27, H28～R7）の施設×年のクロス表 → 縦持ち
   "kanko-nenbetsu"([f]) {
@@ -194,14 +216,33 @@ export const converters: Record<string, (files: Fetched[]) => Out> = {
   },
 };
 
+// GTFS で数値として扱う列（GTFS リファレンスで数値・列挙型のもの）
+const GTFS_NUMBER = /_lat$|_lon$|_sequence$|_dist_traveled$|^(price|direction_id|location_type|wheelchair_boarding|wheelchair_accessible|bikes_allowed|route_type|pickup_type|drop_off_type|timepoint|exception_type|payment_method|transfers|transfer_duration|transfer_type|min_transfer_time|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/;
+
+/** GTFS zip の中身: テーブル名 → 行（見出し込み）。中身が空のテーブルは除く */
+export function gtfsTables(zip: Buffer) {
+  const out = new Map<string, string[][]>();
+  for (const [name, body] of unzip(zip)) {
+    if (!name.endsWith(".txt")) continue;
+    const rows = parseCsv(decodeText(body));
+    if (rows.length > 1) out.set(name.slice(0, -4), rows);
+  }
+  return out;
+}
+export const gtfsChildId = (parent: string, table: string) => `${parent}-${table.replace(/_/g, "-")}`;
+
 /** 配信対象（openData: true かつ converter が実装済み） */
 export const isTarget = (d: Dataset) => !!(d.license.openData && d.converter && converters[d.converter]);
 
 /** 元ファイルを取得して RecordsFile の形にする（書き出しはしない） */
+const fetched = new Map<string, ReturnType<typeof get>>(); // 同じ URL（GTFS の zip）は1回だけ取る
 export async function build(d: Dataset): Promise<RecordsFile> {
   const files: Fetched[] = [];
-  for (const f of d.files.filter((f) => d.converter !== "wagmap-csv" || f.format === "CSV")) files.push({ url: f.url, ...(await get(f.url)) });
-  const out = converters[d.converter!](files);
+  for (const f of d.files.filter((f) => d.converter !== "wagmap-csv" || f.format === "CSV")) {
+    if (!fetched.has(f.url)) fetched.set(f.url, get(f.url));
+    files.push({ url: f.url, label: f.label, ...(await fetched.get(f.url)!) });
+  }
+  const out = converters[d.converter!](files, d);
   if (!out.records.length) throw new Error("レコード0件");
   return {
     datasetId: d.id,
