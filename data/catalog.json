@@ -3776,7 +3776,7 @@
   "id": "chiku-chokai-ichiran",
   "title": "松本市地区別町会一覧",
   "category": "人口・世帯",
-  "publisher": "地域づくり課",
+  "publisher": "地域づくり支援課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3577.html",
   "files": [
@@ -3806,7 +3806,7 @@
   "id": "gomi-wakekata",
   "title": "家庭ごみ・資源物の分け方・出し方（令和8年度）",
   "category": "福祉・保健・衛生",
-  "publisher": "環境業務課",
+  "publisher": "資源循環推進課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/2831.html",
   "files": [
@@ -3829,7 +3829,8 @@
   "description": null,
   "notes": [
    "PDFのみ（日本語版と8言語版）",
-   "イラスト入りの1枚もののチラシで、pdftotext では品目と区分の対応が崩れる（表として取り出せない）ため未対応"
+   "イラスト入りの1枚もののチラシで、pdftotext では品目と区分の対応が崩れる（表として取り出せない）ため未対応",
+   "品目別の分け方はサイト内の「ごみ処理辞典（ごみだす）」（gomi-shori-jiten）にHTMLの表があるが、オープンデータ一覧に載っておらず配信していない"
   ],
   "converter": null
  },
@@ -3837,7 +3838,7 @@
   "id": "gomi-shushu-nittei",
   "title": "ごみ・資源物収集日程表（令和8年度）",
   "category": "福祉・保健・衛生",
-  "publisher": "環境業務課",
+  "publisher": "資源循環推進課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
   "files": [
@@ -3866,7 +3867,7 @@
   "id": "shimin-katsudo-dantai",
   "title": "市民活動サポートセンター登録団体一覧",
   "category": "その他",
-  "publisher": "地域づくり課",
+  "publisher": "地域づくり支援課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html",
   "files": [
@@ -3896,7 +3897,7 @@
   "id": "gomi-shushu-bi",
   "title": "ごみ・資源物の収集日（令和8年度・地区別）",
   "category": "福祉・保健・衛生",
-  "publisher": "環境業務課",
+  "publisher": "資源循環推進課",
   "source": "city-site",
   "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
   "files": [
@@ -3923,5 +3924,81 @@
    "PDFの文字の座標で読んで変換（データの更新には poppler-utils の pdftotext が必要）"
   ],
   "converter": "gomi-calendar"
+ },
+ {
+  "id": "gomi-shori-jiten",
+  "title": "ごみ処理辞典（ごみだす）",
+  "category": "福祉・保健・衛生",
+  "publisher": "資源循環推進課",
+  "source": "city-site",
+  "sourcePageUrl": "https://www.city.matsumoto.nagano.jp/life/5/40/266/",
+  "files": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2839.html",
+    "format": "HTML",
+    "label": "あ行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2841.html",
+    "format": "HTML",
+    "label": "か行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2845.html",
+    "format": "HTML",
+    "label": "さ行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2846.html",
+    "format": "HTML",
+    "label": "た行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2843.html",
+    "format": "HTML",
+    "label": "な行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2840.html",
+    "format": "HTML",
+    "label": "は行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2842.html",
+    "format": "HTML",
+    "label": "ま行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2848.html",
+    "format": "HTML",
+    "label": "や行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2844.html",
+    "format": "HTML",
+    "label": "ら行"
+   },
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/2847.html",
+    "format": "HTML",
+    "label": "わ行"
+   }
+  ],
+  "format": "HTML表（五十音別10ページ）/ PDF（印刷用）",
+  "license": {
+   "id": "unknown",
+   "name": "不明（オープンデータ一覧に記載なし）",
+   "url": "https://www.city.matsumoto.nagano.jp/site/userguide/58387.html",
+   "openData": false,
+   "basis": "松本市オープンデータサイト（https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html）の一覧に名前がない（一覧の「家庭ごみ・資源物の分け方・出し方」は2831ページのPDFだけ）。サイトの著作権・免責事項は許可のない転載・改変を認めていない"
+  },
+  "latestPeriod": "令和8年4月1日更新",
+  "updatedAt": "2026-04-01",
+  "description": null,
+  "notes": [
+   "品目・形態・区分・収集（可／不可）・持ち込み（可／不可）・備考のHTMLの表で、品目別の分け方として機械判読しやすい。オープンデータとして扱ってよいか市（資源循環推進課）への確認待ち",
+   "印刷用PDF: https://www.city.matsumoto.nagano.jp/soshiki/53/2849.html"
+  ],
+  "converter": null
  }
 ]
