@@ -174,6 +174,7 @@ describe("その他", () => {
       "/",
       "/datasets",
       "/datasets/{id}",
+      "/datasets/{id}/aggregate",
       "/datasets/{id}/records",
       "/errors",
       "/llms.txt",
@@ -371,6 +372,7 @@ describe("MCP（/mcp）", () => {
     const { msg } = await rpc("tools/list");
     const tools = msg.result.tools;
     expect(tools.map((t: any) => t.name).sort()).toEqual([
+      "aggregate_records",
       "describe_dataset",
       "query_records",
       "search_datasets",
@@ -413,6 +415,16 @@ describe("MCP（/mcp）", () => {
       cursor: p1.body.nextCursor,
     });
     expect(p2.body.records[0]).not.toEqual(p1.body.records[0]);
+    const g = await call("aggregate_records", {
+      id: "nenreibetsu-danjobetsu",
+      groupBy: ["基準年月"],
+      metrics: ["sum:総数"],
+      sort: "-基準年月",
+      limit: 1,
+    });
+    expect(g.isError).toBe(false);
+    expect(Object.keys(g.body.groups[0])).toEqual(["基準年月", "sum:総数"]);
+    expect(g.body.nextOffset).toBe(1);
   });
 
   it("誤りはツールのエラーで、直し方（didYouMean）を返す", async () => {

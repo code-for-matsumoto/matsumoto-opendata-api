@@ -35,6 +35,7 @@ import {
   type Problem,
 } from "./problem.ts";
 import type { Dataset, RecordsFile, Status } from "./types.ts";
+import { aggregate, parseAggregate } from "./aggregate.ts";
 
 type Env = { ASSETS: Fetcher; PUBLIC_BASE_URL?: string };
 type Meta = Omit<RecordsFile, "records"> & { total: number };
@@ -597,6 +598,10 @@ const ALLOWED: Record<string, [string[], string[]]> = {
     ["limit", "offset", "cursor", "fields", "q"],
     ["filter", "min", "max"],
   ],
+  "/datasets/:id/aggregate": [
+    ["groupBy", "metrics", "sort", "limit", "offset", "q"],
+    ["filter", "min", "max"],
+  ],
 };
 
 const app = new OpenAPIHono<{ Bindings: Env }>({
@@ -636,6 +641,7 @@ const PATHS = [
   "/datasets",
   "/datasets/{id}",
   "/datasets/{id}/records",
+  "/datasets/{id}/aggregate",
   "/errors",
   "/llms.txt",
   "/mcp",
@@ -777,6 +783,42 @@ for (const [id, m] of Object.entries(index)) {
 }
 
 // ---- ルート ----
+/** records と aggregate に共通の絞り込み（q / filter[列名] / min[列名] / max[列名]） */
+const FilterQuery = {
+  q: z.string().optional().openapi({
+    description:
+      "キーワード。どれかの列の値に部分一致する行（空白区切りは AND）。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
+    example: "0歳",
+  }),
+  filter: z
+    .record(z.string(), z.string())
+    .optional()
+    .openapi({
+      param: { style: "deepObject", explode: true },
+      description:
+        "列ごとの完全一致。`filter[列名]=値`（列名・値は URL エンコードする。例 `filter%5B%E5%B9%B4%E9%BD%A2%5D=0%E6%AD%B3` は filter[年齢]=0歳）。同じ列を繰り返すと OR。文字列は q と同じ正規化で比べ、数値列は数値として比べる。存在しない列名は 400（使える列名を message に返す）",
+      example: { 基準年月: "2026-08" },
+    }),
+  min: z
+    .record(z.string(), z.string())
+    .optional()
+    .openapi({
+      param: { style: "deepObject", explode: true },
+      description:
+        "数値・日付・時刻の列の下限（以上）。`min[列名]=値`（数値、date は YYYY-MM-DD、yearmonth は YYYY-MM、time は hh:mm）。値が null の行は対象外。type が string の列に使うと 400",
+      example: { 総数: "1000" },
+    }),
+  max: z
+    .record(z.string(), z.string())
+    .optional()
+    .openapi({
+      param: { style: "deepObject", explode: true },
+      description:
+        "数値・日付・時刻の列の上限（以下）。`max[列名]=値`（形は min と同じ）。値が null の行は対象外。type が string の列に使うと 400",
+      example: { 総数: "2000" },
+    }),
+};
+
 export const routes = {
   root: createRoute({
     method: "get",
@@ -1008,38 +1050,7 @@ export const routes = {
             "返す列をカンマ区切りで選ぶ（繰り返しも可）。省略時は全列。存在しない列名は 400（使える列名を message に返す）。meta.columns も選んだ列だけになる",
           example: "年齢,総数,基準年月",
         }),
-        q: z.string().optional().openapi({
-          description:
-            "キーワード。どれかの列の値に部分一致する行（空白区切りは AND）。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
-          example: "0歳",
-        }),
-        filter: z
-          .record(z.string(), z.string())
-          .optional()
-          .openapi({
-            param: { style: "deepObject", explode: true },
-            description:
-              "列ごとの完全一致。`filter[列名]=値`（列名・値は URL エンコードする。例 `filter%5B%E5%B9%B4%E9%BD%A2%5D=0%E6%AD%B3` は filter[年齢]=0歳）。同じ列を繰り返すと OR。文字列は q と同じ正規化で比べ、数値列は数値として比べる。存在しない列名は 400（使える列名を message に返す）",
-            example: { 基準年月: "2026-08" },
-          }),
-        min: z
-          .record(z.string(), z.string())
-          .optional()
-          .openapi({
-            param: { style: "deepObject", explode: true },
-            description:
-              "数値・日付・時刻の列の下限（以上）。`min[列名]=値`（数値、date は YYYY-MM-DD、yearmonth は YYYY-MM、time は hh:mm）。値が null の行は対象外。type が string の列に使うと 400",
-            example: { 総数: "1000" },
-          }),
-        max: z
-          .record(z.string(), z.string())
-          .optional()
-          .openapi({
-            param: { style: "deepObject", explode: true },
-            description:
-              "数値・日付・時刻の列の上限（以下）。`max[列名]=値`（形は min と同じ）。値が null の行は対象外。type が string の列に使うと 400",
-            example: { 総数: "2000" },
-          }),
+        ...FilterQuery,
       }),
     },
     responses: {
@@ -1186,6 +1197,159 @@ export const routes = {
       500: errors[500],
     },
   }),
+  aggregate: createRoute({
+    method: "get",
+    path: "/datasets/{id}/aggregate",
+    operationId: "aggregateRecords",
+    tags: ["records"],
+    summary: "レコードの集計（グループごとの件数・合計・平均・最小・最大・種類数）",
+    description:
+      "status が served のデータセットを、groupBy の列ごとに metrics で集計する（全件をサーバーで集計するので、レコードをページ送りで全部取る必要はない）。" +
+      "絞り込み（q / filter[列名] / min[列名] / max[列名]）は records と同じで、集計の前にかかる。groupBy を省くと全体で 1 行。" +
+      "data の各行は groupBy の列と metrics の名前（count、sum:列名 など）をキーに持つ。null の値は sum / avg / min / max / distinct の対象外（count は行数）。" +
+      "groupBy=列名 だけなら、その列にどんな値が何件あるか（filter に使える値）が分かる。使うときは meta.attribution.text を表示する（CC BY）",
+    request: {
+      params: IdParam,
+      query: z.object({
+        groupBy: z.string().optional().openapi({
+          description:
+            "グループにする列（カンマ区切りで 3 つまで）。省略時は全体で 1 行",
+          example: "年齢",
+        }),
+        metrics: z.string().optional().openapi({
+          description:
+            "集計（カンマ区切りで 10 個まで。既定 count）。count（行数）、sum:列名・avg:列名（数値の列）、min:列名・max:列名（数値・日付・時刻の列）、distinct:列名（値の種類の数）",
+          example: "count,sum:総数",
+        }),
+        sort: z.string().optional().openapi({
+          description:
+            "並べ替え。groupBy の列名か metrics の名前、降順は先頭に -（例 -sum:総数）。null は最後。省略時はグループが最初に現れた順",
+          example: "-sum:総数",
+        }),
+        limit: z.coerce
+          .number()
+          .int()
+          .min(1)
+          .max(1000)
+          .default(100)
+          .openapi({
+            description: "返すグループの数。1〜1000（既定 100）",
+            example: 100,
+          }),
+        offset: z.coerce.number().int().min(0).default(0).openapi({
+          description: "先頭から何グループ飛ばすか（既定 0）。続きは meta.nextOffset",
+          example: 0,
+        }),
+        ...FilterQuery,
+      }),
+    },
+    responses: {
+      200: json(
+        z.object({
+          data: z.array(
+            z
+              .record(
+                z.string(),
+                z.union([z.string(), z.number(), z.null()]),
+              )
+              .openapi({
+                description:
+                  "1 グループ。キーは groupBy の列名と metrics の名前（count、sum:総数 など）",
+              }),
+          ),
+          meta: z.object({
+            datasetId: z.string().openapi({ description: "データセット ID" }),
+            groupBy: z
+              .array(z.string())
+              .openapi({ description: "グループにした列（正式な列名）" }),
+            metrics: z
+              .array(z.string())
+              .openapi({ description: "計算した集計の名前（data のキー）" }),
+            sort: z
+              .string()
+              .nullable()
+              .openapi({ description: "適用した並べ替え。無ければ null" }),
+            totalRecords: z
+              .number()
+              .int()
+              .openapi({ description: "絞り込み後のレコード数（集計の対象）" }),
+            totalGroups: z
+              .number()
+              .int()
+              .openapi({ description: "グループの総数" }),
+            limit: z.number().int().openapi({ description: "適用した limit" }),
+            offset: z.number().int().openapi({ description: "適用した offset" }),
+            hasMore: z
+              .boolean()
+              .openapi({ description: "続きのグループがあるか" }),
+            nextOffset: z
+              .number()
+              .int()
+              .nullable()
+              .openapi({ description: "次の offset。最後なら null" }),
+            license: LicenseSchema,
+            attribution: AttributionSchema,
+          }),
+          links: z.object({
+            self: z.string().openapi({ description: "この応答の絶対 URL" }),
+            next: z
+              .string()
+              .nullable()
+              .openapi({ description: "続きの絶対 URL。最後なら null" }),
+          }),
+        }),
+        "集計結果",
+        exDataset && {
+          data: [
+            { 年齢: "0歳", count: 8, "sum:総数": 10207 },
+            { 年齢: "1歳", count: 8, "sum:総数": 10872 },
+          ],
+          meta: {
+            datasetId: EX_ID,
+            groupBy: ["年齢"],
+            metrics: ["count", "sum:総数"],
+            sort: null,
+            totalRecords: 880,
+            totalGroups: 110,
+            limit: 2,
+            offset: 0,
+            hasMore: true,
+            nextOffset: 2,
+            license: license(exDataset),
+            attribution: attribution(exDataset),
+          },
+          links: {
+            self: `${EX_BASE}/datasets/${EX_ID}/aggregate?groupBy=年齢&metrics=count,sum:総数&limit=2`,
+            next: `${EX_BASE}/datasets/${EX_ID}/aggregate?groupBy=年齢&metrics=count,sum:総数&limit=2&offset=2`,
+          },
+        },
+      ),
+      400: pjson(
+        "invalid_parameter: groupBy / metrics / sort に存在しない列名・使えない集計（文字列の列に sum など）、絞り込みの誤り（records と同じ）、未知のパラメータ",
+        exProblem(
+          `/datasets/${EX_ID}/aggregate?metrics=sum:総計`,
+          "invalid_parameter",
+          "metrics: 「sum:総計」: 列「総計」はありません",
+          {
+            errors: [
+              {
+                parameter: "metrics",
+                detail: "「sum:総計」: 列「総計」はありません",
+                didYouMean: ["sum:総数"],
+                validValues: ["年齢", "総数", "男", "女", "基準年月"],
+              },
+            ],
+            example: `${EX_BASE}/datasets/${EX_ID}/aggregate?groupBy=年齢&metrics=count,sum:総数`,
+          },
+        ),
+      ),
+      404: pjson(
+        "not_found: その ID のデータセットが無い / records_not_available: レコードを配信していない",
+        exProblem("/datasets/nope/aggregate", "not_found", "データセット「nope」はありません。GET /datasets?q=キーワード で ID を探してください"),
+      ),
+      500: errors[500],
+    },
+  }),
 };
 
 // 一覧の q の検索対象（起動時に 1 回だけ作る）
@@ -1234,8 +1398,9 @@ const usage = (b: string) => [
   `1. GET ${b}/datasets?q=キーワード&status=served でデータセットを探す（id と status を見る）`,
   `2. GET ${b}/datasets/{id} で列定義（columns: 型・説明・単位・コード表）・ライセンス・出典を確かめる`,
   `3. GET ${b}/datasets/{id}/records?filter[列名]=値&min[列名]=値&fields=列,列 でレコードを取る。続きは meta.hasMore が true の間 links.next をたどる`,
-  "4. 使うときは meta.attribution.text（出典表記）を表示する（CC BY 4.0）",
-  `5. 失敗時は application/problem+json。code・errors[].didYouMean・example を見て直す（一覧は ${b}/errors）`,
+  `4. 件数・合計・平均などは GET ${b}/datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列 でサーバーに集計させる（groupBy=列 だけなら値ごとの件数）`,
+  "5. 使うときは meta.attribution.text（出典表記）を表示する（CC BY 4.0）",
+  `6. 失敗時は application/problem+json。code・errors[].didYouMean・example を見て直す（一覧は ${b}/errors）`,
 ];
 
 app.openapi(routes.root, (c) => {
@@ -1316,24 +1481,27 @@ app.openapi(routes.getDataset, (c) => {
   return c.json({ data: detail(d, base(c)) }, 200);
 });
 
+/** レコードを配信していないデータセット（pending / out_of_scope）の 404 */
+const notServed = (c: Ctx, d: Dataset) => {
+  const why = d.license.openData
+    ? "オープンデータだがまだ整備していない"
+    : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
+  return fail(
+    c,
+    "records_not_available",
+    `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`,
+    {
+      example: `${base(c)}/datasets/${d.id}`,
+    },
+  );
+};
+
 app.openapi(routes.listRecords, async (c) => {
   const id = c.req.valid("param").id;
   const d = byId.get(id);
   if (!d) return noDataset(c, id);
   const m = index[d.id];
-  if (!m) {
-    const why = d.license.openData
-      ? "オープンデータだがまだ整備していない"
-      : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
-    return fail(
-      c,
-      "records_not_available",
-      `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`,
-      {
-        example: `${base(c)}/datasets/${d.id}`,
-      },
-    );
-  }
+  if (!m) return notServed(c, d);
   const [names, bracketed] = ALLOWED["/datasets/:id/records"];
   const unknown = unknownParams(c.req.url, names, bracketed);
   const recEx = `${base(c)}/datasets/${d.id}/records?limit=10`;
@@ -1426,6 +1594,64 @@ app.openapi(routes.listRecords, async (c) => {
   );
 });
 
+app.openapi(routes.aggregate, async (c) => {
+  const id = c.req.valid("param").id;
+  const d = byId.get(id);
+  if (!d) return noDataset(c, id);
+  const m = index[d.id];
+  if (!m) return notServed(c, d);
+  const b = base(c);
+  const first = m.columns[0].name;
+  const num = m.columns.find((x) => isNumeric(x.type))?.name;
+  const aggEx = `${b}/datasets/${d.id}/aggregate?${new URLSearchParams({ groupBy: first, metrics: num ? `count,sum:${num}` : "count" })}`;
+  const [names, bracketed] = ALLOWED["/datasets/:id/aggregate"];
+  const unknown = unknownParams(c.req.url, names, bracketed);
+  if (unknown.length) {
+    const issues = unknownIssues(unknown, [...names, ...bracketed]);
+    for (const i of issues) {
+      const col = m.columns.find((x) => norm(x.name) === norm(i.parameter));
+      if (col)
+        i.detail = `列で絞り込むときは filter[${col.name}]=値、グループにするときは groupBy=${col.name} の形にしてください`;
+    }
+    return invalid(c, issues, aggEx);
+  }
+  const { limit, offset, q } = c.req.valid("query");
+  const filter = parseRecordFilter(c.req.url, q, m.columns);
+  if (isFail(filter)) return invalid(c, filter.issues, aggEx);
+  const spec = parseAggregate(c.req.url, m.columns);
+  if (isFail(spec)) return invalid(c, spec.issues, aggEx);
+  const records = applyRecordFilter(await loadRecords(c, d.id), filter);
+  const rows = aggregate(records, spec);
+  const next = offset + limit < rows.length ? offset + limit : null;
+  const self = new URL(c.req.url);
+  const nextUrl = new URL(`${b}${self.pathname}${self.search}`);
+  if (next !== null) nextUrl.searchParams.set("offset", String(next));
+  return c.json(
+    {
+      data: rows.slice(offset, offset + limit),
+      meta: {
+        datasetId: d.id,
+        groupBy: spec.groupBy.map((x) => x.name),
+        metrics: spec.metrics.map((x) => x.key),
+        sort: spec.sort ? `${spec.sort.desc ? "-" : ""}${spec.sort.key}` : null,
+        totalRecords: records.length,
+        totalGroups: rows.length,
+        limit,
+        offset,
+        hasMore: next !== null,
+        nextOffset: next,
+        license: license(d),
+        attribution: attribution(d),
+      },
+      links: {
+        self: `${b}${self.pathname}${self.search}`,
+        next: next === null ? null : nextUrl.toString(),
+      },
+    },
+    200,
+  );
+});
+
 // LLM 向けの短い案内（https://llmstxt.org/ の形）。詳しい仕様は OpenAPI
 app.get("/llms.txt", (c) => {
   const b = base(c);
@@ -1442,7 +1668,7 @@ ${usage(b).join("\n")}
 - [OpenAPI 3.1](${b}/openapi.json): 全操作・パラメータ・応答・エラーの定義。データセットごとのレコードの形は components.schemas の Record_<id>
 - [データセット一覧](${b}/datasets): id・status・ライセンス・出典
 - [エラーの種類](${b}/errors): problem+json の code の一覧
-- [MCP サーバー](${b}/mcp): Streamable HTTP。ツール search_datasets・describe_dataset・query_records（中身は上の REST と同じ）
+- [MCP サーバー](${b}/mcp): Streamable HTTP。ツール search_datasets・describe_dataset・query_records・aggregate_records（中身は上の REST と同じ）
 
 ## 注意
 - レコードは公開元のデータを変換したもの。出典表記（meta.attribution.text）を表示し、加工内容は attribution.changes にある
@@ -1491,7 +1717,7 @@ app.openAPIRegistry.registerPath({
   tags: ["meta"],
   summary: "MCP サーバー（Streamable HTTP、状態なし）",
   description:
-    "Model Context Protocol の JSON-RPC を受ける。ツール: search_datasets（データセットを探す）・describe_dataset（列定義・ライセンス）・query_records（レコードを条件で取得）。中身は REST の各操作と同じ。MCP クライアントにこの URL を登録して使う",
+    "Model Context Protocol の JSON-RPC を受ける。ツール: search_datasets（データセットを探す）・describe_dataset（列定義・ライセンス）・query_records（レコードを条件で取得）・aggregate_records（集計）。中身は REST の各操作と同じ。MCP クライアントにこの URL を登録して使う",
   request: {
     body: {
       content: {
@@ -1548,11 +1774,12 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 1. \`GET /datasets\` で ID と \`status\` を調べる（\`?status=served\` で配信中だけ）
 2. \`GET /datasets/{id}\` で説明・列定義（\`columns\`）・ライセンス・出典を確認する
 3. \`GET /datasets/{id}/records\` でレコードを取得する。\`filter[列名]\`・\`min[列名]\`・\`max[列名]\`・\`q\` で絞り、\`fields\` で列を選ぶ。続きは \`meta.hasMore\` が true の間 \`links.next\` をたどる（既定 50 件、\`limit\` は最大 1000）
+4. 件数・合計・平均・最小・最大・種類数は \`GET /datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列\` でサーバーに集計させる（全件をページ送りで取って数えなくてよい）
 
 成功時は必ず \`{ "data": ..., "meta"?: ... }\`。失敗時は必ず RFC 9457 の \`application/problem+json\`（\`type\`・\`title\`・\`status\`・\`detail\`・\`instance\` と、拡張の \`code\`（固定値。Problem スキーマと GET /errors に一覧）・\`errors[]\`（パラメータごとの問題）・\`didYouMean\`（近い候補）・\`validValues\`・\`example\`（正しいリクエストの例））。未知のパラメータは黙って無視せず 400 にする。
 
 ## MCP
-\`POST /mcp\` は MCP（Model Context Protocol）サーバーです（Streamable HTTP、状態なし）。ツール \`search_datasets\`・\`describe_dataset\`・\`query_records\` は上の REST と同じ中身を返します。
+\`POST /mcp\` は MCP（Model Context Protocol）サーバーです（Streamable HTTP、状態なし）。ツール \`search_datasets\`・\`describe_dataset\`・\`query_records\`・\`aggregate_records\` は上の REST と同じ中身を返します。
 
 ## ライセンスと出典表記
 配信するデータは公開元が CC BY 4.0 などで公開しているものだけです。各データのライセンスは \`license\`（判定根拠 \`basis\` 付き）を見てください。

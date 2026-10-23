@@ -170,15 +170,8 @@ export function createServer(call: Call, version: string) {
       annotations: READ_ONLY,
     },
     async ({ id, filter, min, max, query, fields, limit, cursor }) => {
-      const qs = new URLSearchParams({ limit: String(limit) });
-      for (const [k, v] of Object.entries(filter ?? {}))
-        for (const x of Array.isArray(v) ? v : [v])
-          qs.append(`filter[${k}]`, String(x));
-      for (const [k, v] of Object.entries(min ?? {}))
-        qs.set(`min[${k}]`, String(v));
-      for (const [k, v] of Object.entries(max ?? {}))
-        qs.set(`max[${k}]`, String(v));
-      if (query) qs.set("q", query);
+      const qs = filterQuery({ filter, min, max, query });
+      qs.set("limit", String(limit));
       if (fields?.length) qs.set("fields", fields.join(","));
       if (cursor) qs.set("cursor", cursor);
       const r = await get(
@@ -198,5 +191,117 @@ export function createServer(call: Call, version: string) {
     },
   );
 
+  server.registerTool(
+    "aggregate_records",
+    {
+      title: "レコードを集計する",
+      description:
+        "データセットを列ごとにグループにして、件数・合計・平均・最小・最大・種類数をサーバーで計算する（全件を取って数える必要はない）。groupBy だけ指定すると、その列の値ごとの件数（filter に使える値の一覧）になる。結果を使うときは attribution を表示する",
+      inputSchema: z.object({
+        id: z.string().describe("データセット ID"),
+        groupBy: z
+          .array(z.string())
+          .max(3)
+          .optional()
+          .describe("グループにする列（3 つまで）。省略で全体 1 行"),
+        metrics: z
+          .array(z.string())
+          .max(10)
+          .optional()
+          .describe(
+            '集計（既定 ["count"]）。count、sum:列名、avg:列名、min:列名、max:列名、distinct:列名',
+          ),
+        sort: z
+          .string()
+          .optional()
+          .describe(
+            "並べ替え。groupBy の列名か metrics の名前、降順は先頭に -（例 -sum:総数）",
+          ),
+        filter: z
+          .record(z.string(), z.union([value, z.array(value)]))
+          .optional()
+          .describe("集計前の絞り込み（query_records と同じ）"),
+        min: z
+          .record(z.string(), value)
+          .optional()
+          .describe("集計前の下限（query_records と同じ）"),
+        max: z
+          .record(z.string(), value)
+          .optional()
+          .describe("集計前の上限（query_records と同じ）"),
+        query: z
+          .string()
+          .optional()
+          .describe("集計前のキーワード（query_records と同じ）"),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(200)
+          .default(50)
+          .describe("返すグループの数（既定 50、最大 200）"),
+        offset: z
+          .number()
+          .int()
+          .min(0)
+          .default(0)
+          .describe("飛ばすグループの数（前の結果の nextOffset）"),
+      }),
+      annotations: READ_ONLY,
+    },
+    async ({
+      id,
+      groupBy,
+      metrics,
+      sort,
+      filter,
+      min,
+      max,
+      query,
+      limit,
+      offset,
+    }) => {
+      const qs = filterQuery({ filter, min, max, query });
+      qs.set("limit", String(limit));
+      qs.set("offset", String(offset));
+      if (groupBy?.length) qs.set("groupBy", groupBy.join(","));
+      if (metrics?.length) qs.set("metrics", metrics.join(","));
+      if (sort) qs.set("sort", sort);
+      const r = await get(
+        call,
+        `/datasets/${encodeURIComponent(id)}/aggregate?${qs}`,
+      );
+      if (!r.ok) return r.error;
+      const meta = r.body.meta as Record<string, any>;
+      return text({
+        totalRecords: meta.totalRecords,
+        totalGroups: meta.totalGroups,
+        nextOffset: meta.nextOffset,
+        groups: r.body.data,
+        attribution: meta.attribution.text,
+      });
+    },
+  );
+
   return server;
+}
+
+type Filters = {
+  filter?: Record<string, string | number | (string | number)[]>;
+  min?: Record<string, string | number>;
+  max?: Record<string, string | number>;
+  query?: string;
+};
+/** filter / min / max / query を REST の filter[列名] などにする */
+function filterQuery({ filter, min, max, query }: Filters) {
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(filter ?? {}))
+    for (const x of Array.isArray(v) ? v : [v])
+      qs.append(`filter[${k}]`, String(x));
+  for (const [k, v] of Object.entries(min ?? {}))
+    qs.set(`min[${k}]`, String(v));
+  for (const [k, v] of Object.entries(max ?? {}))
+    qs.set(`max[${k}]`, String(v));
+  if (query) qs.set("q", query);
+  return qs;
 }
