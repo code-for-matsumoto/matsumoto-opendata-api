@@ -50,8 +50,10 @@ scripts/fetch-data.ts    変換結果を data/records と records-index.json に
 scripts/check-data.ts    元データと data/records の照合（docs/DATA_CHECK.md）
 scripts/scan-records.ts  元データの不備の候補を出す（docs/DATA_ISSUES.md）
 scripts/progress.ts      PROGRESS.md 生成
+scripts/build-bulk.ts    一括ダウンロードの CSV / Parquet を data/records/bulk/ に作る（npm run bulk。wrangler の build.command とテストの globalSetup で自動）
 data/catalog.json        データ一覧（生成物・コミットする）
 data/records/*.json      レコード（生成物・コミットする）。Worker の静的アセットとして同梱
+data/records/bulk/       一括ダウンロードの CSV / Parquet（生成物・コミットしない）
 data/records-index.json  レコードの列定義・件数など（生成物）。Worker にバンドル
 src/index.ts             API（@hono/zod-openapi。OpenAPI はルート定義から生成）
 src/types.ts             catalog / records の型
