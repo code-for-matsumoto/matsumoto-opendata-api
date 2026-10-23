@@ -55,6 +55,8 @@ data/records/*.json      レコード（生成物・コミットする）。Work
 data/records-index.json  レコードの列定義・件数など（生成物）。Worker にバンドル
 src/index.ts             API（@hono/zod-openapi。OpenAPI はルート定義から生成）
 src/types.ts             catalog / records の型
+src/search.ts            検索・絞り込み・ページ送り（q / filter / min / max / fields / cursor）
+src/problem.ts           エラー応答（RFC 9457 problem+json）と近い候補（didYouMean）
 test/api.test.ts         API テスト
 test/openapi.test.ts     OpenAPI と実装の食い違いの検出（実際の応答をスキーマで検証、未記載ルート、Record_<id>）
 docs/ci/data-check.yml   データチェックの GitHub Actions（手動起動のみ。.github/workflows/ に移すと動く。docs/DATA_CHECK.md）
@@ -82,6 +84,7 @@ docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 - **日付・時刻**: 取得日は JST の `YYYY-MM-DD`
 - **ドキュメントは日本語**
 - 元データの不備・表記ゆれ・改善したい点に気づいたら [docs/DATA_ISSUES.md](docs/DATA_ISSUES.md) に書く（データを直す前に、事実と根拠を残す）
+- エラーは `src/index.ts` の `fail` / `invalid`（problem+json）で返し、`c.json` で独自の形を返さない。メッセージは日本語で、直し方・候補（`didYouMean` / `validValues`）・正しい例（`example`）を付ける
 - **ルートや応答の項目を変えたら OpenAPI 定義（`src/index.ts` の zod スキーマ・説明・例）も更新する**。食い違いは `npm test` が検出する。列の説明は `columns`（records-index.json）から生成するので手で二重に書かない
 - 小さく書く。足す前に削れないか考える。完了と言う前に実データ・実ルートで確かめる
 

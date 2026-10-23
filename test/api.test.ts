@@ -25,7 +25,7 @@ describe("GET /datasets", () => {
     expect(body.data.every((d: any) => d.status === "out_of_scope" && !d.license.openData)).toBe(true);
     const bad = await get("/datasets?status=foo");
     expect(bad.status).toBe(400);
-    expect(bad.body.error.code).toBe("invalid_parameter");
+    expect(bad.body.code).toBe("invalid_parameter");
   });
 });
 
@@ -43,7 +43,7 @@ describe("GET /datasets/:id", () => {
   it("存在しない id は 404 not_found", async () => {
     const { status, body } = await get("/datasets/nope");
     expect(status).toBe(404);
-    expect(body.error.code).toBe("not_found");
+    expect(body.code).toBe("not_found");
   });
 });
 
@@ -101,7 +101,9 @@ describe("GET /datasets/:id/records", () => {
 
   it("ごみの収集日: 2日入りのマスは小さい日付の右の品目をその日にし、確かめられない地区は配信しない", async () => {
     const day = async (k: string, d: string) =>
-      (await get(`/datasets/gomi-shushu-bi/records?${new URLSearchParams({ "filter[日程表の区分]": k, "filter[日付]": d })}`)).body.data.map((r: any) => r.品目);
+      (await get(`/datasets/gomi-shushu-bi/records?${new URLSearchParams({ "filter[日程表の区分]": k, "filter[日付]": d })}`)).body.data.map(
+        (r: any) => r.品目,
+      );
     expect(await day("城北", "2026-08-24")).toEqual(["プラ資・埋"]);
     expect(await day("城北", "2026-08-31")).toEqual(["プラ資"]);
     expect(await day("島内B", "2026-09-13")).toEqual(["※", "資源"]);
@@ -114,7 +116,8 @@ describe("GET /datasets/:id/records", () => {
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);
-    expect(body.error.code).toBe("records_not_available");
+    expect(body.code).toBe("records_not_available");
+    expect(body.detail).toContain("出典ページ");
   });
 
   it("limit の範囲外は 400", async () => {
@@ -136,13 +139,13 @@ describe("その他", () => {
   it("OpenAPI を返す", async () => {
     const { status, body } = await get("/openapi.json");
     expect(status).toBe(200);
-    expect(Object.keys(body.paths).sort()).toEqual(["/", "/datasets", "/datasets/{id}", "/datasets/{id}/records", "/openapi.json"]);
+    expect(Object.keys(body.paths).sort()).toEqual(["/", "/datasets", "/datasets/{id}", "/datasets/{id}/records", "/errors", "/openapi.json"]);
   });
 
   it("CORS ヘッダが付く / 未定義パスは JSON の 404", async () => {
     const { status, body, headers } = await get("/nothing");
     expect(status).toBe(404);
-    expect(body.error.code).toBe("not_found");
+    expect(body.code).toBe("not_found");
     expect(headers.get("access-control-allow-origin")).toBe("*");
   });
 
@@ -163,5 +166,42 @@ describe("その他", () => {
     const lat = all.flatMap((r: any) => r.body.data.columns ?? []).find((c: any) => c.name === "緯度");
     expect(lat.titleEn).toBe("latitude");
     expect(lat.standard).toBe("自治体標準オープンデータセット");
+  });
+
+  it("エラーは RFC 9457 problem+json（日本語、近い候補・使える値・正しい例つき）", async () => {
+    const raw = await exports.default.fetch("http://example.com/datasets/nenreibetu-danjobetsu");
+    expect(raw.headers.get("content-type")).toContain("application/problem+json");
+    const nf = (await raw.json()) as any;
+    expect(nf).toMatchObject({ type: "http://example.com/errors#not_found", status: 404, code: "not_found", instance: "/datasets/nenreibetu-danjobetsu" });
+    expect(nf.title).toMatch(/[ぁ-ん]/);
+    expect(nf.didYouMean[0]).toBe("nenreibetsu-danjobetsu");
+    expect(nf.example).toBe("http://example.com/datasets/nenreibetsu-danjobetsu");
+
+    const lim = (await get("/datasets/kogyo/records?limit=5000")).body;
+    expect(lim.errors[0]).toMatchObject({ parameter: "limit" });
+    expect(lim.errors[0].detail).toContain("1000 以下");
+    expect((await get("/datasets/kogyo/records?limit=abc")).body.errors[0].detail).toMatch(/数値|整数/);
+
+    const st = (await get("/datasets?status=serve")).body;
+    expect(st.errors[0].didYouMean).toEqual(["served"]);
+    expect(st.errors[0].validValues).toEqual(["served", "pending", "out_of_scope"]);
+
+    const un = (await get("/datasets?stauts=served")).body;
+    expect(un.errors[0].didYouMean).toContain("status");
+
+    const col = (await get(`/datasets/nenreibetsu-danjobetsu/records?${new URLSearchParams({ "filter[年令]": "0歳" })}`)).body;
+    expect(col.errors[0].didYouMean).toContain("年齢");
+    expect(decodeURIComponent(col.example)).toContain("filter[年齢]=");
+    expect((await exports.default.fetch(col.example)).status).toBe(200);
+
+    expect((await get("/datasets/nenreibetu")).body.didYouMean).toContain("nenreibetsu-danjobetsu");
+    const both = (await get("/datasets/kogyo/records?limit=0&offst=3")).body;
+    expect(both.errors.map((e: any) => e.parameter)).toEqual(["limit", "offst"]);
+    expect(both.errors[1].didYouMean).toContain("offset");
+    const path = (await get("/dataset")).body;
+    expect(path.didYouMean).toContain("/datasets");
+
+    const errs = (await get("/errors")).body.data;
+    expect(errs.map((e: any) => e.code)).toEqual(["invalid_parameter", "not_found", "records_not_available", "internal_error"]);
   });
 });

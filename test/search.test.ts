@@ -40,8 +40,8 @@ describe("GET /datasets の検索", () => {
   it("未知のパラメータは 400（黙って無視しない）", async () => {
     const r = await get("/datasets?keyword=人口");
     expect(r.status).toBe(400);
-    expect(r.body.error.code).toBe("invalid_parameter");
-    expect(r.body.error.message).toContain("keyword");
+    expect(r.body.code).toBe("invalid_parameter");
+    expect(r.body.errors[0].parameter).toBe("keyword");
   });
 });
 
@@ -113,13 +113,13 @@ describe("GET /datasets/:id/records の絞り込み", () => {
   it("存在しない列・型違い・未知のパラメータは 400（使える列名を返す）", async () => {
     const r = await get(`${P}?filter[地区]=第一`);
     expect(r.status).toBe(400);
-    expect(r.body.error.code).toBe("invalid_parameter");
-    expect(r.body.error.message).toContain("基準年月");
+    expect(r.body.code).toBe("invalid_parameter");
+    expect(r.body.errors[0].validValues).toContain("基準年月");
     expect((await get(`${P}?min[年齢]=1`)).status).toBe(400);
     expect((await get(`${P}?filter[総数]=abc`)).status).toBe(400);
     const u = await get(`${P}?年齢=0歳`);
     expect(u.status).toBe(400);
-    expect(u.body.error.message).toContain("filter[列名]");
+    expect(u.body.detail).toContain("filter[年齢]");
   });
 });
 
@@ -164,7 +164,7 @@ describe("GET /datasets/:id/records のページ送り・列の選択・ヒン�
     expect(r.body.meta.columns.map((c: any) => c.name)).toEqual(["年齢", "総数"]);
     const bad = await get(`${P}?fields=年齢,地区`);
     expect(bad.status).toBe(400);
-    expect(bad.body.error.message).toContain("基準年月");
+    expect(bad.body.errors[0].validValues).toContain("基準年月");
   });
 
   it("複数ページの最初のページだけに hints（値の例・数値の範囲）", async () => {
