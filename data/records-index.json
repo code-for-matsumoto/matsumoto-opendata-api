@@ -1578,14 +1578,14 @@
  },
  "gakkou-souran": {
   "datasetId": "gakkou-souran",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8690i/link/matsumoto_gakkou_souran.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "学校",
@@ -1613,7 +1613,13 @@
    },
    {
     "name": "学級数",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計241件）は null にした。元の表記は「学級数_注記」"
+   },
+   {
+    "name": "学級数_注記",
+    "type": "string",
+    "description": "「学級数」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "幼児・児童・生徒・学生数（総数）",
@@ -1621,11 +1627,23 @@
    },
    {
     "name": "幼児・児童・生徒・学生数（男）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計26件）は null にした。元の表記は「幼児・児童・生徒・学生数（男）_注記」"
+   },
+   {
+    "name": "幼児・児童・生徒・学生数（男）_注記",
+    "type": "string",
+    "description": "「幼児・児童・生徒・学生数（男）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "幼児・児童・生徒・学生数（女）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計26件）は null にした。元の表記は「幼児・児童・生徒・学生数（女）_注記」"
+   },
+   {
+    "name": "幼児・児童・生徒・学生数（女）_注記",
+    "type": "string",
+    "description": "「幼児・児童・生徒・学生数（女）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "本務教員・教官数（総数）",
@@ -1633,11 +1651,23 @@
    },
    {
     "name": "本務教員・教官数（男）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計70件）は null にした。元の表記は「本務教員・教官数（男）_注記」"
+   },
+   {
+    "name": "本務教員・教官数（男）_注記",
+    "type": "string",
+    "description": "「本務教員・教官数（男）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "本務教員・教官数（女）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計70件）は null にした。元の表記は「本務教員・教官数（女）_注記」"
+   },
+   {
+    "name": "本務教員・教官数（女）_注記",
+    "type": "string",
+    "description": "「本務教員・教官数（女）」の元の表記（数値でなかったセルだけ。ほかは null）"
    }
   ],
   "total": 502
@@ -3423,14 +3453,14 @@
  },
  "jinkou-nenreibetsu": {
   "datasetId": "jinkou-nenreibetsu",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8694i/link/jinkou_nenreibetsu.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "時間軸コード",
@@ -3438,7 +3468,13 @@
    },
    {
     "name": "年齢",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「不詳」など計7件）は null にした。元の表記は「年齢_注記」"
+   },
+   {
+    "name": "年齢_注記",
+    "type": "string",
+    "description": "「年齢」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "男",
@@ -3660,7 +3696,7 @@
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "分類",
@@ -3689,35 +3725,83 @@
    },
    {
     "name": "１学年(男)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計11件）は null にした。元の表記は「１学年(男)_注記」"
+   },
+   {
+    "name": "１学年(男)_注記",
+    "type": "string",
+    "description": "「１学年(男)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "１学年(女)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計11件）は null にした。元の表記は「１学年(女)_注記」"
+   },
+   {
+    "name": "１学年(女)_注記",
+    "type": "string",
+    "description": "「１学年(女)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "２学年(男)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計4件）は null にした。元の表記は「２学年(男)_注記」"
+   },
+   {
+    "name": "２学年(男)_注記",
+    "type": "string",
+    "description": "「２学年(男)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "２学年(女)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計4件）は null にした。元の表記は「２学年(女)_注記」"
+   },
+   {
+    "name": "２学年(女)_注記",
+    "type": "string",
+    "description": "「２学年(女)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "３学年(男)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計1件）は null にした。元の表記は「３学年(男)_注記」"
+   },
+   {
+    "name": "３学年(男)_注記",
+    "type": "string",
+    "description": "「３学年(男)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "３学年(女)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計1件）は null にした。元の表記は「３学年(女)_注記」"
+   },
+   {
+    "name": "３学年(女)_注記",
+    "type": "string",
+    "description": "「３学年(女)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "４学年(男)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計440件）は null にした。元の表記は「４学年(男)_注記」"
+   },
+   {
+    "name": "４学年(男)_注記",
+    "type": "string",
+    "description": "「４学年(男)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "４学年(女)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計440件）は null にした。元の表記は「４学年(女)_注記」"
+   },
+   {
+    "name": "４学年(女)_注記",
+    "type": "string",
+    "description": "「４学年(女)」の元の表記（数値でなかったセルだけ。ほかは null）"
    }
   ],
   "total": 474
@@ -4122,14 +4206,14 @@
  },
  "nogyo": {
   "datasetId": "nogyo",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8221i/link/matsumoto_nogyo.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "年次",
@@ -4149,19 +4233,43 @@
    },
    {
     "name": "専業農家数（戸）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計1件）は null にした。元の表記は「専業農家数（戸）_注記」"
+   },
+   {
+    "name": "専業農家数（戸）_注記",
+    "type": "string",
+    "description": "「専業農家数（戸）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "兼業農家数計（戸）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計1件）は null にした。元の表記は「兼業農家数計（戸）_注記」"
+   },
+   {
+    "name": "兼業農家数計（戸）_注記",
+    "type": "string",
+    "description": "「兼業農家数計（戸）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "兼業農家（第1種）（戸）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計1件）は null にした。元の表記は「兼業農家（第1種）（戸）_注記」"
+   },
+   {
+    "name": "兼業農家（第1種）（戸）_注記",
+    "type": "string",
+    "description": "「兼業農家（第1種）（戸）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "兼業農家（第2種）（戸）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「…」など計1件）は null にした。元の表記は「兼業農家（第2種）（戸）_注記」"
+   },
+   {
+    "name": "兼業農家（第2種）（戸）_注記",
+    "type": "string",
+    "description": "「兼業農家（第2種）（戸）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "経営耕地面積(ha)",
@@ -4590,7 +4698,7 @@
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "所管",
@@ -4615,7 +4723,13 @@
    },
    {
     "name": "透視度(cm)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「<30」「>30」「<27」など計717件）は null にした。元の表記は「透視度(cm)_注記」"
+   },
+   {
+    "name": "透視度(cm)_注記",
+    "type": "string",
+    "description": "「透視度(cm)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "pH",
@@ -4623,23 +4737,53 @@
    },
    {
     "name": "生物化学的酸素要求量[BOD](mg/L)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「<0.5」「<1」など計143件）は null にした。元の表記は「生物化学的酸素要求量[BOD](mg/L)_注記」"
+   },
+   {
+    "name": "生物化学的酸素要求量[BOD](mg/L)_注記",
+    "type": "string",
+    "description": "「生物化学的酸素要求量[BOD](mg/L)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "浮遊物質[SS](mg/L)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「<1」など計40件）は null にした。元の表記は「浮遊物質[SS](mg/L)_注記」"
+   },
+   {
+    "name": "浮遊物質[SS](mg/L)_注記",
+    "type": "string",
+    "description": "「浮遊物質[SS](mg/L)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "溶存酸素[DO](mg/L)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「<0.5」など計36件）は null にした。元の表記は「溶存酸素[DO](mg/L)_注記」"
+   },
+   {
+    "name": "溶存酸素[DO](mg/L)_注記",
+    "type": "string",
+    "description": "「溶存酸素[DO](mg/L)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "大腸菌群数[E'colis](MPN/100mL)",
-    "type": "string"
+    "type": "number",
+    "description": "「×10^n」の表記777件は数値に直した（例: 1.2×10^4 → 12000）。元の表記は「大腸菌群数[E'colis](MPN/100mL)_注記」"
+   },
+   {
+    "name": "大腸菌群数[E'colis](MPN/100mL)_注記",
+    "type": "string",
+    "description": "「大腸菌群数[E'colis](MPN/100mL)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "メチレンブル一活性物質[MBAS](mg/L)",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「<0.01」「<0.04」「<0.02」など計474件）は null にした。元の表記は「メチレンブル一活性物質[MBAS](mg/L)_注記」"
+   },
+   {
+    "name": "メチレンブル一活性物質[MBAS](mg/L)_注記",
+    "type": "string",
+    "description": "「メチレンブル一活性物質[MBAS](mg/L)」の元の表記（数値でなかったセルだけ。ほかは null）"
    }
   ],
   "total": 789
@@ -6271,14 +6415,14 @@
  },
  "wagmap-251": {
   "datasetId": "wagmap-251",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_26/CSV/opendata_251.csv",
-    "lastModified": "2026-10-21T16:15:47.000Z"
+    "lastModified": "2026-10-23T16:15:51.000Z"
    }
   ],
-  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "水利管理番号",
@@ -6290,7 +6434,13 @@
    },
    {
     "name": "容量（台帳）",
-    "type": "string"
+    "type": "number",
+    "description": "数値でない表記（「不明」など計4件）は null にした。元の表記は「容量（台帳）_注記」"
+   },
+   {
+    "name": "容量（台帳）_注記",
+    "type": "string",
+    "description": "「容量（台帳）」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
     "name": "経度",

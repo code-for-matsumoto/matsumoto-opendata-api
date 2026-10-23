@@ -77,6 +77,17 @@ describe("GET /datasets/:id/records", () => {
     expect(r["年度_西暦"]).toBe(2019);
   });
 
+  it("数値の列の記号は null にして注記列に残す", async () => {
+    const { body } = await get("/datasets/jinkou-nenreibetsu/records?limit=1000");
+    expect(body.meta.columns.find((c: any) => c.name === "年齢").type).toBe("number");
+    const all = [];
+    for (let o = 0; o !== null; ) { const p = await get(`/datasets/jinkou-nenreibetsu/records?limit=1000&offset=${o}`); all.push(...p.body.data); o = p.body.meta.nextOffset; }
+    const f = all.filter((r: any) => r["年齢_注記"] === "不詳");
+    expect(f.length).toBe(7);
+    for (const r of f) expect(r["年齢"]).toBeNull();
+    for (const r of all) if (r["年齢_注記"] === null) expect(typeof r["年齢"]).toBe("number");
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);

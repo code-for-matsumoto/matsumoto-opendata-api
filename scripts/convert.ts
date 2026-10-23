@@ -372,7 +372,9 @@ export async function build(d: Dataset): Promise<RecordsFile> {
     datasetId: d.id,
     retrievedAt: today(),
     sourceFiles: files.map((f) => ({ url: f.url, lastModified: f.lastModified ? new Date(f.lastModified).toISOString() : null })),
-    processing: out.processing,
+    processing: out.columns.some((c) => c.name.endsWith("_注記"))
+      ? `${out.processing}。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した`
+      : out.processing,
     columns: out.columns,
     records: out.records,
   };
