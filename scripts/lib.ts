@@ -76,27 +76,63 @@ export function expandExp(v: string): string {
   return m[1] + m[2] + "0".repeat(Number(m[3]) - m[2].length);
 }
 
-/** 表（見出し＋文字列行）をレコードに。空文字は null、数値だけの列は number にする */
+/** 統計の記号（「…」該当なし・秘匿、「不詳」「不明」、「<0.5」定量下限未満、「>30」測定上限超え）→ 数値にせず null */
+const NOTE_ONLY = /^(…+|・・・|不詳|不明|[<>＜＞]\s*\d+(\.\d+)?)$/;
+/** 「2.4×10^2」「4.4×10」→ 数値（小数点を文字列のままずらすので丸めない）。それ以外は null */
+export function sciToNumber(v: string): number | null {
+  const m = v.normalize("NFKC").match(/^(\d+)(?:\.(\d+))?×10(?:\^(\d+))?$/);
+  if (!m) return null;
+  const [int, frac = ""] = [m[1], m[2]];
+  const e = m[3] === undefined ? 1 : Number(m[3]);
+  const digits = int + frac.padEnd(e, "0");
+  return Number(`${digits.slice(0, int.length + e)}.${digits.slice(int.length + e) || "0"}`);
+}
+
+/**
+ * 表（見出し＋文字列行）をレコードに。空文字は null、数値だけの列は number にする。
+ * 数値の中に統計の記号（「…」「不詳」「<0.5」など）や「×10^n」表記が混ざる列も number にし、
+ * 記号のセルは null、元の表記はすぐ後ろの「<列名>_注記」列に残す（その列に記号があるときだけ足す）
+ */
 export function toRecords(columns: string[], rows: string[][]): { columns: Column[]; records: Rec[] } {
   const names = uniqueNames(columns);
   const cleaned = rows.map((r) => names.map((_, i) => { const v = (r[i] ?? "").trim(); return v === "" ? null : v; }));
-  const cols: Column[] = names.map((name, i) => {
+  type Plan = { col: Column; src: number; kind: "value" | "note" };
+  const plan: Plan[] = [];
+  names.forEach((name, i) => {
     const vals = cleaned.map((r) => r[i]).filter((v): v is string => v !== null);
-    const numeric = vals.length > 0 && !KEEP_STRING.test(name) && vals.every((v) => NUM.test(v.replace(/,/g, "")));
-    const col: Column = { name, type: numeric ? "number" : "string" };
+    const isNum = (v: string) => NUM.test(v.replace(/,/g, ""));
+    const isNote = (v: string) => NOTE_ONLY.test(v) || sciToNumber(v) !== null;
+    const keep = KEEP_STRING.test(name);
+    const numeric = vals.length > 0 && !keep && vals.every(isNum);
+    const noted = !numeric && !keep && vals.some(isNum) && vals.every((v) => isNum(v) || isNote(v));
+    const col: Column = { name, type: numeric || noted ? "number" : "string" };
     // 番号・コード類が元ファイルで指数表記（1.3610136707E10）になっているものは、数字の並びをそのまま整数の表記に戻す
-    if (KEEP_STRING.test(name)) {
+    if (keep) {
       const n = vals.filter((v) => expandExp(v) !== v).length;
       if (n) col.description = `元ファイルで指数表記（例: ${vals.find((v) => expandExp(v) !== v)}）になっていた${n}件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）`;
     }
-    return col;
+    plan.push({ col, src: i, kind: "value" });
+    if (noted) {
+      const notes = vals.filter((v) => !isNum(v));
+      const sci = notes.some((v) => sciToNumber(v) !== null);
+      const nul = notes.filter((v) => sciToNumber(v) === null);
+      const exn = [...new Set(nul)].slice(0, 3).map((v) => `「${v}」`).join("");
+      col.description = (sci ? `「×10^n」の表記${notes.length - nul.length}件は数値に直した（例: ${notes.find((v) => sciToNumber(v) !== null)} → ${sciToNumber(notes.find((v) => sciToNumber(v) !== null)!)}）。` : "") + (nul.length ? `数値でない表記（${exn}など計${nul.length}件）は null にした。` : "") + `元の表記は「${name}_注記」`;
+      plan.push({ col: { name: `${name}_注記`, type: "string", description: `「${name}」の元の表記（数値でなかったセルだけ。ほかは null）` }, src: i, kind: "note" });
+    }
   });
   const records = cleaned.map((r) => {
     const o: Rec = {};
-    cols.forEach((c, i) => { const v = r[i]; o[c.name] = v === null ? null : c.type === "number" ? Number(v.replace(/,/g, "")) : KEEP_STRING.test(c.name) ? expandExp(v) : v; });
+    for (const { col: c, src, kind } of plan) {
+      const v = r[src];
+      if (v === null) o[c.name] = null;
+      else if (kind === "note") o[c.name] = NUM.test(v.replace(/,/g, "")) ? null : v;
+      else if (c.type === "number") o[c.name] = NUM.test(v.replace(/,/g, "")) ? Number(v.replace(/,/g, "")) : sciToNumber(v);
+      else o[c.name] = KEEP_STRING.test(c.name) ? expandExp(v) : v;
+    }
     return o;
   });
-  return { columns: cols, records };
+  return { columns: plan.map((p) => p.col), records };
 }
 
 function uniqueNames(cols: string[]) {

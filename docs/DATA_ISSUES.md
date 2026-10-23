@@ -49,10 +49,12 @@
 | `wagmap-66` `wagmap-67` `wagmap-123` `wagmap-261` | 「緯度」「経度」が2組ある（API では2組目に `_2`）。値はほぼ同じ（例 137.959673 と 137.959673000003） | 元 CSV の見出し | 2組目を落とすか市に確認 | API側 / 市へ |
 | `wagmap-66` `wagmap-67` | 列名が途中で切れている（「要援護者優」「想定収容人」）。Shapefile の列名の長さ制限によるとみられる | 元 CSV の見出し | 列名の修正 | 市へ |
 | `wagmap-67` | 「想定収容人」に「10,000 第1～4駐車場合わせて」があり、列全体が文字列型 | 元 CSV | 注記は備考へ | 市へ |
-| `gakkou-souran` `koukou-seitosu` | 統計の「…」（該当なし・秘匿）が数値列に混ざり、列全体が文字列型 | 例: gakkou-souran の短期大学・私立の行 | API で「…」を null にして数値型にする案（加工内容に書く） | API側 |
-| `river-suishitsu` | 「<0.5」「>30」「2.4×10^2」「5.9×１0」（全角混じり）など不等号・指数の文字があり、測定値の列が文字列型。列名「メチレンブル一活性物質」は長音が漢字の「一」 | 元ファイル https://linkdata.org/work/rdf1s8720i | 列名の修正は市へ。値は文字列のまま（意味があるため） | 市へ |
+| `gakkou-souran` `koukou-seitosu` | 統計の「…」（該当なし・秘匿）が数値列に混ざり、列全体が文字列型 | 例: gakkou-souran の短期大学・私立の行 | API で「…」を null にして数値型にする案（加工内容に書く） | API側 済: PR #19（「…」は null、元の表記は `<列名>_注記`。nogyo の「…」も同様） |
+| `river-suishitsu` | 「<0.5」「>30」「2.4×10^2」「5.9×１0」（全角混じり）など不等号・指数の文字があり、測定値の列が文字列型。列名「メチレンブル一活性物質」は長音が漢字の「一」 | 元ファイル https://linkdata.org/work/rdf1s8720i | 列名の修正は市へ。値は文字列のまま（意味があるため） | 値は API側 済: PR #19（`<0.5` `>30` は null、`2.4×10^2` `4.4×10` は数値に直し、元の表記は `<列名>_注記`）。列名の修正は市へ |
 | `wagmap-251` | 「容量（台帳）」に「不明」が4件、「水利管理番号」に全角・半角の数字が混在 | 元 CSV | 表記の統一 | 市へ |
-| `jinkou-nenreibetsu` | 「年齢」に「不詳」（7件）があり列が文字列型 | 元ファイル | 元の表記のまま。必要なら列の説明に書く | 記録のみ |
+| `jinkou-nenreibetsu` | 「年齢」に「不詳」（7件）があり列が文字列型 | 元ファイル | 元の表記のまま。必要なら列の説明に書く | API側 済: PR #19（年齢は数値型、「不詳」の行は null で `年齢_注記` に「不詳」） |
+| `wagmap-251` | 「容量（台帳）」に「不明」4件 | 元 CSV | — | API側 済: PR #19（null と `容量（台帳）_注記`） |
+| `wagmap-34` | 「定員」が「18名」「1ユニット9名」のように単位や文章付きで、数値の列にならない | 元 CSV | 数値と単位を分けてもらう | 市へ（API は文字列のまま） |
 | 全体（LinkData の統計） | 「年次」「年度」が和暦（`H12`、`平成25年度` など）で西暦の列が無い（iryou-byousho, iryou-shisetsu, kogyo, koukou-seitosu, koukou-teacher, museum-jyoukyo, nouchi-tenyo, noyochi-riyoken, river-suishitsu, tennyu-todoufuken, kenchiku-kensuu, matsumotojou-riyoujoukyou） | `npm run scan` | API で西暦の列を足す案（観光の Excel では済） | API側 済: PR #18（12件に `年次_西暦` / `年度_西暦` の数値列を追加、元の列は残す） |
 | `wagmap-901` | 「住所」が全件空（シェアサイクルステーション） | 元 CSV https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/CSV/opendata_901.csv | 住所を埋めてもらう | 市へ |
 | `wagmap-25` `wagmap-23` `wagmap-26` `wagmap-28` `wagmap-29` `wagmap-250` `wagmap-27` ほか | 全件空の列が多い（wagmap-250 消火栓は 36 列、wagmap-25 は電話番号・利用可能曜日など 8 列） | `npm run scan` | API で全件空の列を落とす案（列が変わるので慎重に） | 記録のみ |
