@@ -3038,9 +3038,345 @@
   "updatedAt": "2026-07-02",
   "description": "信大横田循環線、浅間線、美ヶ原温泉線、岡田線、空港今井線など17路線",
   "notes": [
-   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+   "GTFS-JP の zip。この ID のレコードはテーブルの一覧で、各テーブル（stops, routes, trips, stop_times など）は「<この ID>-<テーブル名>」の別データセットで配信"
   ],
-  "converter": null
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-agency",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：事業者情報（agency）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "agency"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の agency.txt（1行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-calendar",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運行区分情報（calendar）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "calendar"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の calendar.txt（6行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-calendar-dates",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運行日情報（calendar_dates）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "calendar_dates"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の calendar_dates.txt（101行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-fare-attributes",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運賃属性情報（fare_attributes）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "fare_attributes"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の fare_attributes.txt（73行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-fare-rules",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：運賃定義情報（fare_rules）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "fare_rules"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の fare_rules.txt（9132行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-feed-info",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：提供情報（feed_info）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "feed_info"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の feed_info.txt（1行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-routes",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：経路情報（routes）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "routes"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の routes.txt（17行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-shapes",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：描画情報（shapes）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "shapes"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の shapes.txt（4545行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-stop-times",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：通過時刻情報（stop_times）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "stop_times"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の stop_times.txt（15538行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-stops",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：停留所・標柱情報（stops）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "stops"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の stops.txt（462行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-translations",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：翻訳情報（translations）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "translations"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の translations.txt（926行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus1-trips",
+  "title": "バス情報データ（GTFS-JP）松本駅・バスターミナル発着バス：便情報（trips）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus1",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "trips"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-02",
+  "description": "GTFS-JP の trips.txt（588行）。親データセット gtfs-guruttomatsumotobus1 の一部",
+  "notes": [],
+  "converter": "gtfs"
  },
  {
   "id": "gtfs-guruttomatsumotobus2",
@@ -3067,9 +3403,345 @@
   "updatedAt": "2026-07-15",
   "description": "タウンスニーカー各コース、南部循環線、四賀循環線、波田循環バスなど20路線",
   "notes": [
-   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+   "GTFS-JP の zip。この ID のレコードはテーブルの一覧で、各テーブル（stops, routes, trips, stop_times など）は「<この ID>-<テーブル名>」の別データセットで配信"
   ],
-  "converter": null
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-agency",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：事業者情報（agency）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "agency"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の agency.txt（1行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-calendar",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：運行区分情報（calendar）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "calendar"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の calendar.txt（24行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-calendar-dates",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：運行日情報（calendar_dates）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "calendar_dates"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の calendar_dates.txt（331行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-fare-attributes",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：運賃属性情報（fare_attributes）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "fare_attributes"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の fare_attributes.txt（29行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-fare-rules",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：運賃定義情報（fare_rules）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "fare_rules"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の fare_rules.txt（4826行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-feed-info",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：提供情報（feed_info）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "feed_info"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の feed_info.txt（1行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-routes",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：経路情報（routes）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "routes"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の routes.txt（17行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-shapes",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：描画情報（shapes）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "shapes"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の shapes.txt（33行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-stop-times",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：通過時刻情報（stop_times）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "stop_times"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の stop_times.txt（8242行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-stops",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：停留所・標柱情報（stops）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "stops"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の stops.txt（561行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-translations",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：翻訳情報（translations）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "translations"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の translations.txt（1124行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
+ },
+ {
+  "id": "gtfs-guruttomatsumotobus2-trips",
+  "title": "バス情報データ（GTFS-JP）地域連携バス：便情報（trips）",
+  "category": "交通",
+  "publisher": "公共交通課",
+  "source": "gtfs-data-jp",
+  "sourcePageUrl": "https://gtfs-data.jp/search?target_feed=matsumotocity/guruttomatsumotobus2",
+  "files": [
+   {
+    "url": "https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip",
+    "format": "GTFS(zip)",
+    "label": "trips"
+   }
+  ],
+  "format": "GTFS-JP（zip）",
+  "license": {
+   "id": "CC-BY-4.0",
+   "name": "クリエイティブ・コモンズ 表示 4.0 国際",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+   "openData": true,
+   "basis": "市のバス情報データページ（https://www.city.matsumoto.nagano.jp/soshiki/222/88191.html）に「バス情報データはオープンデータ」「CC-BY4.0」と記載。GTFSデータリポジトリでも CC BY 4.0"
+  },
+  "latestPeriod": "2026-08-01〜2028-03-31（ダイヤ有効期間）",
+  "updatedAt": "2026-07-15",
+  "description": "GTFS-JP の trips.txt（360行）。親データセット gtfs-guruttomatsumotobus2 の一部",
+  "notes": [],
+  "converter": "gtfs"
  },
  {
   "id": "plateau-3d-city-model",

@@ -2,6 +2,7 @@
 // 使い方: npm run catalog  → data/catalog.json を上書き
 import { readFileSync } from "node:fs";
 import { get, decodeText, parseLinkData, writeJson } from "./lib.ts";
+import { gtfsChildId, gtfsTables } from "./convert.ts";
 import type { Dataset, License } from "../src/types.ts";
 
 const CITY_OD = "https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html";
@@ -135,8 +136,29 @@ const CAUTION: Record<string, string> = {
   "shimin-katsudo-dantai": "代表者の個人名を含む。番号453は住所欄に代表者以外の個人名と役割（副会長・事務局）を含む（市の表記のまま）",
 };
 
+// GTFS-JP のテーブル名（日本語）。GTFS-JP の仕様書の名称
+const GTFS_TABLE_NAMES: Record<string, string> = {
+  agency: "事業者情報", agency_jp: "事業者追加情報", stops: "停留所・標柱情報", routes: "経路情報", routes_jp: "経路追加情報", trips: "便情報", office_jp: "営業所情報",
+  pattern_jp: "パターン情報", stop_times: "通過時刻情報", calendar: "運行区分情報", calendar_dates: "運行日情報", fare_attributes: "運賃属性情報",
+  fare_rules: "運賃定義情報", shapes: "描画情報", frequencies: "運行間隔情報", transfers: "乗換情報", feed_info: "提供情報", translations: "翻訳情報",
+};
+
+/** GTFS の zip を1テーブル1データセットに展開する（親はテーブルの一覧） */
+async function gtfsChildren(d: Dataset): Promise<Dataset[]> {
+  const { body } = await get(d.files[0].url);
+  return [...gtfsTables(body)].map(([table, rows]) => ({
+    ...d,
+    id: gtfsChildId(d.id, table),
+    title: `${d.title}：${GTFS_TABLE_NAMES[table] ?? table}（${table}）`,
+    files: [{ ...d.files[0], label: table }],
+    description: `GTFS-JP の ${table}.txt（${rows.length - 1}行）。親データセット ${d.id} の一部`,
+    notes: [],
+  }));
+}
+
 const manual = JSON.parse(readFileSync(new URL("../catalog/manual.json", import.meta.url), "utf8")) as Dataset[];
-const all = [...(await linkdata()), ...(await wagmap()), ...manual].map((d) =>
+const manualAll = (await Promise.all(manual.map(async (d) => (d.converter === "gtfs" ? [d, ...(await gtfsChildren(d))] : [d])))).flat();
+const all = [...(await linkdata()), ...(await wagmap()), ...manualAll].map((d) =>
   CAUTION[d.id] ? { ...d, notes: [...d.notes, CAUTION[d.id]] } : d,
 );
 const dup = all.map((d) => d.id).filter((id, i, a) => a.indexOf(id) !== i);

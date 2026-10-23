@@ -1,6 +1,7 @@
 // スクリプト共通処理（Node 22 で実行。Worker には含めない）
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { inflateRawSync } from "node:zlib";
 
 export const UA = "matsumoto-opendata-api/0.1 (+https://github.com/ryoma93/matsumoto-opendata-api)";
 
@@ -101,3 +102,22 @@ export function writeJson(path: string, data: unknown) {
 }
 
 export const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
+
+/** zip を展開して ファイル名 → 中身 にする（無圧縮・deflate のみ。GTFS 用） */
+export function unzip(buf: Buffer): Map<string, Buffer> {
+  const out = new Map<string, Buffer>();
+  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (eocd < 0) throw new Error("zip ではない");
+  let p = buf.readUInt32LE(eocd + 16); // 中央ディレクトリの位置
+  for (let i = buf.readUInt16LE(eocd + 10); i > 0; i--) {
+    const method = buf.readUInt16LE(p + 10), size = buf.readUInt32LE(p + 20), nameLen = buf.readUInt16LE(p + 28);
+    const extra = buf.readUInt16LE(p + 30), comment = buf.readUInt16LE(p + 32), local = buf.readUInt32LE(p + 42);
+    const name = buf.toString("utf8", p + 46, p + 46 + nameLen);
+    const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+    const data = buf.subarray(start, start + size);
+    if (method !== 0 && method !== 8) throw new Error(`未対応の圧縮方式 ${method}: ${name}`);
+    if (!name.endsWith("/")) out.set(name.split("/").pop()!, method === 8 ? inflateRawSync(data) : data);
+    p += 46 + nameLen + extra + comment;
+  }
+  return out;
+}

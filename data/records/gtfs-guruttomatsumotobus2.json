@@ -1,0 +1,14 @@
+{"datasetId":"gtfs-guruttomatsumotobus2","retrievedAt":"2026-10-24","sourceFiles":[{"url":"https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip","lastModified":"2026-07-02T05:11:40.000Z"}],"processing":"GTFS-JP の zip に含まれるテーブル（中身が空のものを除く）の一覧を作成","columns":[{"name":"テーブル","type":"string","description":"GTFS のファイル名（拡張子なし）"},{"name":"データセットID","type":"string","description":"このテーブルのレコードを配信しているデータセット（/datasets/{id}/records）"},{"name":"件数","type":"number"}],"records":[
+{"テーブル":"agency","データセットID":"gtfs-guruttomatsumotobus2-agency","件数":1},
+{"テーブル":"calendar","データセットID":"gtfs-guruttomatsumotobus2-calendar","件数":24},
+{"テーブル":"calendar_dates","データセットID":"gtfs-guruttomatsumotobus2-calendar-dates","件数":331},
+{"テーブル":"fare_attributes","データセットID":"gtfs-guruttomatsumotobus2-fare-attributes","件数":29},
+{"テーブル":"fare_rules","データセットID":"gtfs-guruttomatsumotobus2-fare-rules","件数":4826},
+{"テーブル":"feed_info","データセットID":"gtfs-guruttomatsumotobus2-feed-info","件数":1},
+{"テーブル":"routes","データセットID":"gtfs-guruttomatsumotobus2-routes","件数":17},
+{"テーブル":"shapes","データセットID":"gtfs-guruttomatsumotobus2-shapes","件数":33},
+{"テーブル":"stop_times","データセットID":"gtfs-guruttomatsumotobus2-stop-times","件数":8242},
+{"テーブル":"stops","データセットID":"gtfs-guruttomatsumotobus2-stops","件数":561},
+{"テーブル":"translations","データセットID":"gtfs-guruttomatsumotobus2-translations","件数":1124},
+{"テーブル":"trips","データセットID":"gtfs-guruttomatsumotobus2-trips","件数":360}
+]}

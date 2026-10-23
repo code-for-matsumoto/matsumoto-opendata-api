@@ -1,0 +1,19 @@
+{"datasetId":"gtfs-guruttomatsumotobus1-routes","retrievedAt":"2026-10-24","sourceFiles":[{"url":"https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus1/files/feed.zip","lastModified":"2026-07-02T05:10:45.000Z"}],"processing":"GTFS-JP の zip から routes.txt を取り出してJSONに変換。空欄はnull、緯度経度・順序・区分などの数値列だけ数値型に変換（ID・日付・時刻・色は文字列のまま）","columns":[{"name":"route_id","type":"string"},{"name":"agency_id","type":"string"},{"name":"route_short_name","type":"string"},{"name":"route_long_name","type":"string"},{"name":"route_desc","type":"string"},{"name":"route_type","type":"number"},{"name":"route_color","type":"string"},{"name":"route_text_color","type":"string"}],"records":[
+{"route_id":"10","agency_id":"2000020202029","route_short_name":null,"route_long_name":"信大横田循環線","route_desc":null,"route_type":3,"route_color":"FF9900","route_text_color":"FFFFFF"},
+{"route_id":"11","agency_id":"2000020202029","route_short_name":null,"route_long_name":"横田信大循環線","route_desc":null,"route_type":3,"route_color":"FF9900","route_text_color":"FFFFFF"},
+{"route_id":"12","agency_id":"2000020202029","route_short_name":null,"route_long_name":"浅間線","route_desc":null,"route_type":3,"route_color":"FF0000","route_text_color":"FFFFFF"},
+{"route_id":"13","agency_id":"2000020202029","route_short_name":null,"route_long_name":"新浅間線","route_desc":null,"route_type":3,"route_color":"002060","route_text_color":"FFFFFF"},
+{"route_id":"14","agency_id":"2000020202029","route_short_name":null,"route_long_name":"美ヶ原温泉線","route_desc":null,"route_type":3,"route_color":"1EA300","route_text_color":"FFFFFF"},
+{"route_id":"15","agency_id":"2000020202029","route_short_name":null,"route_long_name":"北市内線","route_desc":null,"route_type":3,"route_color":"31869B","route_text_color":"FFFFFF"},
+{"route_id":"16","agency_id":"2000020202029","route_short_name":null,"route_long_name":"岡田線","route_desc":null,"route_type":3,"route_color":"B7DEE8","route_text_color":"000000"},
+{"route_id":"17","agency_id":"2000020202029","route_short_name":null,"route_long_name":"アルプス公園線","route_desc":null,"route_type":3,"route_color":"66FFFF","route_text_color":"000000"},
+{"route_id":"18","agency_id":"2000020202029","route_short_name":null,"route_long_name":"鹿教湯温泉線","route_desc":null,"route_type":3,"route_color":"92D050","route_text_color":"FFFFFF"},
+{"route_id":"19","agency_id":"2000020202029","route_short_name":null,"route_long_name":"空港今井線","route_desc":null,"route_type":3,"route_color":"0076A8","route_text_color":"FFFFFF"},
+{"route_id":"20","agency_id":"2000020202029","route_short_name":null,"route_long_name":"大久保工場団地・神林線","route_desc":null,"route_type":3,"route_color":"244062","route_text_color":"FFFFFF"},
+{"route_id":"21","agency_id":"2000020202029","route_short_name":null,"route_long_name":"山形線","route_desc":null,"route_type":3,"route_color":"B7DEE8","route_text_color":"000000"},
+{"route_id":"22","agency_id":"2000020202029","route_short_name":null,"route_long_name":"寿台線","route_desc":null,"route_type":3,"route_color":"FF00FF","route_text_color":"FFFFFF"},
+{"route_id":"23","agency_id":"2000020202029","route_short_name":null,"route_long_name":"松原線","route_desc":null,"route_type":3,"route_color":"FF99FF","route_text_color":"000000"},
+{"route_id":"24","agency_id":"2000020202029","route_short_name":null,"route_long_name":"内田線","route_desc":null,"route_type":3,"route_color":"FF99CC","route_text_color":"000000"},
+{"route_id":"25","agency_id":"2000020202029","route_short_name":null,"route_long_name":"並柳団地線","route_desc":null,"route_type":3,"route_color":"8064A2","route_text_color":"FFFFFF"},
+{"route_id":"26","agency_id":"2000020202029","route_short_name":null,"route_long_name":"四賀線","route_desc":null,"route_type":3,"route_color":"CCFF99","route_text_color":"000000"}
+]}

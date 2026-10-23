@@ -295,9 +295,9 @@
   "updatedAt": "2026-07-02",
   "description": "信大横田循環線、浅間線、美ヶ原温泉線、岡田線、空港今井線など17路線",
   "notes": [
-   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+   "GTFS-JP の zip。この ID のレコードはテーブルの一覧で、各テーブル（stops, routes, trips, stop_times など）は「<この ID>-<テーブル名>」の別データセットで配信"
   ],
-  "converter": null
+  "converter": "gtfs"
  },
  {
   "id": "gtfs-guruttomatsumotobus2",
@@ -324,9 +324,9 @@
   "updatedAt": "2026-07-15",
   "description": "タウンスニーカー各コース、南部循環線、四賀循環線、波田循環バスなど20路線",
   "notes": [
-   "GTFSは複数ファイル構成。API化の方式（停留所・路線だけ出す等）は未決定"
+   "GTFS-JP の zip。この ID のレコードはテーブルの一覧で、各テーブル（stops, routes, trips, stop_times など）は「<この ID>-<テーブル名>」の別データセットで配信"
   ],
-  "converter": null
+  "converter": "gtfs"
  },
  {
   "id": "plateau-3d-city-model",

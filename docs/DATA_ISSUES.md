@@ -62,3 +62,4 @@
 | `shimin-katsudo-dantai` | 番号453の住所欄に代表者以外の個人名と役割（「杉浦真理子（副会長・事務局）」）。代表者欄に複数名（「、」「・」区切り、「（共同代表）」）や肩書き（「理事長　」）が混在。市外（長野市・塩尻市・安曇野市・横浜市など）の住所を含む。空欄は代表者 33・〒と住所 74・リンク 104 件。活動分野 5・18・20 の表は 0 件 | https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html 、PR #11 | 住所欄の個人名は市へ伝える候補。API は元の表記のまま（2026-10-24 配信と決定） | 市へ |
 | `ivento-itiran` | 「開催時期」に全角・半角数字や空白の混在（「10月末～  　　11月１０日頃」）、事業名の誤記らしき「Sustianable」 | 元ファイル | 表記の統一 | 市へ |
 | `wagmap-24` `public-facility` | 「①天然芝…、②人口芝」（人工芝の誤記）、時間に「土；日」（全角セミコロン）や「：」が混在 | 元 CSV | 表記の統一 | 市へ |
+| `gtfs-guruttomatsumotobus1` `gtfs-guruttomatsumotobus2` | shapes.txt はあるが、trips.txt の shape_id がほぼ空（バス1: 588便中0便、バス2: 360便中2便）。shapes の点（バス1 4545点）を便・経路の線として使えない | 各 feed.zip の trips.txt・shapes.txt（2026-10-24 取得、feed_version「2026/08/01改正-見える化ver2.6d」） | trips に shape_id を入れてもらう。API は元のまま | 市へ |

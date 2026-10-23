@@ -1,0 +1,19 @@
+{"datasetId":"gtfs-guruttomatsumotobus2-routes","retrievedAt":"2026-10-24","sourceFiles":[{"url":"https://api.gtfs-data.jp/v2/organizations/matsumotocity/feeds/guruttomatsumotobus2/files/feed.zip","lastModified":"2026-07-02T05:11:40.000Z"}],"processing":"GTFS-JP の zip から routes.txt を取り出してJSONに変換。空欄はnull、緯度経度・順序・区分などの数値列だけ数値型に変換（ID・日付・時刻・色は文字列のまま）","columns":[{"name":"route_id","type":"string"},{"name":"agency_id","type":"string"},{"name":"route_short_name","type":"string"},{"name":"route_long_name","type":"string"},{"name":"route_desc","type":"string"},{"name":"route_type","type":"number"},{"name":"route_color","type":"string"},{"name":"route_text_color","type":"string"}],"records":[
+{"route_id":"10","agency_id":"2000020202029","route_short_name":null,"route_long_name":"タウンスニーカー北コース","route_desc":null,"route_type":3,"route_color":"FF66FF","route_text_color":"000000"},
+{"route_id":"11","agency_id":"2000020202029","route_short_name":null,"route_long_name":"タウンスニーカー東コース","route_desc":null,"route_type":3,"route_color":"33CC33","route_text_color":"FFFFFF"},
+{"route_id":"12","agency_id":"2000020202029","route_short_name":null,"route_long_name":"タウンスニーカー南コース","route_desc":null,"route_type":3,"route_color":"0066FF","route_text_color":"FFFFFF"},
+{"route_id":"13","agency_id":"2000020202029","route_short_name":null,"route_long_name":"南部循環線","route_desc":null,"route_type":3,"route_color":"FF99CC","route_text_color":"000000"},
+{"route_id":"14","agency_id":"2000020202029","route_short_name":null,"route_long_name":"合庁ライナー","route_desc":null,"route_type":3,"route_color":"CC0099","route_text_color":"FFFFFF"},
+{"route_id":"16","agency_id":"2000020202029","route_short_name":null,"route_long_name":"松本・島内線","route_desc":null,"route_type":3,"route_color":"FF7C80","route_text_color":"000000"},
+{"route_id":"17","agency_id":"2000020202029","route_short_name":null,"route_long_name":"南松本・山形線","route_desc":null,"route_type":3,"route_color":"FF9900","route_text_color":"000000"},
+{"route_id":"18","agency_id":"2000020202029","route_short_name":null,"route_long_name":"梓川・波田線","route_desc":null,"route_type":3,"route_color":"33CCFF","route_text_color":"000000"},
+{"route_id":"19","agency_id":"2000020202029","route_short_name":null,"route_long_name":"村井・山形線","route_desc":null,"route_type":3,"route_color":"00B050","route_text_color":"FFFFFF"},
+{"route_id":"20","agency_id":"2000020202029","route_short_name":null,"route_long_name":"朝日・波田線","route_desc":null,"route_type":3,"route_color":"16365C","route_text_color":"FFFFFF"},
+{"route_id":"23","agency_id":"2000020202029","route_short_name":null,"route_long_name":"奈川・安曇線","route_desc":null,"route_type":3,"route_color":"948A54","route_text_color":"FFFFFF"},
+{"route_id":"24","agency_id":"2000020202029","route_short_name":null,"route_long_name":"四賀循環線","route_desc":null,"route_type":3,"route_color":"FF9999","route_text_color":"000000"},
+{"route_id":"25","agency_id":"2000020202029","route_short_name":null,"route_long_name":"波田循環バス","route_desc":null,"route_type":3,"route_color":"FFCCFF","route_text_color":"000000"},
+{"route_id":"26","agency_id":"2000020202029","route_short_name":null,"route_long_name":"ほしみ線","route_desc":null,"route_type":3,"route_color":"FF3399","route_text_color":"FFFFFF"},
+{"route_id":"27","agency_id":"2000020202029","route_short_name":null,"route_long_name":"入山辺線","route_desc":null,"route_type":3,"route_color":"9BBB59","route_text_color":"000000"},
+{"route_id":"28","agency_id":"2000020202029","route_short_name":null,"route_long_name":"中山線","route_desc":null,"route_type":3,"route_color":"33CC33","route_text_color":"FFFFFF"},
+{"route_id":"29","agency_id":"2000020202029","route_short_name":null,"route_long_name":"浅間・大村線","route_desc":null,"route_type":3,"route_color":"33CCFF","route_text_color":"000000"}
+]}
