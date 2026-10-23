@@ -57,6 +57,7 @@ src/index.ts             API（@hono/zod-openapi。OpenAPI はルート定義か
 src/types.ts             catalog / records の型
 src/search.ts            検索・絞り込み・ページ送り（q / filter / min / max / fields / cursor）
 src/problem.ts           エラー応答（RFC 9457 problem+json）と近い候補（didYouMean）
+src/mcp.ts               MCP ツール（/mcp。REST を内部で呼ぶだけ。ロジックを足すなら REST 側に）
 test/api.test.ts         API テスト
 test/openapi.test.ts     OpenAPI と実装の食い違いの検出（実際の応答をスキーマで検証、未記載ルート、Record_<id>）
 docs/ci/data-check.yml   データチェックの GitHub Actions（手動起動のみ。.github/workflows/ に移すと動く。docs/DATA_CHECK.md）
