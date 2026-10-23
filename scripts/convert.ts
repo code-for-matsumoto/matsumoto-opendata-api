@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { get, decodeText, parseLinkData, parseCsv, toRecords, today, unzip } from "./lib.ts";
 import type { Column, Dataset, Rec, RecordsFile } from "../src/types.ts";
 import { applyFixes } from "./fixes.ts";
+import { parseCalendar } from "./gomi-calendar.ts";
 
 type Out = { columns: Column[]; records: Rec[]; processing: string };
 type Fetched = { url: string; label?: string; body: Buffer; lastModified: string | null };
@@ -207,7 +208,43 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
         { name: "日程表PDF", type: "string", description: "その町会の収集日程表（PDF）のURL" },
       ],
       records,
-      processing: "ページ内の「地区名・町会名」の表を日程表の区分（（Ａ）（Ｂ）など）ごとに1行にし、地区別の日程表PDFへのリンクを付けた。町会名は元の表記のまま。収集日（日付×品目）はPDFのカレンダーにしかなく、抽出していない",
+      processing: "ページ内の「地区名・町会名」の表を日程表の区分（（Ａ）（Ｂ）など）ごとに1行にし、地区別の日程表PDFへのリンクを付けた。町会名は元の表記のまま。収集日（日付×品目）は gomi-shushu-bi にPDFのカレンダーから取り出している",
+    };
+  },
+  // 地区別の収集日程表 PDF（build で日程表ページのリンクから取ってくる。files[0] は日程表ページ、以降が PDF で label は日程表の区分）
+  "gomi-calendar"([page, ...pdfs], d) {
+    const areas = converters["gomi-nittei-chokai"]([page], d).records;
+    const records: Rec[] = [];
+    const skipped: string[] = [];
+    let period = "";
+    for (const a of areas) {
+      const f = pdfs.find((p) => p.url === a.日程表PDF);
+      if (!f) throw new Error(`日程表PDFを取っていない: ${a.日程表の区分}`);
+      const c = parseCalendar(f.body);
+      // 表題の地区名と対応表の地区名が合うかも確かめる（「令和8年度島内地区Bごみ・資源物収集日程表」）
+      const titleOk = c.title.replace(/\s/g, "").includes(`${a.地区}地区`);
+      if (c.problems.length || !titleOk) {
+        skipped.push(`${a.日程表の区分}（${c.problems[0] ?? "表題の地区名が合わない"}${c.problems.length > 1 ? ` ほか${c.problems.length - 1}件` : ""}）`);
+        continue;
+      }
+      period ||= c.title.match(/^(令和\d+年度)/)?.[1] ?? "";
+      for (const r of c.rows.sort((p, q) => p.日付.localeCompare(q.日付))) {
+        const desc = c.legend.find((l) => l.品目 === r.品目)?.説明 || null;
+        records.push({ 日程表の区分: a.日程表の区分, 地区: a.地区, 日付: r.日付, 曜日: r.曜日, 品目: r.品目, 品目の説明: desc, 日程表PDF: f.url });
+      }
+    }
+    return {
+      columns: [
+        { name: "日程表の区分", type: "string", description: "ごみ・資源物収集日程表（gomi-shushu-nittei）の「日程表の区分」。町会名からこの区分を引ける" },
+        { name: "地区", type: "string" },
+        { name: "日付", type: "string", description: "収集日（YYYY-MM-DD）。収集の無い日の行は無い" },
+        { name: "曜日", type: "string" },
+        { name: "品目", type: "string", description: "カレンダーのマスに書かれた略号のまま（「可」「プラ資・埋」など。地区により略号が違う）。「※」は特別収集（有料）" },
+        { name: "品目の説明", type: "string", description: "同じPDFの凡例の文字（「雑びん・ペットボトル・小型家電・電池類」など）。凡例から確実に取れない略号は null" },
+        { name: "日程表PDF", type: "string" },
+      ],
+      records,
+      processing: `地区別の日程表PDF（${period}）のカレンダーを pdftotext -bbox の文字の座標で読み、日付の数字のマスに品目の略号を割り当てて1日1品目1行にした。全日付が1回ずつあること・曜日・凡例にある略号か・凡例の「毎週◯曜日」の抜けが祝日と年末年始だけかを確かめ、確かめられない日程表は配信していない（${skipped.join("、") || "なし"}）。マスの中の「休」の印と、粗大ごみの戸別収集など欄外の案内は含まない`,
     };
   },
   // GTFS-JP の zip。files[0].label がテーブル名（stops 等）ならそのテーブル、無ければテーブルの一覧（親データセット）
@@ -366,6 +403,15 @@ export async function build(d: Dataset): Promise<RecordsFile> {
   for (const f of d.files.filter((f) => d.converter !== "wagmap-csv" || f.format === "CSV")) {
     if (!fetched.has(f.url)) fetched.set(f.url, get(f.url));
     files.push({ url: f.url, label: f.label, ...(await fetched.get(f.url)!) });
+  }
+  // 日程表ページからリンクされた地区別 PDF も取る（gomi-calendar）
+  if (d.converter === "gomi-calendar") {
+    for (const a of converters["gomi-nittei-chokai"]([files[0]], d).records) {
+      const url = String(a.日程表PDF);
+      if (files.some((f) => f.url === url)) continue;
+      if (!fetched.has(url)) fetched.set(url, get(url));
+      files.push({ url, label: String(a.日程表の区分), ...(await fetched.get(url)!) });
+    }
   }
   const out = converters[d.converter!](files, d);
   if (!out.records.length) throw new Error("レコード0件");
