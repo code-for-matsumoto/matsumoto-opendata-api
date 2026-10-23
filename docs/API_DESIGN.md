@@ -23,15 +23,25 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | メソッド・パス | 内容 |
 |---|---|
 | `GET /` | API の入口（主要リンク） |
-| `GET /datasets?status=served\|pending\|out_of_scope` | データセット一覧。`meta.counts` に状態別件数 |
+| `GET /datasets?q=&status=&category=&format=&source=` | データセット一覧と検索。`meta.counts` に状態別件数（絞り込み前） |
 | `GET /datasets/:id` | 詳細（説明、元ファイル、列定義、出典、ライセンス） |
-| `GET /datasets/:id/records?limit=100&offset=0` | レコード。`limit` は 1〜1000（既定 100）。`meta.nextOffset` が `null` なら最後のページ |
+| `GET /datasets/:id/records?limit=100&offset=0` | レコード。`limit` は 1〜1000（既定 100）。`meta.nextOffset` が `null` なら最後のページ。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み |
 | `GET /openapi.json` | OpenAPI 3.1 |
 
 `status`:
 - `served`: レコードを配信中
 - `pending`: オープンデータだが未整備（レコードは 404 `records_not_available`）
 - `out_of_scope`: オープンデータとして公開されていない（一覧にのみ載せる）
+
+## 検索・絞り込み
+
+- 条件はすべて AND。`total` は絞り込み後の件数で、`limit` / `offset` のページ送りとそのまま組み合わせられる
+- `q`: 部分一致のキーワード。空白区切りは AND。全角半角（NFKC）・大文字小文字・ひらがなカタカナの違いは無視する
+  - `/datasets` では ID・タイトル・説明・分類・公開元・形式・列名・列の説明が対象。`category`（完全一致）、`format`（部分一致）、`source`、`status` も使える
+  - `/records` では全列の値が対象
+- `filter[列名]=値`: 列の完全一致（同じ列を繰り返すと OR）。`min[列名]` / `max[列名]`: 数値列の以上・以下で、値が `null` の行は対象外
+  - 列名を角括弧の中に入れるのは、`limit` などの予約名や将来のパラメータと衝突させないため。列名・値は URL エンコードする（例 `filter%5B%E5%B9%B4%E9%BD%A2%5D=0%E6%AD%B3` は `filter[年齢]=0歳`）
+- 存在しない列名・数値列に数値でない値・文字列の列に `min`/`max`・未知のパラメータは 400 `invalid_parameter`（使える列名・パラメータを message に返す）。知らないパラメータを黙って無視しない
 
 ## エラーコード
 
@@ -59,6 +69,5 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 - **`/llms.txt`**: エージェント向けに、API の使い方とデータセット一覧の要約をプレーンテキストで返す
 - **MCP サーバー**: `list_datasets` / `get_dataset` / `get_records` を MCP ツールとして公開
-- **検索・絞り込み**: `/datasets?q=` のキーワード検索、`category` 絞り込み、レコードの列での絞り込み（`?filter[地区名]=第一` など）、`fields=` で列の選択
 - **形式**: CSV / GeoJSON（緯度経度を持つデータ）での出力
 - **過去年**: `?period=` で過去年のデータを選べるようにする
