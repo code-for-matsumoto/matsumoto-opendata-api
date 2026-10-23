@@ -1,0 +1,105 @@
+# データチェック（docs/DATA_CHECK.md）を GitHub Actions で回す。
+# ※ 置き場所は .github/workflows/data-check.yml。作業用トークンに workflow 権限が無く push できなかったため、いまはここに置いている。
+#   有効にするときは `git mv docs/ci/data-check.yml .github/workflows/` して PR にする（docs/DATA_CHECK.md「GitHub Actions」）
+# 1. 全件照合して、照合の記録（docs/checks/<日付>.md）だけの PR を作る
+# 2. NG があれば、そのデータだけ作り直した「データ更新」の PR を別に下書きで作る（中身は人が確かめてからマージ）
+# デプロイはしない。main には push しない（ブランチを作って PR にする）
+name: データチェック
+
+on:
+  workflow_dispatch:
+  # 定期実行は原さんの判断待ち。有効にするときはコメントを外す（docs/DATA_CHECK.md「GitHub Actions」）
+  # schedule:
+  #   - cron: "0 0 20 * *" # 毎月20日 9:00 JST（LinkData の月次データが中旬に出た後）
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: data-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: pdftotext（PDF の変換に使う）
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: npm ci
+      - name: git の設定
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 一覧を取り直す（照合のため。コミットはしない）
+        run: npm run catalog | tee /tmp/catalog.log
+      - name: 全件照合
+        id: check
+        run: |
+          set +e
+          CHECK_NG_FILE=/tmp/ng.txt npm run check 2>&1 | tee /tmp/check.log
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: 照合の記録だけの PR
+        run: |
+          d=${{ steps.check.outputs.date }}
+          b="docs/check-$d-run${{ github.run_number }}"
+          git checkout -- data/catalog.json
+          git switch -c "$b"
+          git add "docs/checks/$d.md"
+          git commit -m "データチェックの記録 $d"
+          git push origin "$b"
+          {
+            echo "GitHub Actions（${{ github.workflow }} #${{ github.run_number }}）で \`npm run catalog\` → \`npm run check\` を実行した記録だけの PR。データは変えていない。"
+            echo
+            echo "- 結果: $(grep -E '^[0-9]+件: OK' /tmp/check.log | tail -1)"
+            echo "- NG: $(tr '\n' ' ' < /tmp/ng.txt)"
+            echo "- 一覧の違い（今の data/catalog.json と比べて）:"
+            grep -E '^(追加|削除|変更)' /tmp/catalog.log | sed 's/^/  - /'
+            echo
+            echo "記録の「判断・対応」は人が書く（docs/DATA_CHECK.md「差分が出たとき」）。NG があればデータ更新の下書き PR を別に作っている。"
+            echo "実行ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/body.md
+          gh pr create --base main --head "$b" --title "データチェックの記録 $d" --body-file /tmp/body.md
+
+      - name: データ更新の PR（NG があったときだけ。下書き）
+        if: steps.check.outputs.exit != '0'
+        run: |
+          set +e
+          ids=$(tr '\n' ' ' < /tmp/ng.txt)
+          [ -n "$ids" ] || exit 0
+          d=${{ steps.check.outputs.date }}
+          b="data/update-$d-run${{ github.run_number }}"
+          git switch -c "$b" "${{ github.sha }}"
+          npm run catalog -- $ids 2>&1 | tee /tmp/data.log
+          npm run data -- $ids 2>&1 | tee -a /tmp/data.log
+          npm run progress
+          npm test > /tmp/test.log 2>&1; t=$?
+          git add data docs/PROGRESS.md
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          set -e
+          git commit -m "データ更新 $d（データチェックの NG: $ids）"
+          git push origin "$b"
+          {
+            echo "GitHub Actions（${{ github.workflow }} #${{ github.run_number }}）のデータチェックで NG だったデータセットを作り直した下書き。**マージ前に中身を確かめる**（docs/DATA_CHECK.md「差分が出たとき」。ライセンスの変化・個人名を含む新しい列は原さんに確認）。"
+            echo
+            echo "- 対象: $ids"
+            echo "- npm test: $([ $t = 0 ] && echo OK || echo "失敗（ログを見る）")"
+            echo
+            echo '```'
+            tail -n 60 /tmp/data.log
+            echo '```'
+            echo "実行ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/body.md
+          gh pr create --draft --base main --head "$b" --title "データ更新 $d（チェックの NG 分）" --body-file /tmp/body.md

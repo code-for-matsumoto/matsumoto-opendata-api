@@ -2,6 +2,7 @@
 // 使い方: npm run check            → 全件。結果を docs/checks/<今日>.md にも書く
 //         npm run check -- <id>...  → 指定したものだけ（標準出力のみ）
 // 終了コード: NG が1件でもあれば 1
+// 環境変数 CHECK_NG_FILE を指定すると、NG の id を1行1件でそのファイルに書く（GitHub Actions でデータ更新の PR を作るため）
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { build, isTarget } from "./convert.ts";
 import { today } from "./lib.ts";
@@ -126,6 +127,7 @@ const touchedLine = `元ファイルの Last-Modified かカタログの更新�
 console.log(summary);
 console.log(touchedLine);
 if (n("NG")) process.exitCode = 1;
+if (process.env.CHECK_NG_FILE) writeFileSync(process.env.CHECK_NG_FILE, results.filter((r) => r.level === "NG").map((r) => `${r.id}\n`).join(""));
 
 if (!only.length) {
   const time = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo", dateStyle: "short", timeStyle: "short" }).format(started);

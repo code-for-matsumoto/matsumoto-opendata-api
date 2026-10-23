@@ -28,7 +28,24 @@ npm run check                   # 2. 全件照合。結果は標準出力と doc
 
 一部だけ見るときは `npm run check -- <id> <id>...`（標準出力だけ。記録ファイルは書かない）。
 
-終了コードは NG が1件でもあれば 1、なければ 0。かかる時間は全件で1分ほど（82件・約210ファイルを順に取得）。
+終了コードは NG が1件でもあれば 1、なければ 0。かかる時間は全件で1分ほど（2026-10-24 時点で111件、58秒）。環境変数 `CHECK_NG_FILE=<path>` を付けると NG の id をそのファイルに1行1件で書く。
+
+## GitHub Actions
+
+`docs/ci/data-check.yml`（GitHub Actions のワークフロー。Actions の「データチェック」→ Run workflow で手動起動）が上の手順を回す。
+
+**まだ動いていない**: 本来の置き場所 `.github/workflows/` へのファイル追加は `workflow` 権限のあるトークンでないと push できず、作業用トークンに無かったため `docs/ci/` に置いてある。原さんが `git mv docs/ci/data-check.yml .github/workflows/` を PR にする（または GitHub の画面でファイルを作る）と使える。
+
+1. `npm run catalog` → `npm run check`（`CHECK_NG_FILE` 付き）
+2. 一覧の変更を戻し、`docs/checks/YYYY-MM-DD.md` だけの PR（`docs/check-YYYY-MM-DD-run<N>`）を作る。本文に結果と一覧の違い（追加・削除・updatedAt 以外の変更）
+3. NG があれば、実行時の main から別ブランチ（`data/update-YYYY-MM-DD-run<N>`）を切り、NG の id だけ `npm run catalog -- <id>...` → `npm run data -- <id>...` → `npm run progress` → `npm test` して**下書き** PR を作る
+
+どちらの PR も人が中身を見て、記録の「判断・対応」を書いてからマージする。下書きのデータ更新は「差分が出たとき」の表で原因を確かめてから（変換の不具合なら閉じて `fix/…` で直す）。
+
+- 定期実行（`schedule`）はコメントアウトしてある。有効にするかは原さんが決める（案: 毎月20日 9:00 JST）
+- Actions が PR を作るには、リポジトリの Settings → Actions → General → Workflow permissions で「Allow GitHub Actions to create and approve pull requests」を有効にする必要がある（未設定。原さんの判断）
+- `GITHUB_TOKEN` で作った PR では他のワークフローが動かない（今は PR で動くワークフローが無いので影響なし）
+- デプロイはしない
 
 ## 確かめる項目
 

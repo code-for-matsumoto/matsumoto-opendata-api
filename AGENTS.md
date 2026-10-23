@@ -25,7 +25,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 
 | コマンド | 内容 |
 |---|---|
-| `npm run catalog` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す |
+| `npm run catalog [-- <id>...]` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す。id を指定するとその項目だけ差し替え（デジタルまっぷの `updatedAt` の毎日の揺れを持ち込まない）。どちらも今の一覧との違いを表示 |
 | `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換に poppler-utils の `pdftotext` を使う） |
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
@@ -50,6 +50,8 @@ data/records-index.json  レコードの列定義・件数など（生成物）�
 src/index.ts             API（@hono/zod-openapi。OpenAPI はルート定義から生成）
 src/types.ts             catalog / records の型
 test/api.test.ts         API テスト
+docs/ci/data-check.yml   データチェックの GitHub Actions（手動起動のみ。.github/workflows/ に移すと動く。docs/DATA_CHECK.md）
+docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 ```
 
 ## データセットを追加・整備する手順
