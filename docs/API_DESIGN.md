@@ -20,16 +20,18 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 ## エンドポイント
 
-| メソッド・パス | 内容 |
-|---|---|
-| `GET /` | API の入口（主要リンク） |
-| `GET /datasets?q=&status=&category=&format=&source=` | データセット一覧と検索。`meta.counts` に状態別件数（絞り込み前） |
-| `GET /errors` | エラーの code の一覧（problem+json の `type` の参照先） |
-| `GET /datasets/:id` | 詳細（説明、元ファイル、列定義、出典、ライセンス） |
-| `GET /datasets/:id/records?limit=50` | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
-| `GET /openapi.json` | OpenAPI 3.1 |
+| メソッド・パス                                       | 内容                                                                                                                                           |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /`                                              | API の入口（使い方の手順 `usage` と主要リンク）                                                                                                |
+| `GET /datasets?q=&status=&category=&format=&source=` | データセット一覧と検索。`meta.counts` に状態別件数（絞り込み前）                                                                               |
+| `GET /errors`                                        | エラーの code の一覧（problem+json の `type` の参照先）                                                                                        |
+| `GET /datasets/:id`                                  | 詳細（説明、元ファイル、列定義、出典、ライセンス）                                                                                             |
+| `GET /datasets/:id/records?limit=50`                 | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
+| `GET /openapi.json`                                  | OpenAPI 3.1                                                                                                                                    |
+| `GET /llms.txt`                                      | LLM 向けの短い案内（概要・使い方・主要リンク。詳しくは OpenAPI）                                                                               |
 
 `status`:
+
 - `served`: レコードを配信中
 - `pending`: オープンデータだが未整備（レコードは 404 `records_not_available`）
 - `out_of_scope`: オープンデータとして公開されていない（一覧にのみ載せる）
@@ -55,14 +57,20 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 `GET /datasets/:id` の `columns`（と `meta.columns`）は Table Schema の field descriptor の形: `name`・`type`・`format`・`title`（日本語ラベル）・`description`・`constraints.enum` に、拡張の `titleEn`（英語の項目名）・`unit`・`codes`（コード値 → 意味）・`standard`（定義のよりどころ）を足したもの。推測では埋めず、出典のあるものだけ入れる。
 
-| 出典 | 入るもの | 置き場所 |
-|---|---|---|
-| 変換スクリプト | 足した列（`_注記`・`_西暦`・`基準年月` 等）の説明、単位 | `scripts/convert.ts` |
-| デジタル庁「自治体標準オープンデータセット」データ項目定義書A | 列名が項目名と一致する列の `titleEn`（項目名英語）、`standard` | `catalog/ods-terms.json`（`npm run terms` で取得） |
-| GTFS Schedule リファレンス（gtfs.org 日本語版） | GTFS 各テーブルの列の `description`（最初の一文）、列挙型の `codes`・`constraints.enum` | `catalog/gtfs-fields.json`（同上） |
-| 手書き | 上で足りない分（出典を確かめたものだけ） | `catalog/columns.json`（`"*"` は全データセット共通） |
+| 出典                                                          | 入るもの                                                                                | 置き場所                                             |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 変換スクリプト                                                | 足した列（`_注記`・`_西暦`・`基準年月` 等）の説明、単位                                 | `scripts/convert.ts`                                 |
+| デジタル庁「自治体標準オープンデータセット」データ項目定義書A | 列名が項目名と一致する列の `titleEn`（項目名英語）、`standard`                          | `catalog/ods-terms.json`（`npm run terms` で取得）   |
+| GTFS Schedule リファレンス（gtfs.org 日本語版）               | GTFS 各テーブルの列の `description`（最初の一文）、列挙型の `codes`・`constraints.enum` | `catalog/gtfs-fields.json`（同上）                   |
+| 手書き                                                        | 上で足りない分（出典を確かめたものだけ）                                                | `catalog/columns.json`（`"*"` は全データセット共通） |
 
 これらは `npm run index`（取得なし）か `npm run data` で `data/records-index.json` に反映する。
+
+## キャッシュ・ライセンス表記
+
+- 成功応答（200）には `ETag` と `Cache-Control: public, max-age=300`。`If-None-Match` が一致すれば 304。エラーは `Cache-Control: no-store`
+- データはデプロイでしか変わらない。取得日は一覧・詳細の `retrievedAt`、出典表記は一覧の各項目と詳細・レコードの `attribution`
+- `license.spdx` は SPDX License List の識別子（`CC-BY-4.0` など）。SPDX に無いもの・不明は `null`（`license.id` は SPDX 風の独自値 `unknown` なども含む）
 
 ## エラー（RFC 9457 problem+json）
 
@@ -76,7 +84,14 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
   "detail": "filter[年令]: 列「年令」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
   "instance": "/datasets/nenreibetsu-danjobetsu/records?filter%5B年令%5D=0歳",
   "code": "invalid_parameter",
-  "errors": [{ "parameter": "filter[年令]", "detail": "…", "didYouMean": ["年齢"], "validValues": ["年齢", "総数", "男", "女", "基準年月"] }],
+  "errors": [
+    {
+      "parameter": "filter[年令]",
+      "detail": "…",
+      "didYouMean": ["年齢"],
+      "validValues": ["年齢", "総数", "男", "女", "基準年月"]
+    }
+  ],
   "example": "https://<ベースURL>/datasets/nenreibetsu-danjobetsu/records?filter%5B年齢%5D=0歳"
 }
 ```
@@ -86,12 +101,12 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 - 404 のデータセット ID は編集距離が近い ID を `didYouMean` に返す。未定義のパスは使えるパスを `validValues` に返す
 - `GET /errors` に code の一覧（`type` の参照先）
 
-| HTTP | code | 意味 |
-|---|---|---|
-| 400 | `invalid_parameter` | クエリの値が不正・未知のパラメータ |
-| 404 | `not_found` | そのパス・ID が無い |
-| 404 | `records_not_available` | データセットはあるがレコードを配信していない（理由は detail） |
-| 500 | `internal_error` | サーバー側の不具合 |
+| HTTP | code                    | 意味                                                          |
+| ---- | ----------------------- | ------------------------------------------------------------- |
+| 400  | `invalid_parameter`     | クエリの値が不正・未知のパラメータ                            |
+| 404  | `not_found`             | そのパス・ID が無い                                           |
+| 404  | `records_not_available` | データセットはあるがレコードを配信していない（理由は detail） |
+| 500  | `internal_error`        | サーバー側の不具合                                            |
 
 ## レコードの値
 

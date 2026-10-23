@@ -3,6 +3,7 @@
 // GET /openapi.json はこのファイルのルート定義（zod スキーマ）から生成する。ルートや項目を変えたらここの説明も直す（test/openapi.test.ts が食い違いを検出する）
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { cors } from "hono/cors";
+import { etag } from "hono/etag";
 import catalogJson from "../data/catalog.json";
 import indexJson from "../data/records-index.json";
 import {
@@ -20,7 +21,16 @@ import {
   terms,
   unknownParams,
 } from "./search.ts";
-import { ERROR_CODES, isFail, problem, problemResponse, suggest, type ErrorCode, type Issue, type Problem } from "./problem.ts";
+import {
+  ERROR_CODES,
+  isFail,
+  problem,
+  problemResponse,
+  suggest,
+  type ErrorCode,
+  type Issue,
+  type Problem,
+} from "./problem.ts";
 import type { Dataset, RecordsFile, Status } from "./types.ts";
 
 type Env = { ASSETS: Fetcher; PUBLIC_BASE_URL?: string };
@@ -30,21 +40,31 @@ const catalog = catalogJson as Dataset[];
 const index = indexJson as Record<string, Meta>;
 const byId = new Map(catalog.map((d) => [d.id, d]));
 
-const statusOf = (d: Dataset): Status => (index[d.id] ? "served" : d.license.openData ? "pending" : "out_of_scope");
+const statusOf = (d: Dataset): Status =>
+  index[d.id] ? "served" : d.license.openData ? "pending" : "out_of_scope";
 
 // ---- エラー（RFC 9457 problem+json。中身は src/problem.ts）----
 export { ERROR_CODES };
 const IssueSchema = z
   .object({
-    parameter: z.string().openapi({ description: "問題のあるパラメータ名（filter[地区]、limit など）", example: "filter[地区]" }),
+    parameter: z
+      .string()
+      .openapi({
+        description: "問題のあるパラメータ名（filter[地区]、limit など）",
+        example: "filter[地区]",
+      }),
     detail: z.string().openapi({
       description: "日本語の説明と直し方",
-      example: "列「地区」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
+      example:
+        "列「地区」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
     }),
     didYouMean: z
       .array(z.string())
       .optional()
-      .openapi({ description: "近い候補（言い間違い・表記ゆれの可能性）", example: ["地区名"] }),
+      .openapi({
+        description: "近い候補（言い間違い・表記ゆれの可能性）",
+        example: ["地区名"],
+      }),
     validValues: z
       .array(z.union([z.string(), z.number()]))
       .optional()
@@ -55,42 +75,114 @@ const ProblemSchema = z
   .object({
     type: z
       .string()
-      .openapi({ description: "エラーの種類を表す URI（`<ベースURL>/errors#<code>`。GET /errors に一覧）", example: "http://localhost:8787/errors#not_found" }),
-    title: z.string().openapi({ description: "エラーの種類の日本語の短い説明（code ごとに固定）", example: ERROR_CODES.not_found.title }),
-    status: z.number().int().openapi({ description: "HTTP ステータス", example: 404 }),
-    detail: z.string().openapi({ description: "今回のリクエストについての日本語の説明。次に何をすればよいかを含む" }),
-    instance: z.string().openapi({ description: "リクエストのパスとクエリ", example: "/datasets/nenreibetu" }),
-    code: z.enum(Object.keys(ERROR_CODES) as [ErrorCode, ...ErrorCode[]]).openapi({
-      description:
-        "固定のエラーコード（拡張メンバー）。\n" +
-        Object.entries(ERROR_CODES)
-          .map(([k, v]) => `- \`${k}\`（${v.status}）: ${v.title}。${v.action}`)
-          .join("\n"),
-      example: "not_found",
-    }),
-    errors: z.array(IssueSchema).optional().openapi({ description: "パラメータごとの問題（invalid_parameter のとき）" }),
+      .openapi({
+        description:
+          "エラーの種類を表す URI（`<ベースURL>/errors#<code>`。GET /errors に一覧）",
+        example: "http://localhost:8787/errors#not_found",
+      }),
+    title: z
+      .string()
+      .openapi({
+        description: "エラーの種類の日本語の短い説明（code ごとに固定）",
+        example: ERROR_CODES.not_found.title,
+      }),
+    status: z
+      .number()
+      .int()
+      .openapi({ description: "HTTP ステータス", example: 404 }),
+    detail: z
+      .string()
+      .openapi({
+        description:
+          "今回のリクエストについての日本語の説明。次に何をすればよいかを含む",
+      }),
+    instance: z
+      .string()
+      .openapi({
+        description: "リクエストのパスとクエリ",
+        example: "/datasets/nenreibetu",
+      }),
+    code: z
+      .enum(Object.keys(ERROR_CODES) as [ErrorCode, ...ErrorCode[]])
+      .openapi({
+        description:
+          "固定のエラーコード（拡張メンバー）。\n" +
+          Object.entries(ERROR_CODES)
+            .map(
+              ([k, v]) => `- \`${k}\`（${v.status}）: ${v.title}。${v.action}`,
+            )
+            .join("\n"),
+        example: "not_found",
+      }),
+    errors: z
+      .array(IssueSchema)
+      .optional()
+      .openapi({
+        description: "パラメータごとの問題（invalid_parameter のとき）",
+      }),
     didYouMean: z
       .array(z.string())
       .optional()
-      .openapi({ description: "近い候補（not_found のときの近いデータセット ID・パス）", example: ["nenreibetsu-danjobetsu"] }),
+      .openapi({
+        description: "近い候補（not_found のときの近いデータセット ID・パス）",
+        example: ["nenreibetsu-danjobetsu"],
+      }),
     validValues: z
       .array(z.union([z.string(), z.number()]))
       .optional()
       .openapi({ description: "使える値（not_found のときのパスの一覧など）" }),
-    example: z.string().optional().openapi({ description: "正しいリクエストの例（絶対 URL）", example: "http://localhost:8787/datasets?q=nenreibetu" }),
+    example: z
+      .string()
+      .optional()
+      .openapi({
+        description: "正しいリクエストの例（絶対 URL）",
+        example: "http://localhost:8787/datasets?q=nenreibetu",
+      }),
   })
   .openapi("Problem", {
-    description: "失敗時は必ずこの形（RFC 9457 application/problem+json）。code で分岐し、errors / didYouMean / validValues / example を見て直す",
+    description:
+      "失敗時は必ずこの形（RFC 9457 application/problem+json）。code で分岐し、errors / didYouMean / validValues / example を見て直す",
   });
 
 // ---- スキーマ ----
 const LicenseSchema = z
   .object({
-    id: z.string().openapi({ description: "SPDX 風の識別子。CC-BY-4.0 / unknown / all-rights-reserved など", example: "CC-BY-4.0" }),
-    name: z.string().openapi({ description: "ライセンス名", example: "クリエイティブ・コモンズ 表示 4.0 国際" }),
-    url: z.string().nullable().openapi({ description: "ライセンス本文の URL。不明なら null" }),
-    openData: z.boolean().openapi({ description: "公開元がオープンデータとして明示しているか。true のデータだけレコードを配信する" }),
-    basis: z.string().openapi({ description: "ライセンス判定の根拠（どのページに何と書いてあるか）" }),
+    id: z
+      .string()
+      .openapi({
+        description:
+          "SPDX 風の識別子。CC-BY-4.0 / unknown / all-rights-reserved など",
+        example: "CC-BY-4.0",
+      }),
+    name: z
+      .string()
+      .openapi({
+        description: "ライセンス名",
+        example: "クリエイティブ・コモンズ 表示 4.0 国際",
+      }),
+    url: z
+      .string()
+      .nullable()
+      .openapi({ description: "ライセンス本文の URL。不明なら null" }),
+    openData: z
+      .boolean()
+      .openapi({
+        description:
+          "公開元がオープンデータとして明示しているか。true のデータだけレコードを配信する",
+      }),
+    basis: z
+      .string()
+      .openapi({
+        description: "ライセンス判定の根拠（どのページに何と書いてあるか）",
+      }),
+    spdx: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          "SPDX License List の識別子（https://spdx.org/licenses/）。SPDX に無いライセンス・不明なら null",
+        example: "CC-BY-4.0",
+      }),
   })
   .openapi("License", { description: "公開元が示すライセンス" });
 const StatusSchema = z.enum(["served", "pending", "out_of_scope"]).openapi({
@@ -100,34 +192,100 @@ const StatusSchema = z.enum(["served", "pending", "out_of_scope"]).openapi({
 });
 const AttributionSchema = z
   .object({
-    text: z.string().openapi({ description: "そのまま表示に使える出典表記（CC BY の表示義務を満たす文）。レコードを使うときはこれを表示する" }),
-    publisher: z.string().openapi({ description: "公開元", example: "松本市 DX推進本部" }),
+    text: z
+      .string()
+      .openapi({
+        description:
+          "そのまま表示に使える出典表記（CC BY の表示義務を満たす文）。レコードを使うときはこれを表示する",
+      }),
+    publisher: z
+      .string()
+      .openapi({ description: "公開元", example: "松本市 DX推進本部" }),
     sourceUrl: z.string().openapi({ description: "公開元のページ URL" }),
-    license: z.string().openapi({ description: "License.id と同じ", example: "CC-BY-4.0" }),
-    retrievedAt: z.string().nullable().openapi({ description: "このAPIが元データを取得した日（JST, YYYY-MM-DD）。未配信なら null", example: "2026-10-23" }),
-    changes: z.string().nullable().openapi({ description: "このAPIでの加工内容（CC BY の「変更した旨」）。未配信なら null" }),
+    license: z
+      .string()
+      .openapi({ description: "License.id と同じ", example: "CC-BY-4.0" }),
+    retrievedAt: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          "このAPIが元データを取得した日（JST, YYYY-MM-DD）。未配信なら null",
+        example: "2026-10-23",
+      }),
+    changes: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          "このAPIでの加工内容（CC BY の「変更した旨」）。未配信なら null",
+      }),
   })
   .openapi("Attribution", { description: "出典表記" });
-const ColumnTypeSchema = z.enum(["string", "number", "integer", "year", "date", "yearmonth", "time", "datetime"]).openapi("ColumnType", {
-  description:
-    "値の型（Table Schema の型名）。JSON の値は number / integer / year が数値、それ以外は文字列。date（YYYY-MM-DD）・yearmonth（YYYY-MM）・time（hh:mm[:ss]）・datetime は全値が ISO 形式の列だけで、和暦などの元表記の列は string。どの型でも空欄は null",
-});
+const ColumnTypeSchema = z
+  .enum([
+    "string",
+    "number",
+    "integer",
+    "year",
+    "date",
+    "yearmonth",
+    "time",
+    "datetime",
+  ])
+  .openapi("ColumnType", {
+    description:
+      "値の型（Table Schema の型名）。JSON の値は number / integer / year が数値、それ以外は文字列。date（YYYY-MM-DD）・yearmonth（YYYY-MM）・time（hh:mm[:ss]）・datetime は全値が ISO 形式の列だけで、和暦などの元表記の列は string。どの型でも空欄は null",
+  });
 const ColumnSchema = z
   .object({
-    name: z.string().openapi({ description: "列名。レコードのキー。公開元の表記のまま", example: "総数" }),
+    name: z
+      .string()
+      .openapi({
+        description: "列名。レコードのキー。公開元の表記のまま",
+        example: "総数",
+      }),
     type: ColumnTypeSchema,
-    format: z.string().optional().openapi({ description: 'Table Schema の format。既定の書式でないときだけ（time で hh:mm なら "%H:%M"）' }),
-    title: z.string().optional().openapi({ description: "日本語のラベル（列名が略号・URI などで分かりにくいときだけ）", example: "緯度" }),
+    format: z
+      .string()
+      .optional()
+      .openapi({
+        description:
+          'Table Schema の format。既定の書式でないときだけ（time で hh:mm なら "%H:%M"）',
+      }),
+    title: z
+      .string()
+      .optional()
+      .openapi({
+        description:
+          "日本語のラベル（列名が略号・URI などで分かりにくいときだけ）",
+        example: "緯度",
+      }),
     titleEn: z
       .string()
       .optional()
-      .openapi({ description: "英語の項目名（自治体標準オープンデータセットの「項目名英語」など、出典があるものだけ）", example: "latitude" }),
-    description: z.string().optional().openapi({ description: "列の説明（出典があるものだけ。推測では埋めない）" }),
-    unit: z.string().optional().openapi({ description: "単位（わかるものだけ）", example: "人" }),
+      .openapi({
+        description:
+          "英語の項目名（自治体標準オープンデータセットの「項目名英語」など、出典があるものだけ）",
+        example: "latitude",
+      }),
+    description: z
+      .string()
+      .optional()
+      .openapi({
+        description: "列の説明（出典があるものだけ。推測では埋めない）",
+      }),
+    unit: z
+      .string()
+      .optional()
+      .openapi({ description: "単位（わかるものだけ）", example: "人" }),
     codes: z
       .record(z.string(), z.string())
       .optional()
-      .openapi({ description: "コード値 → 意味（GTFS の列挙型など）", example: { "0": "停留所", "1": "駅" } }),
+      .openapi({
+        description: "コード値 → 意味（GTFS の列挙型など）",
+        example: { "0": "停留所", "1": "駅" },
+      }),
     constraints: z
       .object({
         enum: z
@@ -137,74 +295,163 @@ const ColumnSchema = z
       })
       .optional()
       .openapi({ description: "Table Schema の constraints" }),
-    standard: z.string().optional().openapi({ description: "列の定義のよりどころ", example: "自治体標準オープンデータセット" }),
+    standard: z
+      .string()
+      .optional()
+      .openapi({
+        description: "列の定義のよりどころ",
+        example: "自治体標準オープンデータセット",
+      }),
   })
   .openapi("Column", {
     description:
       "列定義。Frictionless Table Schema の field descriptor（name/title/type/format/description/constraints）に titleEn・unit・codes・standard を足したもの。説明は出典（変換時の注記、デジタル庁「自治体標準オープンデータセット」、GTFS リファレンス、手書きの catalog/columns.json）があるものだけ入る",
   });
 const LinksSchema = z.object({
-  self: z.string().openapi({ description: "このデータセットの詳細（GET /datasets/{id}）の絶対 URL" }),
-  records: z.string().nullable().openapi({ description: "レコード（GET /datasets/{id}/records）の絶対 URL。served 以外は null" }),
+  self: z
+    .string()
+    .openapi({
+      description: "このデータセットの詳細（GET /datasets/{id}）の絶対 URL",
+    }),
+  records: z
+    .string()
+    .nullable()
+    .openapi({
+      description:
+        "レコード（GET /datasets/{id}/records）の絶対 URL。served 以外は null",
+    }),
 });
 const SummarySchema = z
   .object({
-    id: z.string().openapi({ description: "データセット ID（英小文字・数字・ハイフン）。一度公開したら変えない", example: "nenreibetsu-danjobetsu" }),
-    title: z.string().openapi({ description: "公開元のデータ名", example: "年齢別男女別人口" }),
-    category: z.string().openapi({ description: "分類（公開元の分類に準じる）", example: "人口・世帯" }),
-    publisher: z.string().openapi({ description: "公開元の部署", example: "DX推進本部" }),
+    id: z
+      .string()
+      .openapi({
+        description:
+          "データセット ID（英小文字・数字・ハイフン）。一度公開したら変えない",
+        example: "nenreibetsu-danjobetsu",
+      }),
+    title: z
+      .string()
+      .openapi({
+        description: "公開元のデータ名",
+        example: "年齢別男女別人口",
+      }),
+    category: z
+      .string()
+      .openapi({
+        description: "分類（公開元の分類に準じる）",
+        example: "人口・世帯",
+      }),
+    publisher: z
+      .string()
+      .openapi({ description: "公開元の部署", example: "DX推進本部" }),
     status: StatusSchema,
     license: LicenseSchema,
-    latestPeriod: z.string().nullable().openapi({ description: "データが表す最新の時点・期間（自由記述）", example: "2026年1〜8月（各月1日現在）" }),
-    updatedAt: z.string().nullable().openapi({ description: "公開元の最終更新日（YYYY-MM-DD）", example: "2026-08-12" }),
-    recordCount: z.number().int().nullable().openapi({ description: "配信しているレコード数。served 以外は null", example: 880 }),
+    latestPeriod: z
+      .string()
+      .nullable()
+      .openapi({
+        description: "データが表す最新の時点・期間（自由記述）",
+        example: "2026年1〜8月（各月1日現在）",
+      }),
+    updatedAt: z
+      .string()
+      .nullable()
+      .openapi({
+        description: "公開元の最終更新日（YYYY-MM-DD）",
+        example: "2026-08-12",
+      }),
+    recordCount: z
+      .number()
+      .int()
+      .nullable()
+      .openapi({
+        description: "配信しているレコード数。served 以外は null",
+        example: 880,
+      }),
+    retrievedAt: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          "このAPIが元データを取得した日（JST, YYYY-MM-DD）。served 以外は null",
+        example: "2026-10-24",
+      }),
+    attribution: AttributionSchema,
     links: LinksSchema,
   })
   .openapi("DatasetSummary", { description: "一覧の 1 件" });
 const DetailSchema = SummarySchema.extend({
   description: z.string().nullable().openapi({ description: "公開元の説明" }),
-  source: z.enum(["linkdata", "wagmap", "city-site", "gtfs-data-jp", "g-spatial"]).openapi({
-    description:
-      "取得元の種類。linkdata=LinkData / wagmap=松本デジタルまっぷ / city-site=市サイト / gtfs-data-jp=GTFSデータリポジトリ / g-spatial=G空間情報センター",
-  }),
+  source: z
+    .enum(["linkdata", "wagmap", "city-site", "gtfs-data-jp", "g-spatial"])
+    .openapi({
+      description:
+        "取得元の種類。linkdata=LinkData / wagmap=松本デジタルまっぷ / city-site=市サイト / gtfs-data-jp=GTFSデータリポジトリ / g-spatial=G空間情報センター",
+    }),
   sourcePageUrl: z.string().openapi({ description: "公開元のページ URL" }),
   files: z
     .array(
       z.object({
         url: z.string().openapi({ description: "元ファイルの URL" }),
         format: z.string().openapi({ description: "元ファイルの形式" }),
-        label: z.string().optional().openapi({ description: "ファイルの名前・説明" }),
+        label: z
+          .string()
+          .optional()
+          .openapi({ description: "ファイルの名前・説明" }),
       }),
     )
     .openapi({ description: "配信対象にしている元ファイル（最新年のもの）" }),
-  format: z.string().openapi({ description: "公開元の提供形式", example: "TSV / Excel / RDF（LinkData）" }),
-  notes: z.array(z.string()).openapi({ description: "注意事項（配信しない理由、データの癖など）" }),
-  columns: z.array(ColumnSchema).nullable().openapi({ description: "レコードの列定義（正）。served 以外は null" }),
+  format: z
+    .string()
+    .openapi({
+      description: "公開元の提供形式",
+      example: "TSV / Excel / RDF（LinkData）",
+    }),
+  notes: z
+    .array(z.string())
+    .openapi({ description: "注意事項（配信しない理由、データの癖など）" }),
+  columns: z
+    .array(ColumnSchema)
+    .nullable()
+    .openapi({ description: "レコードの列定義（正）。served 以外は null" }),
   sourceFiles: z
     .array(
       z.object({
-        url: z.string().openapi({ description: "実際に取得したファイルの URL" }),
-        lastModified: z.string().nullable().openapi({ description: "取得時の Last-Modified（無ければ null）" }),
+        url: z
+          .string()
+          .openapi({ description: "実際に取得したファイルの URL" }),
+        lastModified: z
+          .string()
+          .nullable()
+          .openapi({ description: "取得時の Last-Modified（無ければ null）" }),
       }),
     )
     .nullable()
-    .openapi({ description: "このAPIが取得した元ファイル。served 以外は null" }),
+    .openapi({
+      description: "このAPIが取得した元ファイル。served 以外は null",
+    }),
   attribution: AttributionSchema,
 }).openapi("Dataset", { description: "データセットの詳細" });
-const RecordSchema = z.record(z.string(), z.union([z.string(), z.number(), z.null()])).openapi("Record", {
-  description:
-    "1 行。キーは columns[].name、値は string / number / null（空欄）。データセットごとの列は components.schemas の `Record_<id>` か GET /datasets/{id} の columns を参照",
-});
+const RecordSchema = z
+  .record(z.string(), z.union([z.string(), z.number(), z.null()]))
+  .openapi("Record", {
+    description:
+      "1 行。キーは columns[].name、値は string / number / null（空欄）。データセットごとの列は components.schemas の `Record_<id>` か GET /datasets/{id} の columns を参照",
+  });
 
 // ---- 組み立て ----
-const base = (c: { env: Env; req: { url: string } }) => (c.env.PUBLIC_BASE_URL || new URL(c.req.url).origin).replace(/\/$/, "");
+const base = (c: { env: Env; req: { url: string } }) =>
+  (c.env.PUBLIC_BASE_URL || new URL(c.req.url).origin).replace(/\/$/, "");
 
 function attribution(d: Dataset) {
   const m = index[d.id];
   const text =
     `出典：${d.publisher === "松本市" ? "" : "松本市 "}${d.publisher}「${d.title}」（${d.sourcePageUrl}）` +
     `、${d.license.name}` +
-    (m ? `、${m.retrievedAt}取得。matsumoto-opendata-api で加工（${m.processing}）` : "");
+    (m
+      ? `、${m.retrievedAt}取得。matsumoto-opendata-api で加工（${m.processing}）`
+      : "");
   return {
     text,
     publisher: `松本市 ${d.publisher}`,
@@ -215,6 +462,19 @@ function attribution(d: Dataset) {
   };
 }
 
+/** SPDX License List にある識別子だけ spdx に入れる（catalog の license.id は SPDX 風の独自値も含む） */
+const SPDX = new Set([
+  "CC-BY-4.0",
+  "CC-BY-2.1-JP",
+  "CC0-1.0",
+  "CC-BY-SA-4.0",
+  "ODbL-1.0",
+]);
+const license = (d: Dataset) => ({
+  ...d.license,
+  spdx: SPDX.has(d.license.id) ? d.license.id : null,
+});
+
 function summary(d: Dataset, b: string) {
   const status = statusOf(d);
   return {
@@ -223,18 +483,29 @@ function summary(d: Dataset, b: string) {
     category: d.category,
     publisher: d.publisher,
     status,
-    license: d.license,
+    license: license(d),
     latestPeriod: d.latestPeriod,
     updatedAt: d.updatedAt,
     recordCount: index[d.id]?.total ?? null,
-    links: { self: `${b}/datasets/${d.id}`, records: status === "served" ? `${b}/datasets/${d.id}/records` : null },
+    retrievedAt: index[d.id]?.retrievedAt ?? null,
+    attribution: attribution(d),
+    links: {
+      self: `${b}/datasets/${d.id}`,
+      records: status === "served" ? `${b}/datasets/${d.id}/records` : null,
+    },
   };
 }
 
 function detail(d: Dataset, b: string) {
   const m = index[d.id];
   const { converter: _, ...rest } = d;
-  return { ...rest, ...summary(d, b), columns: m?.columns ?? null, sourceFiles: m?.sourceFiles ?? null, attribution: attribution(d) };
+  return {
+    ...rest,
+    ...summary(d, b),
+    columns: m?.columns ?? null,
+    sourceFiles: m?.sourceFiles ?? null,
+    attribution: attribution(d),
+  };
 }
 
 // OpenAPI の example は実データから作る（ベース URL は wrangler dev の既定）
@@ -247,15 +518,29 @@ const exRecords = [
 ];
 
 /** OpenAPI の例に使う problem（ベース URL は EX_BASE） */
-const exProblem = (path: string, code: ErrorCode, detail: string, extra?: Parameters<typeof problem>[4]) =>
-  problem(EX_BASE, `${EX_BASE}${path}`, code, detail, extra);
+const exProblem = (
+  path: string,
+  code: ErrorCode,
+  detail: string,
+  extra?: Parameters<typeof problem>[4],
+) => problem(EX_BASE, `${EX_BASE}${path}`, code, detail, extra);
 
 type Ctx = { req: { url: string }; env: Env };
 // problem+json は c.json（application/json）を使わず Response を直接返す。ルートの型付き応答に合わせるため never にする（形はテストで OpenAPI と照合）
-const fail = (c: Ctx, code: ErrorCode, detail: string, extra?: Parameters<typeof problem>[4]): never =>
+const fail = (
+  c: Ctx,
+  code: ErrorCode,
+  detail: string,
+  extra?: Parameters<typeof problem>[4],
+): never =>
   problemResponse(problem(base(c), c.req.url, code, detail, extra)) as never;
 const invalid = (c: Ctx, issues: Issue[], example?: string) =>
-  fail(c, "invalid_parameter", issues.map((i) => `${i.parameter}: ${i.detail}`).join("; "), { errors: issues, example });
+  fail(
+    c,
+    "invalid_parameter",
+    issues.map((i) => `${i.parameter}: ${i.detail}`).join("; "),
+    { errors: issues, example },
+  );
 const unknownIssues = (unknown: string[], allowed: string[]): Issue[] =>
   unknown.map((k) => ({
     parameter: k,
@@ -273,11 +558,20 @@ function zodIssues(issues: z.core.$ZodIssue[], url: string): Issue[] {
     const v = got === null ? "" : `（値: ${got}）`;
     switch (i.code) {
       case "too_big":
-        return { parameter: name, detail: `${i.maximum} 以下にしてください${v}` };
+        return {
+          parameter: name,
+          detail: `${i.maximum} 以下にしてください${v}`,
+        };
       case "too_small":
-        return { parameter: name, detail: `${i.minimum} 以上にしてください${v}` };
+        return {
+          parameter: name,
+          detail: `${i.minimum} 以上にしてください${v}`,
+        };
       case "invalid_type":
-        return { parameter: name, detail: `${i.expected === "int" ? "整数" : i.expected === "number" ? "数値" : i.expected} を指定してください${v}` };
+        return {
+          parameter: name,
+          detail: `${i.expected === "int" ? "整数" : i.expected === "number" ? "数値" : i.expected} を指定してください${v}`,
+        };
       case "invalid_value": {
         const values = i.values.map(String);
         return {
@@ -307,27 +601,57 @@ const app = new OpenAPIHono<{ Bindings: Env }>({
     if (!r.success) {
       // 値の誤りと一緒に、未知のパラメータもまとめて返す
       const a = ALLOWED[c.req.routePath];
-      const unknown = a ? unknownIssues(unknownParams(c.req.url, a[0], a[1]), [...a[0], ...a[1]]) : [];
+      const unknown = a
+        ? unknownIssues(unknownParams(c.req.url, a[0], a[1]), [
+            ...a[0],
+            ...a[1],
+          ])
+        : [];
       return invalid(c, [...zodIssues(r.error.issues, c.req.url), ...unknown]);
     }
   },
 });
-app.use("*", cors());
-const PATHS = ["/", "/datasets", "/datasets/{id}", "/datasets/{id}/records", "/errors", "/openapi.json"];
+app.use("*", cors({ origin: "*", exposeHeaders: ["ETag"] }));
+// 成功応答に ETag（If-None-Match なら 304）と Cache-Control。データはデプロイでしか変わらないので短めに共有キャッシュさせる
+app.use("*", etag());
+app.use("*", async (c, next) => {
+  await next();
+  if (c.res.status === 200 || c.res.status === 304)
+    c.header("Cache-Control", "public, max-age=300");
+  else c.header("Cache-Control", "no-store");
+});
+const PATHS = [
+  "/",
+  "/datasets",
+  "/datasets/{id}",
+  "/datasets/{id}/records",
+  "/errors",
+  "/llms.txt",
+  "/openapi.json",
+];
 app.notFound((c) => {
   const path = new URL(c.req.url).pathname;
-  return fail(c, "not_found", `${path} はありません。使えるパスは validValues です。まず GET /datasets でデータセットを探してください`, {
-    didYouMean: suggest(
-      path,
-      PATHS.filter((p) => !p.includes("{")),
-    ),
-    validValues: PATHS,
-    example: `${base(c)}/datasets`,
-  });
+  return fail(
+    c,
+    "not_found",
+    `${path} はありません。使えるパスは validValues です。まず GET /datasets でデータセットを探してください`,
+    {
+      didYouMean: suggest(
+        path,
+        PATHS.filter((p) => !p.includes("{")),
+      ),
+      validValues: PATHS,
+      example: `${base(c)}/datasets`,
+    },
+  );
 });
 app.onError((e, c) => {
   console.error(e);
-  return fail(c, "internal_error", "サーバー内部のエラーです。時間をおいて再試行してください");
+  return fail(
+    c,
+    "internal_error",
+    "サーバー内部のエラーです。時間をおいて再試行してください",
+  );
 });
 
 async function loadRecords(c: Ctx, id: string) {
@@ -349,13 +673,20 @@ const noDataset = (c: Ctx, id: string) => {
     `データセット「${id}」はありません。${near.length ? "didYouMean の ID か、" : ""}GET /datasets?q=キーワード で ID を探してください`,
     {
       didYouMean: near,
-      example: near.length ? `${base(c)}/datasets/${near[0]}` : `${base(c)}/datasets?q=${encodeURIComponent(q)}`,
+      example: near.length
+        ? `${base(c)}/datasets/${near[0]}`
+        : `${base(c)}/datasets?q=${encodeURIComponent(q)}`,
     },
   );
 };
 
 const json = (schema: z.ZodType, description: string, example?: unknown) => ({
-  content: { "application/json": { schema, ...(example === undefined ? {} : { example }) } },
+  content: {
+    "application/json": {
+      schema,
+      ...(example === undefined ? {} : { example }),
+    },
+  },
   description,
 });
 const pjson = (description: string, example: Problem) => ({
@@ -365,11 +696,28 @@ const pjson = (description: string, example: Problem) => ({
 const errors = {
   400: pjson(
     "invalid_parameter: クエリパラメータが付いている（この操作はクエリを取らない）",
-    exProblem("/?foo=1", "invalid_parameter", "foo: この操作はクエリパラメータを取りません", {
-      errors: [{ parameter: "foo", detail: "この操作はクエリパラメータを取りません" }],
-    }),
+    exProblem(
+      "/?foo=1",
+      "invalid_parameter",
+      "foo: この操作はクエリパラメータを取りません",
+      {
+        errors: [
+          {
+            parameter: "foo",
+            detail: "この操作はクエリパラメータを取りません",
+          },
+        ],
+      },
+    ),
   ),
-  500: pjson("internal_error: サーバー側の不具合", exProblem("/datasets", "internal_error", "サーバー内部のエラーです。時間をおいて再試行してください")),
+  500: pjson(
+    "internal_error: サーバー側の不具合",
+    exProblem(
+      "/datasets",
+      "internal_error",
+      "サーバー内部のエラーです。時間をおいて再試行してください",
+    ),
+  ),
 };
 const IdParam = z.object({
   id: z.string().openapi({
@@ -384,13 +732,20 @@ for (const [id, m] of Object.entries(index)) {
   const shape = Object.fromEntries(
     m.columns.map((col) => {
       const t =
-        col.type === "integer" || col.type === "year" ? z.number().int().nullable() : isNumeric(col.type) ? z.number().nullable() : z.string().nullable();
+        col.type === "integer" || col.type === "year"
+          ? z.number().int().nullable()
+          : isNumeric(col.type)
+            ? z.number().nullable()
+            : z.string().nullable();
       const desc = [
         col.title,
         col.titleEn,
         col.description,
         col.unit && `単位: ${col.unit}`,
-        col.type !== "string" && col.type !== "number" && col.type !== "integer" && `型: ${col.type}`,
+        col.type !== "string" &&
+          col.type !== "number" &&
+          col.type !== "integer" &&
+          `型: ${col.type}`,
         col.codes &&
           `コード: ${Object.entries(col.codes)
             .map(([k, v]) => `${k}=${v}`)
@@ -417,16 +772,34 @@ export const routes = {
     operationId: "getRoot",
     tags: ["meta"],
     summary: "API の入口",
-    description: "API の名前・説明と、データセット一覧・OpenAPI への絶対 URL を返す",
+    description:
+      "API の名前・説明・使い方の手順と、データセット一覧・OpenAPI・エラー一覧・llms.txt への絶対 URL を返す",
     responses: {
       200: json(
         z.object({
           data: z.object({
             name: z.string().openapi({ description: "API の名前" }),
             description: z.string().openapi({ description: "API の説明" }),
+            usage: z
+              .array(z.string())
+              .openapi({ description: "使い方の手順（上から順に）" }),
             links: z.object({
-              datasets: z.string().openapi({ description: "GET /datasets の絶対 URL" }),
-              openapi: z.string().openapi({ description: "GET /openapi.json の絶対 URL" }),
+              datasets: z
+                .string()
+                .openapi({ description: "GET /datasets の絶対 URL" }),
+              openapi: z
+                .string()
+                .openapi({ description: "GET /openapi.json の絶対 URL" }),
+              errors: z
+                .string()
+                .openapi({
+                  description: "GET /errors（エラーの種類）の絶対 URL",
+                }),
+              llms: z
+                .string()
+                .openapi({
+                  description: "GET /llms.txt（LLM 向けの短い案内）の絶対 URL",
+                }),
             }),
           }),
         }),
@@ -442,14 +815,17 @@ export const routes = {
     operationId: "listErrors",
     tags: ["meta"],
     summary: "エラーの種類の一覧",
-    description: "失敗時の problem+json の type（`<ベースURL>/errors#<code>`）が指す先。code ごとの HTTP ステータス・title・次にすべきことを返す",
+    description:
+      "失敗時の problem+json の type（`<ベースURL>/errors#<code>`）が指す先。code ごとの HTTP ステータス・title・次にすべきことを返す",
     responses: {
       200: json(
         z.object({
           data: z.array(
             z.object({
               code: z.string().openapi({ description: "Problem の code" }),
-              type: z.string().openapi({ description: "Problem の type（この URI）" }),
+              type: z
+                .string()
+                .openapi({ description: "Problem の type（この URI）" }),
               status: z.number().int(),
               title: z.string(),
               action: z.string().openapi({ description: "次にすべきこと" }),
@@ -477,10 +853,28 @@ export const routes = {
             "キーワード。ID・タイトル・説明・分類・公開元・形式・列名・列の説明の部分一致。空白区切りは AND。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
           example: "人口",
         }),
-        status: StatusSchema.optional().openapi({ description: "status で絞り込む（配信中だけなら served）。省略時は全件" }),
-        category: z.string().optional().openapi({ description: "分類の完全一致（data[].category の値。q と同じく正規化して比べる）", example: "人口・世帯" }),
-        format: z.string().optional().openapi({ description: "公開元の提供形式の部分一致（例 CSV、PDF、GTFS）", example: "CSV" }),
-        source: DetailSchema.shape.source.optional().openapi({ description: "取得元の種類で絞り込む" }),
+        status: StatusSchema.optional().openapi({
+          description:
+            "status で絞り込む（配信中だけなら served）。省略時は全件",
+        }),
+        category: z
+          .string()
+          .optional()
+          .openapi({
+            description:
+              "分類の完全一致（data[].category の値。q と同じく正規化して比べる）",
+            example: "人口・世帯",
+          }),
+        format: z
+          .string()
+          .optional()
+          .openapi({
+            description: "公開元の提供形式の部分一致（例 CSV、PDF、GTFS）",
+            example: "CSV",
+          }),
+        source: DetailSchema.shape.source
+          .optional()
+          .openapi({ description: "取得元の種類で絞り込む" }),
       }),
     },
     responses: {
@@ -488,27 +882,43 @@ export const routes = {
         z.object({
           data: z.array(SummarySchema),
           meta: z.object({
-            total: z.number().int().openapi({ description: "data の件数（絞り込み後）" }),
+            total: z
+              .number()
+              .int()
+              .openapi({ description: "data の件数（絞り込み後）" }),
             counts: z
-              .object({ served: z.number().int(), pending: z.number().int(), out_of_scope: z.number().int() })
+              .object({
+                served: z.number().int(),
+                pending: z.number().int(),
+                out_of_scope: z.number().int(),
+              })
               .openapi({ description: "絞り込み前の status 別件数" }),
           }),
         }),
         "一覧",
-        exDataset && { data: [summary(exDataset, EX_BASE)], meta: { total: 1, counts: countStatus() } },
+        exDataset && {
+          data: [summary(exDataset, EX_BASE)],
+          meta: { total: 1, counts: countStatus() },
+        },
       ),
       400: pjson(
         "invalid_parameter: status / source の値が不正、または未知のパラメータ",
-        exProblem("/datasets?status=serve", "invalid_parameter", "status: 次のどれかを指定してください: served, pending, out_of_scope（値: serve）", {
-          errors: [
-            {
-              parameter: "status",
-              detail: "次のどれかを指定してください: served, pending, out_of_scope（値: serve）",
-              didYouMean: ["served"],
-              validValues: ["served", "pending", "out_of_scope"],
-            },
-          ],
-        }),
+        exProblem(
+          "/datasets?status=serve",
+          "invalid_parameter",
+          "status: 次のどれかを指定してください: served, pending, out_of_scope（値: serve）",
+          {
+            errors: [
+              {
+                parameter: "status",
+                detail:
+                  "次のどれかを指定してください: served, pending, out_of_scope（値: serve）",
+                didYouMean: ["served"],
+                validValues: ["served", "pending", "out_of_scope"],
+              },
+            ],
+          },
+        ),
       ),
       500: errors[500],
     },
@@ -519,10 +929,15 @@ export const routes = {
     operationId: "getDataset",
     tags: ["datasets"],
     summary: "データセットの詳細（列定義・出典・ライセンス）",
-    description: "説明、元ファイル、列定義（columns）、出典表記（attribution）、ライセンスを返す。レコードの列の意味・型・単位はここの columns が正",
+    description:
+      "説明、元ファイル、列定義（columns）、出典表記（attribution）、ライセンスを返す。レコードの列の意味・型・単位はここの columns が正",
     request: { params: IdParam },
     responses: {
-      200: json(z.object({ data: DetailSchema }), "詳細", exDataset && { data: detail(exDataset, EX_BASE) }),
+      200: json(
+        z.object({ data: DetailSchema }),
+        "詳細",
+        exDataset && { data: detail(exDataset, EX_BASE) },
+      ),
       404: pjson(
         "not_found: その ID のデータセットが無い（近い ID を didYouMean に返す）",
         exProblem(
@@ -553,9 +968,19 @@ export const routes = {
     request: {
       params: IdParam,
       query: z.object({
-        limit: z.coerce.number().int().min(1).max(1000).default(50).openapi({ description: "1 ページの件数。1〜1000（既定 50）", example: 50 }),
+        limit: z.coerce
+          .number()
+          .int()
+          .min(1)
+          .max(1000)
+          .default(50)
+          .openapi({
+            description: "1 ページの件数。1〜1000（既定 50）",
+            example: 50,
+          }),
         offset: z.coerce.number().int().min(0).optional().openapi({
-          description: "先頭から何件飛ばすか。0 以上（既定 0）。cursor と同時には使えない。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）",
+          description:
+            "先頭から何件飛ばすか。0 以上（既定 0）。cursor と同時には使えない。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）",
           example: 0,
         }),
         cursor: z.string().optional().openapi({
@@ -568,7 +993,8 @@ export const routes = {
           example: "年齢,総数,基準年月",
         }),
         q: z.string().optional().openapi({
-          description: "キーワード。どれかの列の値に部分一致する行（空白区切りは AND）。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
+          description:
+            "キーワード。どれかの列の値に部分一致する行（空白区切りは AND）。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
           example: "0歳",
         }),
         filter: z
@@ -594,7 +1020,8 @@ export const routes = {
           .optional()
           .openapi({
             param: { style: "deepObject", explode: true },
-            description: "数値・日付・時刻の列の上限（以下）。`max[列名]=値`（形は min と同じ）。値が null の行は対象外。type が string の列に使うと 400",
+            description:
+              "数値・日付・時刻の列の上限（以下）。`max[列名]=値`（形は min と同じ）。値が null の行は対象外。type が string の列に使うと 400",
             example: { 総数: "2000" },
           }),
       }),
@@ -605,33 +1032,86 @@ export const routes = {
           data: z.array(RecordSchema),
           meta: z.object({
             datasetId: z.string().openapi({ description: "データセット ID" }),
-            total: z.number().int().openapi({ description: "絞り込み後のレコード数" }),
+            total: z
+              .number()
+              .int()
+              .openapi({ description: "絞り込み後のレコード数" }),
             limit: z.number().int().openapi({ description: "適用した limit" }),
-            offset: z.number().int().openapi({ description: "このページの先頭の位置（cursor を使ったときも入る）" }),
+            offset: z
+              .number()
+              .int()
+              .openapi({
+                description:
+                  "このページの先頭の位置（cursor を使ったときも入る）",
+              }),
             hasMore: z.boolean().openapi({ description: "続きがあるか" }),
-            nextOffset: z.number().int().nullable().openapi({ description: "次ページの offset。最後のページなら null" }),
-            nextCursor: z.string().nullable().openapi({ description: "次ページの cursor。最後のページなら null" }),
-            columns: z.array(ColumnSchema).openapi({ description: "列定義（GET /datasets/{id} の columns と同じ。fields を指定したときは選んだ列だけ）" }),
+            nextOffset: z
+              .number()
+              .int()
+              .nullable()
+              .openapi({
+                description: "次ページの offset。最後のページなら null",
+              }),
+            nextCursor: z
+              .string()
+              .nullable()
+              .openapi({
+                description: "次ページの cursor。最後のページなら null",
+              }),
+            columns: z
+              .array(ColumnSchema)
+              .openapi({
+                description:
+                  "列定義（GET /datasets/{id} の columns と同じ。fields を指定したときは選んだ列だけ）",
+              }),
             hints: z
               .array(
                 z.object({
-                  name: z.string().openapi({ description: "列名（filter[列名] などに使う）" }),
+                  name: z
+                    .string()
+                    .openapi({
+                      description: "列名（filter[列名] などに使う）",
+                    }),
                   type: ColumnTypeSchema,
-                  examples: z.array(z.union([z.string(), z.number()])).openapi({ description: "この列の値の例（絞り込み後の先頭 500 件から最大 3 つ）" }),
-                  min: z.union([z.number(), z.string()]).optional().openapi({ description: "数値・日付・時刻の列の最小値（絞り込み後、null を除く）" }),
-                  max: z.union([z.number(), z.string()]).optional().openapi({ description: "数値・日付・時刻の列の最大値（絞り込み後、null を除く）" }),
+                  examples: z
+                    .array(z.union([z.string(), z.number()]))
+                    .openapi({
+                      description:
+                        "この列の値の例（絞り込み後の先頭 500 件から最大 3 つ）",
+                    }),
+                  min: z
+                    .union([z.number(), z.string()])
+                    .optional()
+                    .openapi({
+                      description:
+                        "数値・日付・時刻の列の最小値（絞り込み後、null を除く）",
+                    }),
+                  max: z
+                    .union([z.number(), z.string()])
+                    .optional()
+                    .openapi({
+                      description:
+                        "数値・日付・時刻の列の最大値（絞り込み後、null を除く）",
+                    }),
                 }),
               )
               .optional()
               .openapi({
-                description: "絞り込みのヒント。結果が複数ページになる最初のページだけに入る。filter[列名] / min[列名] / max[列名] / q / fields で絞れる",
+                description:
+                  "絞り込みのヒント。結果が複数ページになる最初のページだけに入る。filter[列名] / min[列名] / max[列名] / q / fields で絞れる",
               }),
             license: LicenseSchema,
             attribution: AttributionSchema,
           }),
           links: z.object({
             self: z.string().openapi({ description: "このページの絶対 URL" }),
-            next: z.string().nullable().openapi({ description: "次のページの絶対 URL（同じ条件と cursor 付き）。最後のページなら null" }),
+            next: z
+              .string()
+              .nullable()
+              .openapi({
+                description:
+                  "次のページの絶対 URL（同じ条件と cursor 付き）。最後のページなら null",
+              }),
           }),
         }),
         "レコード",
@@ -650,7 +1130,10 @@ export const routes = {
               license: exDataset.license,
               attribution: attribution(exDataset),
             },
-            links: { self: `${EX_BASE}/datasets/${EX_ID}/records?limit=2`, next: `${EX_BASE}/datasets/${EX_ID}/records?limit=2&cursor=${encodeCursor(2, "")}` },
+            links: {
+              self: `${EX_BASE}/datasets/${EX_ID}/records?limit=2`,
+              next: `${EX_BASE}/datasets/${EX_ID}/records?limit=2&cursor=${encodeCursor(2, "")}`,
+            },
           },
       ),
       400: pjson(
@@ -663,7 +1146,8 @@ export const routes = {
             errors: [
               {
                 parameter: "filter[年令]",
-                detail: "列「年令」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
+                detail:
+                  "列「年令」はありません。列名は validValues（GET /datasets/{id} の columns[].name）から選んでください",
                 didYouMean: ["年齢"],
                 validValues: ["年齢", "総数", "男", "女", "基準年月"],
               },
@@ -691,9 +1175,18 @@ export const routes = {
 // 一覧の q の検索対象（起動時に 1 回だけ作る）
 const haystacks = catalog.map((d) =>
   norm(
-    [d.id, d.title, d.description ?? "", d.category, d.publisher, d.format, ...(index[d.id]?.columns ?? []).flatMap((c) => [c.name, c.description ?? ""])].join(
-      "\u0000",
-    ),
+    [
+      d.id,
+      d.title,
+      d.description ?? "",
+      d.category,
+      d.publisher,
+      d.format,
+      ...(index[d.id]?.columns ?? []).flatMap((c) => [
+        c.name,
+        c.description ?? "",
+      ]),
+    ].join("\u0000"),
   ),
 );
 
@@ -707,11 +1200,27 @@ function countStatus() {
 const noParams = (c: Ctx) => {
   const unknown = unknownParams(c.req.url, []);
   return unknown.length
-    ? fail(c, "invalid_parameter", `${unknown.join(", ")}: この操作はクエリパラメータを取りません`, {
-        errors: unknown.map((k) => ({ parameter: k, detail: "この操作はクエリパラメータを取りません" })),
-      })
+    ? fail(
+        c,
+        "invalid_parameter",
+        `${unknown.join(", ")}: この操作はクエリパラメータを取りません`,
+        {
+          errors: unknown.map((k) => ({
+            parameter: k,
+            detail: "この操作はクエリパラメータを取りません",
+          })),
+        },
+      )
     : null;
 };
+
+const usage = (b: string) => [
+  `1. GET ${b}/datasets?q=キーワード&status=served でデータセットを探す（id と status を見る）`,
+  `2. GET ${b}/datasets/{id} で列定義（columns: 型・説明・単位・コード表）・ライセンス・出典を確かめる`,
+  `3. GET ${b}/datasets/{id}/records?filter[列名]=値&min[列名]=値&fields=列,列 でレコードを取る。続きは meta.hasMore が true の間 links.next をたどる`,
+  "4. 使うときは meta.attribution.text（出典表記）を表示する（CC BY 4.0）",
+  `5. 失敗時は application/problem+json。code・errors[].didYouMean・example を見て直す（一覧は ${b}/errors）`,
+];
 
 app.openapi(routes.root, (c) => {
   const bad = noParams(c);
@@ -721,8 +1230,15 @@ app.openapi(routes.root, (c) => {
     {
       data: {
         name: "松本市オープンデータ API（非公式）",
-        description: "松本市が公開するオープンデータの一覧と、オープンデータとして公開されたデータのレコードを JSON で返す",
-        links: { datasets: `${b}/datasets`, openapi: `${b}/openapi.json` },
+        description:
+          "松本市が公開するオープンデータの一覧と、オープンデータとして公開されたデータのレコードを JSON で返す",
+        usage: usage(b),
+        links: {
+          datasets: `${b}/datasets`,
+          openapi: `${b}/openapi.json`,
+          errors: `${b}/errors`,
+          llms: `${b}/llms.txt`,
+        },
       },
     },
     200,
@@ -734,7 +1250,15 @@ app.openapi(routes.listErrors, (c) => {
   if (bad) return bad;
   const b = base(c);
   return c.json(
-    { data: Object.entries(ERROR_CODES).map(([code, e]) => ({ code, type: `${b}/errors#${code}`, status: e.status, title: e.title, action: e.action })) },
+    {
+      data: Object.entries(ERROR_CODES).map(([code, e]) => ({
+        code,
+        type: `${b}/errors#${code}`,
+        status: e.status,
+        title: e.title,
+        action: e.action,
+      })),
+    },
     200,
   );
 });
@@ -742,7 +1266,12 @@ app.openapi(routes.listErrors, (c) => {
 app.openapi(routes.listDatasets, (c) => {
   const [names] = ALLOWED["/datasets"];
   const unknown = unknownParams(c.req.url, names);
-  if (unknown.length) return invalid(c, unknownIssues(unknown, names), `${base(c)}/datasets?q=人口&status=served`);
+  if (unknown.length)
+    return invalid(
+      c,
+      unknownIssues(unknown, names),
+      `${base(c)}/datasets?q=人口&status=served`,
+    );
   const { q, status, category, format, source } = c.req.valid("query");
   const ts = terms(q);
   const b = base(c);
@@ -755,7 +1284,10 @@ app.openapi(routes.listDatasets, (c) => {
       (!source || catalog[i].source === source) &&
       matchesAll(haystacks[i], ts),
   );
-  return c.json({ data, meta: { total: data.length, counts: countStatus() } }, 200);
+  return c.json(
+    { data, meta: { total: data.length, counts: countStatus() } },
+    200,
+  );
 });
 
 app.openapi(routes.getDataset, (c) => {
@@ -773,10 +1305,17 @@ app.openapi(routes.listRecords, async (c) => {
   if (!d) return noDataset(c, id);
   const m = index[d.id];
   if (!m) {
-    const why = d.license.openData ? "オープンデータだがまだ整備していない" : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
-    return fail(c, "records_not_available", `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`, {
-      example: `${base(c)}/datasets/${d.id}`,
-    });
+    const why = d.license.openData
+      ? "オープンデータだがまだ整備していない"
+      : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
+    return fail(
+      c,
+      "records_not_available",
+      `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`,
+      {
+        example: `${base(c)}/datasets/${d.id}`,
+      },
+    );
   }
   const [names, bracketed] = ALLOWED["/datasets/:id/records"];
   const unknown = unknownParams(c.req.url, names, bracketed);
@@ -786,23 +1325,35 @@ app.openapi(routes.listRecords, async (c) => {
     // 列名をそのままパラメータにした（?年齢=0歳）ときは filter[列名] を案内する
     for (const i of issues) {
       const col = m.columns.find((x) => norm(x.name) === norm(i.parameter));
-      if (col) i.detail = `列で絞り込むときは filter[${col.name}]=値 の形にしてください`;
+      if (col)
+        i.detail = `列で絞り込むときは filter[${col.name}]=値 の形にしてください`;
     }
     return invalid(c, issues, recEx);
   }
   const { limit, offset: rawOffset, cursor, q } = c.req.valid("query");
   if (cursor !== undefined && rawOffset !== undefined)
-    return invalid(c, [{ parameter: "offset", detail: "offset と cursor は同時に使えません。続きを取るなら cursor（links.next）だけを使ってください" }]);
+    return invalid(c, [
+      {
+        parameter: "offset",
+        detail:
+          "offset と cursor は同時に使えません。続きを取るなら cursor（links.next）だけを使ってください",
+      },
+    ]);
   const filter = parseRecordFilter(c.req.url, q, m.columns);
   if (isFail(filter)) {
     // 正しい例: 候補の列（無ければ先頭の列）と、その列の実際の値
-    const name = filter.issues.flatMap((i) => i.didYouMean ?? [])[0] ?? m.columns[0].name;
+    const name =
+      filter.issues.flatMap((i) => i.didYouMean ?? [])[0] ?? m.columns[0].name;
     const rows = await loadRecords(c, d.id);
-    const v = rows.find((r) => r[name] !== null && r[name] !== undefined)?.[name];
+    const v = rows.find((r) => r[name] !== null && r[name] !== undefined)?.[
+      name
+    ];
     return invalid(
       c,
       filter.issues,
-      v === undefined ? recEx : `${base(c)}/datasets/${d.id}/records?${new URLSearchParams({ [`filter[${name}]`]: String(v) })}`,
+      v === undefined
+        ? recEx
+        : `${base(c)}/datasets/${d.id}/records?${new URLSearchParams({ [`filter[${name}]`]: String(v) })}`,
     );
   }
   const fields = parseFields(c.req.url, m.columns);
@@ -818,7 +1369,8 @@ app.openapi(routes.listRecords, async (c) => {
       )}`,
     );
   const key = conditionKey(c.req.url);
-  const offset = cursor === undefined ? (rawOffset ?? 0) : decodeCursor(cursor, key);
+  const offset =
+    cursor === undefined ? (rawOffset ?? 0) : decodeCursor(cursor, key);
   if (isFail(offset)) return invalid(c, offset.issues);
   const records = applyRecordFilter(await loadRecords(c, d.id), filter);
   const next = offset + limit < records.length ? offset + limit : null;
@@ -842,14 +1394,61 @@ app.openapi(routes.listRecords, async (c) => {
         nextOffset: next,
         nextCursor,
         columns: cols,
-        ...(next !== null && offset === 0 ? { hints: refineHints(records, m.columns) } : {}),
-        license: d.license,
+        ...(next !== null && offset === 0
+          ? { hints: refineHints(records, m.columns) }
+          : {}),
+        license: license(d),
         attribution: attribution(d),
       },
-      links: { self: `${base(c)}${self.pathname}${self.search}`, next: nextCursor ? nextUrl.toString() : null },
+      links: {
+        self: `${base(c)}${self.pathname}${self.search}`,
+        next: nextCursor ? nextUrl.toString() : null,
+      },
     },
     200,
   );
+});
+
+// LLM 向けの短い案内（https://llmstxt.org/ の形）。詳しい仕様は OpenAPI
+app.get("/llms.txt", (c) => {
+  const b = base(c);
+  const bad = noParams(c);
+  if (bad) return bad;
+  return c.text(
+    `# 松本市オープンデータ API（非公式）
+
+> 松本市が公開するオープンデータ ${catalog.length} 件の一覧と、オープンデータとして公開された ${countStatus().served} 件のレコードを JSON で返す読み取り専用の API。認証不要。松本市の公式サービスではない。
+
+${usage(b).join("\n")}
+
+## 仕様
+- [OpenAPI 3.1](${b}/openapi.json): 全操作・パラメータ・応答・エラーの定義。データセットごとのレコードの形は components.schemas の Record_<id>
+- [データセット一覧](${b}/datasets): id・status・ライセンス・出典
+- [エラーの種類](${b}/errors): problem+json の code の一覧
+
+## 注意
+- レコードは公開元のデータを変換したもの。出典表記（meta.attribution.text）を表示し、加工内容は attribution.changes にある
+- 列の説明は出典のあるものだけ（推測で埋めていない）。空なら公開元のページ（sourcePageUrl）を確かめる
+`,
+    200,
+    { "Content-Type": "text/plain; charset=UTF-8" },
+  );
+});
+app.openAPIRegistry.registerPath({
+  method: "get",
+  path: "/llms.txt",
+  operationId: "getLlmsTxt",
+  tags: ["meta"],
+  summary: "LLM 向けの短い案内（llms.txt）",
+  description:
+    "API の概要・使い方の手順・主要なリンクを Markdown のテキストで返す。詳しい仕様は /openapi.json",
+  responses: {
+    200: {
+      description: "Markdown のテキスト",
+      content: { "text/plain": { schema: z.string() } },
+    },
+    400: errors[400],
+  },
 });
 
 // /openapi.json 自体も paths に載せる（doc31 は自分を登録しないため）
@@ -859,8 +1458,14 @@ app.openAPIRegistry.registerPath({
   operationId: "getOpenApi",
   tags: ["meta"],
   summary: "この API の OpenAPI 3.1 定義",
-  description: "ルート定義から生成。データセットごとのレコードの形は components.schemas の `Record_<id>`",
-  responses: { 200: json(z.looseObject({ openapi: z.string().openapi({ example: "3.1.0" }) }), "OpenAPI 3.1 ドキュメント") },
+  description:
+    "ルート定義から生成。データセットごとのレコードの形は components.schemas の `Record_<id>`",
+  responses: {
+    200: json(
+      z.looseObject({ openapi: z.string().openapi({ example: "3.1.0" }) }),
+      "OpenAPI 3.1 ドキュメント",
+    ),
+  },
 });
 
 const categories = [...new Set(catalog.map((d) => d.category))];
@@ -893,7 +1498,13 @@ app.doc31("/openapi.json", (c) => ({
       url: "https://creativecommons.org/licenses/by/4.0/deed.ja",
     },
   },
-  servers: [{ url: base(c), description: "この API（環境変数 PUBLIC_BASE_URL、未設定ならリクエストのオリジン）" }],
+  servers: [
+    {
+      url: base(c),
+      description:
+        "この API（環境変数 PUBLIC_BASE_URL、未設定ならリクエストのオリジン）",
+    },
+  ],
   security: [], // 認証は不要
   tags: [
     { name: "meta", description: "入口と仕様" },
