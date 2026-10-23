@@ -26,7 +26,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | コマンド | 内容 |
 |---|---|
 | `npm run catalog` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す |
-| `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る |
+| `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換に poppler-utils の `pdftotext` を使う） |
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
 | `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |

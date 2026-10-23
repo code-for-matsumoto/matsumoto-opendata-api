@@ -195,6 +195,37 @@
   ],
   "total": 101
  },
+ "chiku-chokai-ichiran": {
+  "datasetId": "chiku-chokai-ichiran",
+  "retrievedAt": "2026-10-24",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/uploaded/attachment/70201.pdf",
+    "lastModified": "2023-03-31T15:01:13.000Z"
+   }
+  ],
+  "processing": "PDFの表をテキスト化（pdftotext -layout）して1町会1行に変換。地区ごとの「計 N 町会」と末尾の「全 N 地区 N 町会」で件数を照合。末尾の町会合併の注記は含めない",
+  "columns": [
+   {
+    "name": "地区",
+    "type": "string"
+   },
+   {
+    "name": "番号",
+    "type": "number",
+    "description": "一覧の通し番号"
+   },
+   {
+    "name": "町会名",
+    "type": "string"
+   },
+   {
+    "name": "ふりがな",
+    "type": "string"
+   }
+  ],
+  "total": 485
+ },
  "chikubetsu-nenreibetsu": {
   "datasetId": "chikubetsu-nenreibetsu",
   "retrievedAt": "2026-10-23",
@@ -1610,6 +1641,39 @@
    }
   ],
   "total": 502
+ },
+ "gomi-shushu-nittei": {
+  "datasetId": "gomi-shushu-nittei",
+  "retrievedAt": "2026-10-24",
+  "sourceFiles": [
+   {
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html",
+    "lastModified": "2026-10-23T16:03:13.000Z"
+   }
+  ],
+  "processing": "ページ内の「地区名・町会名」の表を日程表の区分（（Ａ）（Ｂ）など）ごとに1行にし、地区別の日程表PDFへのリンクを付けた。町会名は元の表記のまま。収集日（日付×品目）はPDFのカレンダーにしかなく、抽出していない",
+  "columns": [
+   {
+    "name": "地区",
+    "type": "string"
+   },
+   {
+    "name": "日程表の区分",
+    "type": "string",
+    "description": "日程表が地区内で分かれる場合は「中央A」「波田1班」など。分かれない地区は地区名"
+   },
+   {
+    "name": "町会名",
+    "type": "string",
+    "description": "この区分の町会（元の表記のまま「・」または「、」区切り。ただし「千手・駒越」のように「・」を含む町会名もある）"
+   },
+   {
+    "name": "日程表PDF",
+    "type": "string",
+    "description": "その町会の収集日程表（PDF）のURL"
+   }
+  ],
+  "total": 41
  },
  "gtfs-guruttomatsumotobus1-agency": {
   "datasetId": "gtfs-guruttomatsumotobus1-agency",
@@ -4532,7 +4596,7 @@
     "lastModified": "2026-10-23T16:03:54.000Z"
    }
   ],
-  "processing": "ページ内のHTMLの表（21表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加。「＜外部リンク＞」の表示とセル内改行は除去、空欄はnull",
+  "processing": "ページ内のHTMLの表（21表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加。「＜外部リンク＞」の表示とセル内改行・ゼロ幅空白は除去、空欄はnull",
   "columns": [
    {
     "name": "分類",
