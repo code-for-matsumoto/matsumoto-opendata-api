@@ -132,7 +132,7 @@ async function wagmap(): Promise<Dataset[]> {
 // 個人名を含むなど、利用者に知らせておくこと（配信するかの判断は AGENTS.md「ライセンスのルール」）
 const CAUTION: Record<string, string> = {
   homevisitmassage: "個人の氏名と開業年月日を含む",
-  "shimin-katsudo-dantai": "代表者の個人名を含む",
+  "shimin-katsudo-dantai": "代表者の個人名を含む。番号453は住所欄に代表者以外の個人名と役割（副会長・事務局）を含む（市の表記のまま）",
 };
 
 const manual = JSON.parse(readFileSync(new URL("../catalog/manual.json", import.meta.url), "utf8")) as Dataset[];
