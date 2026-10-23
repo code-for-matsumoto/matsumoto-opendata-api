@@ -36,6 +36,8 @@ describe("OpenAPI と実装の一致", () => {
     await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?limit=0", 400);
     await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?q=0&filter%5B%E5%B9%B4%E9%BD%A2%5D=0%E6%AD%B3", 200);
     await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?filter%5Bx%5D=1", 400);
+    await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?fields=%E5%B9%B4%E9%BD%A2&limit=3", 200);
+    await check("listRecords", "/datasets/nenreibetsu-danjobetsu/records?cursor=bad", 400);
     await check("listDatasets", "/datasets?q=%E4%BA%BA%E5%8F%A3&category=x", 200);
     await check("listDatasets", "/datasets?foo=1", 400);
     await check("listRecords", "/datasets/nope/records", 404);

@@ -25,13 +25,20 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | `GET /` | API の入口（主要リンク） |
 | `GET /datasets?q=&status=&category=&format=&source=` | データセット一覧と検索。`meta.counts` に状態別件数（絞り込み前） |
 | `GET /datasets/:id` | 詳細（説明、元ファイル、列定義、出典、ライセンス） |
-| `GET /datasets/:id/records?limit=100&offset=0` | レコード。`limit` は 1〜1000（既定 100）。`meta.nextOffset` が `null` なら最後のページ。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み |
+| `GET /datasets/:id/records?limit=50` | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
 | `GET /openapi.json` | OpenAPI 3.1 |
 
 `status`:
 - `served`: レコードを配信中
 - `pending`: オープンデータだが未整備（レコードは 404 `records_not_available`）
 - `out_of_scope`: オープンデータとして公開されていない（一覧にのみ載せる）
+
+## ページ送り・列の選択
+
+- 既定は 50 件（`limit` は最大 1000）。`meta.hasMore` が true の間、`links.next`（同じ条件と `cursor` 付きの絶対 URL）をたどれば全件を重複なく取れる
+- `cursor` は「どこまで読んだか」と「どの絞り込み条件か」を詰めた不透明な文字列で、サーバーに状態は持たない。条件を変えて使うと 400。`offset`（`meta.nextOffset`）も使えるが、`cursor` と同時には使えない
+- `fields=列名,列名` で返す列を選ぶ（`meta.columns` も選んだ列だけになる）
+- 結果が複数ページになる最初のページには `meta.hints`（列ごとの値の例と数値列の最小・最大）が付く。絞り込みの手がかりに使う
 
 ## 検索・絞り込み
 

@@ -5,7 +5,20 @@ import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { cors } from "hono/cors";
 import catalogJson from "../data/catalog.json";
 import indexJson from "../data/records-index.json";
-import { applyRecordFilter, matchesAll, norm, parseRecordFilter, terms, unknownParams } from "./search.ts";
+import {
+  applyRecordFilter,
+  conditionKey,
+  decodeCursor,
+  encodeCursor,
+  matchesAll,
+  norm,
+  parseFields,
+  parseRecordFilter,
+  pick,
+  refineHints,
+  terms,
+  unknownParams,
+} from "./search.ts";
 import type { Dataset, RecordsFile, Status } from "./types.ts";
 
 type Env = { ASSETS: Fetcher; PUBLIC_BASE_URL?: string };
@@ -298,11 +311,12 @@ export const routes = {
     path: "/datasets/{id}/records",
     operationId: "listRecords",
     tags: ["records"],
-    summary: "レコード（ページング）",
+    summary: "レコード（絞り込み・列の選択・ページ送り）",
     description:
       "status が served のデータセットのレコード。data の各要素の形はデータセットごとに異なり、meta.columns（GET /datasets/{id} の columns と同じ）か components.schemas の `Record_<id>` に列ごとの型・説明がある。" +
       "q（全列の部分一致）、filter[列名]=値（完全一致）、min[列名] / max[列名]（数値列の以上・以下）で絞り込める。条件はすべて AND で、meta.total は絞り込み後の件数。列名は meta.columns の name。" +
-      "全件ほしいときは meta.nextOffset が null になるまで offset に nextOffset を入れて繰り返す。使うときは meta.attribution.text を表示する（CC BY）",
+      "fields で返す列を選べる。既定は 50 件で、続きは meta.hasMore が true の間 links.next（cursor 付きの URL）をたどる（offset でも可）。結果が複数ページになる最初のページでは meta.hints に列ごとの値の例と数値の範囲を返す。" +
+      "使うときは meta.attribution.text を表示する（CC BY）",
     request: {
       params: IdParam,
       query: z.object({
@@ -311,9 +325,22 @@ export const routes = {
           .int()
           .min(1)
           .max(1000)
-          .default(100)
-          .openapi({ description: "1 ページの件数。1〜1000（既定 100）", example: 100 }),
-        offset: z.coerce.number().int().min(0).default(0).openapi({ description: "先頭から何件飛ばすか。0 以上（既定 0）。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）", example: 0 }),
+          .default(50)
+          .openapi({ description: "1 ページの件数。1〜1000（既定 50）", example: 50 }),
+        offset: z.coerce
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .openapi({ description: "先頭から何件飛ばすか。0 以上（既定 0）。cursor と同時には使えない。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）", example: 0 }),
+        cursor: z.string().optional().openapi({
+          description:
+            "続きを取るための不透明な文字列。前の応答の meta.nextCursor をそのまま入れる（links.next に入っている）。同じ絞り込み条件（q / filter / min / max）と一緒に使う。offset と同時には使えない",
+        }),
+        fields: z.string().optional().openapi({
+          description: "返す列をカンマ区切りで選ぶ（繰り返しも可）。省略時は全列。存在しない列名は 400（使える列名を message に返す）。meta.columns も選んだ列だけになる",
+          example: "年齢,総数,基準年月",
+        }),
         q: z.string().optional().openapi({
           description: "キーワード。どれかの列の値に部分一致する行（空白区切りは AND）。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
           example: "0歳",
@@ -353,11 +380,29 @@ export const routes = {
             datasetId: z.string().openapi({ description: "データセット ID" }),
             total: z.number().int().openapi({ description: "絞り込み後のレコード数" }),
             limit: z.number().int().openapi({ description: "適用した limit" }),
-            offset: z.number().int().openapi({ description: "適用した offset" }),
+            offset: z.number().int().openapi({ description: "このページの先頭の位置（cursor を使ったときも入る）" }),
+            hasMore: z.boolean().openapi({ description: "続きがあるか" }),
             nextOffset: z.number().int().nullable().openapi({ description: "次ページの offset。最後のページなら null" }),
-            columns: z.array(ColumnSchema).openapi({ description: "列定義（GET /datasets/{id} の columns と同じ）" }),
+            nextCursor: z.string().nullable().openapi({ description: "次ページの cursor。最後のページなら null" }),
+            columns: z.array(ColumnSchema).openapi({ description: "列定義（GET /datasets/{id} の columns と同じ。fields を指定したときは選んだ列だけ）" }),
+            hints: z
+              .array(
+                z.object({
+                  name: z.string().openapi({ description: "列名（filter[列名] などに使う）" }),
+                  type: z.enum(["string", "number"]),
+                  examples: z.array(z.union([z.string(), z.number()])).openapi({ description: "この列の値の例（絞り込み後の先頭 500 件から最大 3 つ）" }),
+                  min: z.number().optional().openapi({ description: "数値列の最小値（絞り込み後、null を除く）" }),
+                  max: z.number().optional().openapi({ description: "数値列の最大値（絞り込み後、null を除く）" }),
+                }),
+              )
+              .optional()
+              .openapi({ description: "絞り込みのヒント。結果が複数ページになる最初のページだけに入る。filter[列名] / min[列名] / max[列名] / q / fields で絞れる" }),
             license: LicenseSchema,
             attribution: AttributionSchema,
+          }),
+          links: z.object({
+            self: z.string().openapi({ description: "このページの絶対 URL" }),
+            next: z.string().nullable().openapi({ description: "次のページの絶対 URL（同じ条件と cursor 付き）。最後のページなら null" }),
           }),
         }),
         "レコード",
@@ -369,14 +414,17 @@ export const routes = {
               total: index[EX_ID].total,
               limit: 2,
               offset: 0,
+              hasMore: true,
               nextOffset: 2,
+              nextCursor: encodeCursor(2, ""),
               columns: index[EX_ID].columns,
               license: exDataset.license,
               attribution: attribution(exDataset),
             },
+            links: { self: `${EX_BASE}/datasets/${EX_ID}/records?limit=2`, next: `${EX_BASE}/datasets/${EX_ID}/records?limit=2&cursor=${encodeCursor(2, "")}` },
           },
       ),
-      400: json(ErrorSchema, "invalid_parameter: limit / offset が範囲外・整数でない、存在しない列名、数値列に数値でない値、文字列の列に min / max、未知のパラメータ", err("invalid_parameter", "filter[地区]: 列「地区」はありません。使える列: 年齢, 総数, 男, 女, 基準年月")),
+      400: json(ErrorSchema, "invalid_parameter: limit / offset が範囲外・整数でない、cursor が不正・条件違い、offset と cursor の同時指定、fields や filter に存在しない列名、存在しない列名、数値列に数値でない値、文字列の列に min / max、未知のパラメータ", err("invalid_parameter", "filter[地区]: 列「地区」はありません。使える列: 年齢, 総数, 男, 女, 基準年月")),
       404: json(
         ErrorSchema,
         "not_found: その ID のデータセットが無い / records_not_available: データセットはあるがレコードを配信していない（理由と出典ページは message）",
@@ -446,20 +494,50 @@ app.openapi(routes.listRecords, async (c) => {
     const why = d.license.openData ? "オープンデータだがまだ整備していない" : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
     return c.json(err("records_not_available", `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`), 404);
   }
-  const unknown = unknownParams(c.req.url, ["limit", "offset", "q"], ["filter", "min", "max"]);
+  const unknown = unknownParams(c.req.url, ["limit", "offset", "cursor", "fields", "q"], ["filter", "min", "max"]);
   if (unknown.length)
-    return c.json(err("invalid_parameter", `${unknown.join(", ")}: 未知のパラメータです。使えるのは limit, offset, q, filter[列名], min[列名], max[列名]`), 400);
-  const { limit, offset, q } = c.req.valid("query");
+    return c.json(
+      err("invalid_parameter", `${unknown.join(", ")}: 未知のパラメータです。使えるのは limit, offset, cursor, fields, q, filter[列名], min[列名], max[列名]`),
+      400,
+    );
+  const { limit, offset: rawOffset, cursor, q } = c.req.valid("query");
+  if (cursor !== undefined && rawOffset !== undefined) return c.json(err("invalid_parameter", "offset と cursor は同時に使えません。続きを取るなら cursor（links.next）だけを使ってください"), 400);
   const filter = parseRecordFilter(c.req.url, q, m.columns);
   if (typeof filter === "string") return c.json(err("invalid_parameter", filter), 400);
+  const fields = parseFields(c.req.url, m.columns);
+  if (typeof fields === "string") return c.json(err("invalid_parameter", fields), 400);
+  const key = conditionKey(c.req.url);
+  const offset = cursor === undefined ? (rawOffset ?? 0) : decodeCursor(cursor, key);
+  if (typeof offset === "string") return c.json(err("invalid_parameter", offset), 400);
   const res = await c.env.ASSETS.fetch(`https://assets.local/${d.id}.json`);
   if (!res.ok) throw new Error(`asset ${d.id}: ${res.status}`);
   const records = applyRecordFilter(((await res.json()) as RecordsFile).records, filter);
   const next = offset + limit < records.length ? offset + limit : null;
+  const cols = fields ?? m.columns;
+  const page = records.slice(offset, offset + limit);
+  const nextCursor = next === null ? null : encodeCursor(next, key);
+  const self = new URL(c.req.url);
+  const nextUrl = new URL(`${base(c)}${self.pathname}${self.search}`);
+  nextUrl.searchParams.delete("offset");
+  nextUrl.searchParams.delete("cursor");
+  if (nextCursor) nextUrl.searchParams.set("cursor", nextCursor);
   return c.json(
     {
-      data: records.slice(offset, offset + limit),
-      meta: { datasetId: d.id, total: records.length, limit, offset, nextOffset: next, columns: m.columns, license: d.license, attribution: attribution(d) },
+      data: fields ? page.map((r) => pick(r, fields)) : page,
+      meta: {
+        datasetId: d.id,
+        total: records.length,
+        limit,
+        offset,
+        hasMore: next !== null,
+        nextOffset: next,
+        nextCursor,
+        columns: cols,
+        ...(next !== null && offset === 0 ? { hints: refineHints(records, m.columns) } : {}),
+        license: d.license,
+        attribution: attribution(d),
+      },
+      links: { self: `${base(c)}${self.pathname}${self.search}`, next: nextCursor ? nextUrl.toString() : null },
     },
     200,
   );
@@ -487,7 +565,7 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 ## 使い方
 1. \`GET /datasets\` で ID と \`status\` を調べる（\`?status=served\` で配信中だけ）
 2. \`GET /datasets/{id}\` で説明・列定義（\`columns\`）・ライセンス・出典を確認する
-3. \`GET /datasets/{id}/records?limit=1000\` でレコードを取得し、\`meta.nextOffset\` が null になるまで \`offset\` を進める
+3. \`GET /datasets/{id}/records\` でレコードを取得する。\`filter[列名]\`・\`min[列名]\`・\`max[列名]\`・\`q\` で絞り、\`fields\` で列を選ぶ。続きは \`meta.hasMore\` が true の間 \`links.next\` をたどる（既定 50 件、\`limit\` は最大 1000）
 
 成功時は必ず \`{ "data": ..., "meta"?: ... }\`、失敗時は必ず \`{ "error": { "code", "message" } }\`（code は Error スキーマの固定値）。
 
