@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { get, decodeText, parseLinkData, parseCsv, toRecords, today, unzip } from "./lib.ts";
 import type { Column, Dataset, Rec, RecordsFile } from "../src/types.ts";
+import { applyFixes } from "./fixes.ts";
 
 type Out = { columns: Column[]; records: Rec[]; processing: string };
 type Fetched = { url: string; label?: string; body: Buffer; lastModified: string | null };
@@ -368,6 +369,8 @@ export async function build(d: Dataset): Promise<RecordsFile> {
   }
   const out = converters[d.converter!](files, d);
   if (!out.records.length) throw new Error("レコード0件");
+  const fixed = applyFixes(d.id, out.columns, out.records);
+  if (fixed) out.processing = `${out.processing}。${fixed}`;
   return {
     datasetId: d.id,
     retrievedAt: today(),
