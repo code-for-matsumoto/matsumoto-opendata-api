@@ -3,7 +3,9 @@
 > この文書は **API を使う側**（人間の開発者、および API を呼び出す AI エージェント）向けの約束ごとです。
 > このリポジトリで作業する人・エージェント向けの手順は [AGENTS.md](../AGENTS.md) にあります。
 
-機械可読な仕様は `GET /openapi.json`（OpenAPI 3.1、ルート定義から自動生成）。
+機械可読な仕様は `GET /openapi.json`（OpenAPI 3.1、`src/index.ts` のルート定義から自動生成）。各操作の説明・パラメータの範囲と既定値・応答の各項目・エラーコードと次にすべきこと・実データの例を含む。データセットごとのレコードの形は `components.schemas` の `Record_<id>`（`data/records-index.json` の列定義から生成。列定義の正は `GET /datasets/:id` の `columns`）。
+
+ルートや応答の項目を変えたら OpenAPI の定義（zod スキーマと説明）も同じ PR で直す。`test/openapi.test.ts` が実際の応答・ルート一覧と OpenAPI の食い違いを検出する。
 
 ## 方針: AI エージェントが使いやすいこと
 
@@ -54,7 +56,6 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 ## 今後のアイデア（未実装）
 
-- **OpenAPI の充実**: 列定義をデータセットごとのスキーマとして出す、例の追加
 - **`/llms.txt`**: エージェント向けに、API の使い方とデータセット一覧の要約をプレーンテキストで返す
 - **MCP サーバー**: `list_datasets` / `get_dataset` / `get_records` を MCP ツールとして公開
 - **検索・絞り込み**: `/datasets?q=` のキーワード検索、`category` 絞り込み、レコードの列での絞り込み（`?filter[地区名]=第一` など）、`fields=` で列の選択

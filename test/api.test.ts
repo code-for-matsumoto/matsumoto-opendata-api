@@ -91,7 +91,7 @@ describe("その他", () => {
   it("OpenAPI を返す", async () => {
     const { status, body } = await get("/openapi.json");
     expect(status).toBe(200);
-    expect(Object.keys(body.paths)).toEqual(["/datasets", "/datasets/{id}", "/datasets/{id}/records"]);
+    expect(Object.keys(body.paths).sort()).toEqual(["/", "/datasets", "/datasets/{id}", "/datasets/{id}/records", "/openapi.json"]);
   });
 
   it("CORS ヘッダが付く / 未定義パスは JSON の 404", async () => {
