@@ -1905,7 +1905,7 @@
    },
    {
     "name": "日付",
-    "type": "string",
+    "type": "date",
     "description": "収集日（YYYY-MM-DD）。収集の無い日の行は無い"
    },
    {
