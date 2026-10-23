@@ -129,14 +129,14 @@ async function wagmap(): Promise<Dataset[]> {
   return out;
 }
 
-// 公開元はオープンデータとしているが、個人名を含むなどの理由で配信を保留するもの（converter を外す）
-const HOLD: Record<string, string> = {
-  homevisitmassage: "個人の氏名と開業年月日の一覧のため、API での再配信は保留（配信するかは要判断）",
+// 個人名を含むなど、利用者に知らせておくこと（配信するかの判断は AGENTS.md「ライセンスのルール」）
+const CAUTION: Record<string, string> = {
+  homevisitmassage: "個人の氏名と開業年月日を含む",
 };
 
 const manual = JSON.parse(readFileSync(new URL("../catalog/manual.json", import.meta.url), "utf8")) as Dataset[];
 const all = [...(await linkdata()), ...(await wagmap()), ...manual].map((d) =>
-  HOLD[d.id] ? { ...d, converter: null, notes: [...d.notes, HOLD[d.id]] } : d,
+  CAUTION[d.id] ? { ...d, notes: [...d.notes, CAUTION[d.id]] } : d,
 );
 const dup = all.map((d) => d.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (dup.length) throw new Error(`id重複: ${dup}`);

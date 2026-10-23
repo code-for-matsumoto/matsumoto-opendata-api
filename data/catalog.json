@@ -1117,9 +1117,9 @@
   "updatedAt": "2026-03-23",
   "description": "出張施術者の2025年10月1日時点データ",
   "notes": [
-   "個人の氏名と開業年月日の一覧のため、API での再配信は保留（配信するかは要判断）"
+   "個人の氏名と開業年月日を含む"
   ],
-  "converter": null
+  "converter": "linkdata"
  },
  {
   "id": "haikibutsu-unpan",
