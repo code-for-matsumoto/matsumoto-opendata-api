@@ -54,7 +54,11 @@ describe("OpenAPI と実装の一致", () => {
 
   it("OpenAPI に載っていないルートが無い・全操作に operationId / summary / tags がある", async () => {
     const doc = (await get("/openapi.json")).body;
-    const impl = app.routes.filter((r) => r.method !== "ALL").map((r) => `${r.method.toLowerCase()} ${r.path.replace(/:(\w+)/g, "{$1}")}`);
+    // ALL は /mcp だけ（JSON-RPC の POST として載せる）
+    const impl = app.routes
+      .filter((r) => r.method !== "ALL" || r.path === "/mcp")
+      .map((r) => (r.method === "ALL" ? { ...r, method: "POST" } : r))
+      .map((r) => `${r.method.toLowerCase()} ${r.path.replace(/:(\w+)/g, "{$1}")}`);
     const documented = Object.entries(doc.paths).flatMap(([p, ops]: [string, any]) => Object.keys(ops).map((m) => `${m} ${p}`));
     expect(documented.sort()).toEqual([...new Set(impl)].sort());
     const ids = new Set();

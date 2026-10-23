@@ -177,6 +177,7 @@ describe("その他", () => {
       "/datasets/{id}/records",
       "/errors",
       "/llms.txt",
+      "/mcp",
       "/openapi.json",
     ]);
   });
@@ -329,5 +330,101 @@ describe("その他", () => {
     expect(again.headers.get("cache-control")).toBe("public, max-age=300");
     const e = await exports.default.fetch("http://example.com/datasets/nope");
     expect(e.headers.get("cache-control")).toBe("no-store");
+  });
+});
+
+describe("MCP（/mcp）", () => {
+  const rpc = async (method: string, params?: unknown) => {
+    const res = await exports.default.fetch("http://localhost/mcp", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json, text/event-stream",
+        host: "localhost", // 実際のクライアントは必ず付ける
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    const raw = await res.text();
+    // SSE なら data: 行の JSON、JSON ならそのまま
+    const line = raw.split("\n").find((l) => l.startsWith("data: "));
+    return {
+      status: res.status,
+      headers: res.headers,
+      msg: JSON.parse(line ? line.slice(6) : raw),
+    };
+  };
+  const call = async (name: string, args: unknown) => {
+    const { msg } = await rpc("tools/call", { name, arguments: args });
+    const r = msg.result;
+    return { isError: !!r.isError, body: JSON.parse(r.content[0].text) };
+  };
+
+  it("initialize と tools/list（読み取り専用のツール）", async () => {
+    const init = await rpc("initialize", {
+      protocolVersion: "2025-06-18",
+      capabilities: {},
+      clientInfo: { name: "test", version: "0" },
+    });
+    expect(init.status).toBe(200);
+    expect(init.msg.result.serverInfo.name).toBe("matsumoto-opendata");
+    expect(init.headers.get("etag")).toBeNull();
+    const { msg } = await rpc("tools/list");
+    const tools = msg.result.tools;
+    expect(tools.map((t: any) => t.name).sort()).toEqual([
+      "describe_dataset",
+      "query_records",
+      "search_datasets",
+    ]);
+    for (const t of tools) {
+      expect(t.description).toBeTruthy();
+      expect(t.annotations.readOnlyHint).toBe(true);
+    }
+  });
+
+  it("探す → 列を見る → 絞って取る", async () => {
+    const s = await call("search_datasets", { query: "年齢 男女" });
+    expect(
+      s.body.datasets.some((d: any) => d.id === "nenreibetsu-danjobetsu"),
+    ).toBe(true);
+    expect(s.body.datasets.every((d: any) => d.status === "served")).toBe(true);
+    const d = await call("describe_dataset", { id: "nenreibetsu-danjobetsu" });
+    expect(d.body.columns.map((c: any) => c.name)).toContain("年齢");
+    expect(d.body.attribution).toContain("出典");
+    const r = await call("query_records", {
+      id: "nenreibetsu-danjobetsu",
+      filter: { 年齢: ["0歳", "1歳"] },
+      fields: ["年齢", "総数"],
+    });
+    expect(r.isError).toBe(false);
+    expect(r.body.total).toBeGreaterThan(0);
+    expect(new Set(r.body.records.map((x: any) => x.年齢))).toEqual(
+      new Set(["0歳", "1歳"]),
+    );
+    expect(Object.keys(r.body.records[0])).toEqual(["年齢", "総数"]);
+    expect(r.body.attribution).toContain("出典");
+    const p1 = await call("query_records", {
+      id: "nenreibetsu-danjobetsu",
+      limit: 2,
+    });
+    expect(p1.body.nextCursor).toBeTruthy();
+    const p2 = await call("query_records", {
+      id: "nenreibetsu-danjobetsu",
+      limit: 2,
+      cursor: p1.body.nextCursor,
+    });
+    expect(p2.body.records[0]).not.toEqual(p1.body.records[0]);
+  });
+
+  it("誤りはツールのエラーで、直し方（didYouMean）を返す", async () => {
+    const a = await call("describe_dataset", { id: "nenreibetsu-danjo" });
+    expect(a.isError).toBe(true);
+    expect(a.body.error.code).toBe("not_found");
+    expect(a.body.error.didYouMean).toContain("nenreibetsu-danjobetsu");
+    const b = await call("query_records", {
+      id: "nenreibetsu-danjobetsu",
+      filter: { 年令: "0歳" },
+    });
+    expect(b.isError).toBe(true);
+    expect(b.body.error.errors[0].didYouMean).toContain("年齢");
   });
 });

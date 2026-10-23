@@ -29,6 +29,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | `GET /datasets/:id/records?limit=50`                 | レコード。`limit` は 1〜1000（既定 50）。`q` / `filter[列名]` / `min[列名]` / `max[列名]` で絞り込み、`fields` で列の選択。続きは `links.next` |
 | `GET /openapi.json`                                  | OpenAPI 3.1                                                                                                                                    |
 | `GET /llms.txt`                                      | LLM 向けの短い案内（概要・使い方・主要リンク。詳しくは OpenAPI）                                                                               |
+| `POST /mcp`                                          | MCP サーバー（Streamable HTTP、状態なし）。下の「MCP」                                                                                         |
 
 `status`:
 
@@ -65,6 +66,22 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | 手書き                                                        | 上で足りない分（出典を確かめたものだけ）                                                | `catalog/columns.json`（`"*"` は全データセット共通） |
 
 これらは `npm run index`（取得なし）か `npm run data` で `data/records-index.json` に反映する。
+
+## MCP
+
+`/mcp` は MCP（Model Context Protocol）の Streamable HTTP エンドポイント。Cloudflare Agents SDK の `createMcpHandler`（`agents/mcp/server`）で、リクエストごとにサーバーを作る（セッション・Durable Objects なし）。旧来のクライアント（initialize から始めるもの）も受ける。`GET /mcp` は 405。
+
+ツールは REST の操作を内部で呼ぶだけ（`src/mcp.ts`）。絞り込み・検証・エラーの中身は REST と同じで、二重に実装しない。すべて読み取り専用（`readOnlyHint: true`）。
+
+| ツール             | 中身                                    | 返すもの                                                                                      |
+| ------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `search_datasets`  | `GET /datasets`（既定 `status=served`） | id・データ名・分類・status・件数・時点だけ（ライセンス・リンクは省く）                        |
+| `describe_dataset` | `GET /datasets/{id}`                    | 説明・列定義（columns）・ライセンス・出典表記の文                                             |
+| `query_records`    | `GET /datasets/{id}/records`            | レコード・件数・`nextCursor`・（1 ページ目で続きがあれば）hints・出典表記。`limit` は最大 200 |
+
+- `filter` / `min` / `max` は `{列名: 値}` の形（`filter` は配列で OR）。REST の `filter[列名]` などに変える
+- 誤りは `isError: true` で、problem+json から `type`・`instance`・`example`（REST の URL）を除いたもの（`code`・`detail`・`errors[]`・`didYouMean`・`validValues`）を `error` に入れて返す
+- Origin のある（ブラウザからの）リクエストは、localhost・workers.dev・`PUBLIC_BASE_URL` のホスト以外は 403（DNS リバインディング対策。SDK の既定）。CORS・ETag・Cache-Control は /mcp には付けない
 
 ## キャッシュ・ライセンス表記
 
@@ -125,7 +142,5 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 ## 今後のアイデア（未実装）
 
-- **`/llms.txt`**: エージェント向けに、API の使い方とデータセット一覧の要約をプレーンテキストで返す
-- **MCP サーバー**: `list_datasets` / `get_dataset` / `get_records` を MCP ツールとして公開
 - **形式**: CSV / GeoJSON（緯度経度を持つデータ）での出力
 - **過去年**: `?period=` で過去年のデータを選べるようにする

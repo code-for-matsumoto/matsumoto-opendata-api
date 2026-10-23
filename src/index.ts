@@ -4,6 +4,9 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { cors } from "hono/cors";
 import { etag } from "hono/etag";
+import type { MiddlewareHandler } from "hono";
+import { createMcpHandler } from "agents/mcp/server";
+import { createServer as createMcp } from "./mcp.ts";
 import catalogJson from "../data/catalog.json";
 import indexJson from "../data/records-index.json";
 import {
@@ -611,15 +614,23 @@ const app = new OpenAPIHono<{ Bindings: Env }>({
     }
   },
 });
-app.use("*", cors({ origin: "*", exposeHeaders: ["ETag"] }));
+// /mcp は CORS・Origin の確認を MCP ハンドラーに任せ、ETag・キャッシュも付けない（JSON-RPC の POST とストリーム）
+const notMcp =
+  (mw: MiddlewareHandler): MiddlewareHandler =>
+  (c, next) =>
+    c.req.path === "/mcp" ? next() : mw(c, next);
+app.use("*", notMcp(cors({ origin: "*", exposeHeaders: ["ETag"] })));
 // 成功応答に ETag（If-None-Match なら 304）と Cache-Control。データはデプロイでしか変わらないので短めに共有キャッシュさせる
-app.use("*", etag());
-app.use("*", async (c, next) => {
-  await next();
-  if (c.res.status === 200 || c.res.status === 304)
-    c.header("Cache-Control", "public, max-age=300");
-  else c.header("Cache-Control", "no-store");
-});
+app.use("*", notMcp(etag()));
+app.use(
+  "*",
+  notMcp(async (c, next) => {
+    await next();
+    if (c.res.status === 200 || c.res.status === 304)
+      c.header("Cache-Control", "public, max-age=300");
+    else c.header("Cache-Control", "no-store");
+  }),
+);
 const PATHS = [
   "/",
   "/datasets",
@@ -627,6 +638,7 @@ const PATHS = [
   "/datasets/{id}/records",
   "/errors",
   "/llms.txt",
+  "/mcp",
   "/openapi.json",
 ];
 app.notFound((c) => {
@@ -773,7 +785,7 @@ export const routes = {
     tags: ["meta"],
     summary: "API の入口",
     description:
-      "API の名前・説明・使い方の手順と、データセット一覧・OpenAPI・エラー一覧・llms.txt への絶対 URL を返す",
+      "API の名前・説明・使い方の手順と、データセット一覧・OpenAPI・エラー一覧・llms.txt・MCP への絶対 URL を返す",
     responses: {
       200: json(
         z.object({
@@ -800,6 +812,10 @@ export const routes = {
                 .openapi({
                   description: "GET /llms.txt（LLM 向けの短い案内）の絶対 URL",
                 }),
+              mcp: z.string().openapi({
+                description:
+                  "MCP サーバー（Streamable HTTP）の絶対 URL。MCP クライアントに登録して使う",
+              }),
             }),
           }),
         }),
@@ -1238,6 +1254,7 @@ app.openapi(routes.root, (c) => {
           openapi: `${b}/openapi.json`,
           errors: `${b}/errors`,
           llms: `${b}/llms.txt`,
+          mcp: `${b}/mcp`,
         },
       },
     },
@@ -1425,6 +1442,7 @@ ${usage(b).join("\n")}
 - [OpenAPI 3.1](${b}/openapi.json): 全操作・パラメータ・応答・エラーの定義。データセットごとのレコードの形は components.schemas の Record_<id>
 - [データセット一覧](${b}/datasets): id・status・ライセンス・出典
 - [エラーの種類](${b}/errors): problem+json の code の一覧
+- [MCP サーバー](${b}/mcp): Streamable HTTP。ツール search_datasets・describe_dataset・query_records（中身は上の REST と同じ）
 
 ## 注意
 - レコードは公開元のデータを変換したもの。出典表記（meta.attribution.text）を表示し、加工内容は attribution.changes にある
@@ -1448,6 +1466,56 @@ app.openAPIRegistry.registerPath({
       content: { "text/plain": { schema: z.string() } },
     },
     400: errors[400],
+  },
+});
+
+// MCP（Streamable HTTP、状態を持たない）。ツールは同じ Worker の REST を内部で呼ぶ（src/mcp.ts）
+const VERSION = "0.1.0";
+app.all("/mcp", (c) => {
+  const ctx = c.executionCtx as unknown as ExecutionContext;
+  const origin = new URL(c.req.url).origin;
+  const call = async (path: string) =>
+    app.fetch(new Request(origin + path), c.env, ctx);
+  const host = c.env.PUBLIC_BASE_URL
+    ? new URL(c.env.PUBLIC_BASE_URL).hostname
+    : null;
+  return createMcpHandler(() => createMcp(call, VERSION), {
+    // 本番のカスタムドメインは Host を明示する（localhost と workers.dev は既定で許可）
+    ...(host ? { allowedHostnames: [host] } : {}),
+  })(c.req.raw, c.env, ctx);
+});
+app.openAPIRegistry.registerPath({
+  method: "post",
+  path: "/mcp",
+  operationId: "mcp",
+  tags: ["meta"],
+  summary: "MCP サーバー（Streamable HTTP、状態なし）",
+  description:
+    "Model Context Protocol の JSON-RPC を受ける。ツール: search_datasets（データセットを探す）・describe_dataset（列定義・ライセンス）・query_records（レコードを条件で取得）。中身は REST の各操作と同じ。MCP クライアントにこの URL を登録して使う",
+  request: {
+    body: {
+      content: {
+        "application/json": {
+          schema: z.looseObject({
+            jsonrpc: z.literal("2.0"),
+            method: z.string(),
+          }),
+          example: { jsonrpc: "2.0", id: 1, method: "tools/list" },
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description:
+        "JSON-RPC の応答（Accept に応じて application/json か text/event-stream）",
+      content: {
+        "application/json": {
+          schema: z.looseObject({ jsonrpc: z.literal("2.0") }),
+        },
+        "text/event-stream": { schema: z.string() },
+      },
+    },
   },
 });
 
@@ -1483,6 +1551,9 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 
 成功時は必ず \`{ "data": ..., "meta"?: ... }\`。失敗時は必ず RFC 9457 の \`application/problem+json\`（\`type\`・\`title\`・\`status\`・\`detail\`・\`instance\` と、拡張の \`code\`（固定値。Problem スキーマと GET /errors に一覧）・\`errors[]\`（パラメータごとの問題）・\`didYouMean\`（近い候補）・\`validValues\`・\`example\`（正しいリクエストの例））。未知のパラメータは黙って無視せず 400 にする。
 
+## MCP
+\`POST /mcp\` は MCP（Model Context Protocol）サーバーです（Streamable HTTP、状態なし）。ツール \`search_datasets\`・\`describe_dataset\`・\`query_records\` は上の REST と同じ中身を返します。
+
 ## ライセンスと出典表記
 配信するデータは公開元が CC BY 4.0 などで公開しているものだけです。各データのライセンスは \`license\`（判定根拠 \`basis\` 付き）を見てください。
 CC BY のデータを使うときは出典の表示が必要です。レコード応答の \`meta.attribution.text\`（公開元・データ名・出典 URL・ライセンス・取得日・このAPIでの加工内容）をそのまま表示してください。`;
@@ -1491,7 +1562,7 @@ app.doc31("/openapi.json", (c) => ({
   openapi: "3.1.0",
   info: {
     title: "松本市オープンデータ API（非公式）",
-    version: "0.1.0",
+    version: VERSION,
     description: INFO_DESCRIPTION,
     license: {
       name: "API が返すデータ: 各データセットの license に従う（配信するものは主に CC BY 4.0）",
