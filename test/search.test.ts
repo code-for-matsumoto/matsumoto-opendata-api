@@ -105,3 +105,57 @@ describe("GET /datasets/:id/records の絞り込み", () => {
     expect(u.body.error.message).toContain("filter[列名]");
   });
 });
+
+describe("GET /datasets/:id/records のページ送り・列の選択・ヒント", () => {
+  const P = "/datasets/nenreibetsu-danjobetsu/records";
+
+  it("既定 50 件、hasMore / nextCursor / links.next をたどると全件を重複なく取れる（絞り込みと両立）", async () => {
+    const first = await get(`${P}?filter[基準年月]=2026-01`);
+    expect(first.body.data).toHaveLength(50);
+    expect(first.body.meta.hasMore).toBe(true);
+    const total = first.body.meta.total;
+    const all = [...first.body.data];
+    let next = first.body.links.next as string | null;
+    while (next) {
+      expect(next).toContain("cursor=");
+      const res = await exports.default.fetch(next);
+      const body = (await res.json()) as any;
+      expect(res.status).toBe(200);
+      all.push(...body.data);
+      expect(body.meta.hasMore).toBe(body.links.next !== null);
+      next = body.links.next;
+    }
+    expect(all).toHaveLength(total);
+    expect(new Set(all.map((r) => r["年齢"])).size).toBe(total);
+    expect(all.every((r) => r["基準年月"] === "2026-01")).toBe(true);
+  });
+
+  it("cursor は条件が違うと 400、offset と同時は 400、壊れた値は 400", async () => {
+    const first = await get(`${P}?filter[基準年月]=2026-01&limit=10`);
+    const cur = first.body.meta.nextCursor;
+    expect((await get(`${P}?filter[基準年月]=2026-02&limit=10&cursor=${cur}`)).status).toBe(400);
+    expect((await get(`${P}?filter[基準年月]=2026-01&limit=10&cursor=${cur}&offset=0`)).status).toBe(400);
+    expect((await get(`${P}?cursor=xxx`)).status).toBe(400);
+    const ok = await get(`${P}?filter[基準年月]=2026-01&limit=10&cursor=${cur}`);
+    expect(ok.body.meta.offset).toBe(10);
+  });
+
+  it("fields で列を選べる（meta.columns も選んだ列だけ）、存在しない列は 400 で使える列を返す", async () => {
+    const r = await get(`${P}?fields=年齢,総数&limit=3`);
+    expect(r.status).toBe(200);
+    expect(r.body.data.every((x: any) => Object.keys(x).join() === "年齢,総数")).toBe(true);
+    expect(r.body.meta.columns.map((c: any) => c.name)).toEqual(["年齢", "総数"]);
+    const bad = await get(`${P}?fields=年齢,地区`);
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.message).toContain("基準年月");
+  });
+
+  it("複数ページの最初のページだけに hints（値の例・数値の範囲）", async () => {
+    const r = await get(`${P}?limit=5`);
+    const h = r.body.meta.hints.find((x: any) => x.name === "総数");
+    expect(h.examples.length).toBeGreaterThan(0);
+    expect(h.min).toBeLessThanOrEqual(h.max);
+    expect((await get(`${P}?limit=5&offset=5`)).body.meta.hints).toBeUndefined();
+    expect((await get(`${P}?limit=1000&filter[年齢]=0歳`)).body.meta.hints).toBeUndefined();
+  });
+});
