@@ -3797,9 +3797,10 @@
   "updatedAt": "2023-04-01",
   "description": null,
   "notes": [
-   "PDFのみ。表の抽出が必要"
+   "PDFの表をテキスト化して変換（データの更新には poppler-utils の pdftotext が必要）",
+   "令和5年4月1日現在の一覧のまま更新されていない（2026-10-24 確認）"
   ],
-  "converter": null
+  "converter": "chiku-chokai-pdf"
  },
  {
   "id": "gomi-wakekata",
@@ -3827,7 +3828,8 @@
   "updatedAt": "2026-04-01",
   "description": null,
   "notes": [
-   "PDFのみ（日本語版と8言語版）"
+   "PDFのみ（日本語版と8言語版）",
+   "イラスト入りの1枚もののチラシで、pdftotext では品目と区分の対応が崩れる（表として取り出せない）ため未対応"
   ],
   "converter": null
  },
@@ -3856,9 +3858,9 @@
   "updatedAt": "2026-04-01",
   "description": null,
   "notes": [
-   "地区別のPDFカレンダー41件と、ページ内の地区・町会対応表（HTML）"
+   "レコードはページ内の地区・町会対応表（日程表の区分ごとに1行、日程表PDFのURL付き）。収集日そのものは地区別PDFのカレンダーにしかなく、表として抽出できないため未対応"
   ],
-  "converter": null
+  "converter": "gomi-nittei-chokai"
  },
  {
   "id": "shimin-katsudo-dantai",

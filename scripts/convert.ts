@@ -1,5 +1,9 @@
 // 元ファイルの取得と変換（converter ごとの関数）。fetch-data.ts（書き出し）と check-data.ts（照合）が使う
 import * as XLSX from "xlsx";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { get, decodeText, parseLinkData, parseCsv, toRecords, today, unzip } from "./lib.ts";
 import type { Column, Dataset, Rec, RecordsFile } from "../src/types.ts";
 
@@ -14,6 +18,17 @@ const sheetRows = (buf: Buffer, sheet?: string | number) => {
 const clean = (v: unknown) => (v == null ? "" : String(v).replace(/\s+/g, "").trim());
 const num = (v: unknown) => (typeof v === "number" ? v : null); // 「－」などは null
 const MONTHS = ["１月", "２月", "３月", "４月", "５月", "６月", "７月", "８月", "９月", "１０月", "１１月", "１２月"];
+
+/** HTML の断片 → 文字列（タグ・「＜外部リンク＞」・セル内改行・ゼロ幅空白を除き、文字参照を戻す） */
+const text = (s: string) => s.replace(/<span class="external_link_text">.*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s*\n\s*/g, "").replace(/\u200b/g, "")
+  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&");
+
+/** PDF → テキスト（poppler-utils の pdftotext -layout。表の列位置を保つ） */
+function pdfText(buf: Buffer): string {
+  const file = join(mkdtempSync(join(tmpdir(), "pdf-")), "in.pdf");
+  writeFileSync(file, buf);
+  return execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+}
 
 /** 和暦の年（H7, R元, R7 など）→ 西暦 */
 function seireki(w: string): number {
@@ -59,8 +74,6 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
   // 市サイトのページ内の HTML 表。見出し（th）が同じ表は連結し、表が複数なら直前の h2 を「分類」列に、セル内リンクを「リンク」列に入れる
   "html-table"([f]) {
     const html = decodeText(f.body);
-    const text = (s: string) => s.replace(/<span class="external_link_text">.*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s*\n\s*/g, "")
-      .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&");
     const tables = [...html.matchAll(/<table[\s\S]*?<\/table>/g)];
     let head: string[] = [];
     const rows: string[][] = [];
@@ -83,7 +96,83 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
       if (c.name === "分類") c.description = "表の直前の見出し（h2）";
       if (c.name === "リンク") c.description = "行内のリンク先URL（公開元の表でリンクが張られているもの。相対URLは絶対URLに変換）";
     });
-    return { ...r, processing: `ページ内のHTMLの表${tables.length > 1 ? `（${tables.length}表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加` : "をJSONに変換し、行内のリンク先を「リンク」列に追加"}。「＜外部リンク＞」の表示とセル内改行は除去、空欄はnull` };
+    return { ...r, processing: `ページ内のHTMLの表${tables.length > 1 ? `（${tables.length}表）を連結し、直前の見出しを「分類」列に、行内のリンク先を「リンク」列に追加` : "をJSONに変換し、行内のリンク先を「リンク」列に追加"}。「＜外部リンク＞」の表示とセル内改行・ゼロ幅空白は除去、空欄はnull` };
+  },
+  // 松本市地区別町会一覧（PDF）。「（地区名）番号 町会名 ふりがな」の行と「計 N 町会」の行が地区ごとに並ぶ
+  "chiku-chokai-pdf"([f]) {
+    const lines = pdfText(f.body).split("\n");
+    const end = lines.findIndex((l) => /全\s*\S+\s*地区\s*\S+\s*町会/.test(l));
+    if (end < 0) throw new Error("「全 N 地区 N 町会」の行が無い");
+    const records: Rec[] = [];
+    let block: { 番号: number; 町会名: string; ふりがな: string }[] = [];
+    let label: string[] = [];
+    for (const l of lines.slice(0, end)) {
+      let m = l.match(/^\s*(\S+地区)?\s*(\d+)\s+(\S+)\s+(\S+)\s*$/);
+      if (m) {
+        if (m[1]) label.push(m[1]);
+        block.push({ 番号: Number(m[2]), 町会名: m[3], ふりがな: m[4] });
+      } else if ((m = l.match(/^\s*(\S+地区)\s*$/))) label.push(m[1]);
+      else if ((m = l.match(/^\s*計\s*(\S+)\s*町会/))) {
+        // 地区名は表の左の結合セルなので、計の行で区切った中にちょうど1つあるはず。件数も計と照らす
+        const n = Number(m[1].normalize("NFKC"));
+        if (label.length !== 1 || n !== block.length) throw new Error(`地区の区切りが読めない: ${label} 計${n} 実際${block.length}`);
+        records.push(...block.map((r) => ({ 地区: label[0], ...r })));
+        block = [];
+        label = [];
+      } else if (l.trim() && !/^\s*(地 区|松本市地区別町会一覧)/.test(l)) throw new Error(`読めない行: ${l}`);
+    }
+    const [, d, c] = lines[end].normalize("NFKC").match(/全\s*(\d+)\s*地区\s*(\d+)\s*町会/)!;
+    if (records.length !== Number(c) || new Set(records.map((r) => r.地区)).size !== Number(d)) throw new Error(`合計が合わない: ${records.length}町会`);
+    return {
+      columns: [
+        { name: "地区", type: "string" },
+        { name: "番号", type: "number", description: "一覧の通し番号" },
+        { name: "町会名", type: "string" },
+        { name: "ふりがな", type: "string" },
+      ],
+      records,
+      processing: "PDFの表をテキスト化（pdftotext -layout）して1町会1行に変換。地区ごとの「計 N 町会」と末尾の「全 N 地区 N 町会」で件数を照合。末尾の町会合併の注記は含めない",
+    };
+  },
+  // ごみ・資源物収集日程表のページ。地区名→町会名の表（2つ目の表）を日程表の区分ごとに1行にし、日程表 PDF（1つ目の表のリンク）を付ける
+  "gomi-nittei-chokai"([f]) {
+    const html = decodeText(f.body);
+    const [links, table] = [...html.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
+    if (!table) throw new Error("表が2つ無い");
+    // 区分名はセル全体の文字（「本郷A」のリンクの外に「1」があるセルがある）
+    const pdf = new Map([...links.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].flatMap((m) => {
+      const href = m[1].match(/<a [^>]*href="([^"]+\.pdf)"/)?.[1];
+      return href ? [[text(m[1]).trim(), new URL(href, f.url).href] as const] : [];
+    }));
+    const records: Rec[] = [];
+    for (const tr of table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+      const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+      if (!tds.length) continue;
+      if (tds.length !== 2) throw new Error(`列数が2でない行: ${text(tds.join(" | "))}`);
+      const chiku = text(tds[0]).trim();
+      // 「（Ａ）…（Ｂ）…」のように日程表が分かれる地区がある。区分なしは地区名そのもの
+      for (const part of text(tds[1]).split(/(?=（[^）]+）)/)) {
+        const g = part.match(/^（([^）]+)）/)?.[1].normalize("NFKC") ?? "";
+        const key = chiku + g;
+        const url = pdf.get(key) ?? [...pdf].find(([k]) => k.startsWith(chiku) && !g)?.[1];
+        if (!url) throw new Error(`日程表PDFが見つからない: ${key}`);
+        // 町会名は元の表記のまま（「・」は区切りにも「千手・駒越」のような1町会の名前にも使われていて分けられない）
+        records.push({ 地区: chiku, 日程表の区分: key, 町会名: part.replace(/^（[^）]+）/, "").trim(), 日程表PDF: url });
+      }
+    }
+    const used = new Set(records.map((r) => r.日程表PDF));
+    const unused = [...pdf].filter(([, u]) => !used.has(u));
+    if (unused.length) throw new Error(`町会の表に出てこない日程表: ${unused.map(([k]) => k)}`);
+    return {
+      columns: [
+        { name: "地区", type: "string" },
+        { name: "日程表の区分", type: "string", description: "日程表が地区内で分かれる場合は「中央A」「波田1班」など。分かれない地区は地区名" },
+        { name: "町会名", type: "string", description: "この区分の町会（元の表記のまま「・」または「、」区切り。ただし「千手・駒越」のように「・」を含む町会名もある）" },
+        { name: "日程表PDF", type: "string", description: "その町会の収集日程表（PDF）のURL" },
+      ],
+      records,
+      processing: "ページ内の「地区名・町会名」の表を日程表の区分（（Ａ）（Ｂ）など）ごとに1行にし、地区別の日程表PDFへのリンクを付けた。町会名は元の表記のまま。収集日（日付×品目）はPDFのカレンダーにしかなく、抽出していない",
+    };
   },
   // GTFS-JP の zip。files[0].label がテーブル名（stops 等）ならそのテーブル、無ければテーブルの一覧（親データセット）
   gtfs([f], d) {
