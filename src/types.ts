@@ -31,7 +31,7 @@ export type Dataset = {
   updatedAt: string | null;
   description: string | null;
   notes: string[];
-  /** scripts/fetch-data.ts の変換方式。null は未対応 */
+  /** scripts/convert.ts の変換方式。null は未対応 */
   converter: string | null;
 };
 

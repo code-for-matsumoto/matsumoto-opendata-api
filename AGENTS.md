@@ -27,6 +27,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 |---|---|
 | `npm run catalog` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す |
 | `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る |
+| `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |
 | `npm test` / `npm run typecheck` / `npm run dev` | 上記 |
 
@@ -37,7 +38,9 @@ npm run dev       # wrangler dev → http://localhost:8787
 ```
 catalog/manual.json     LinkData・デジタルまっぷ以外（市サイト、GTFS、PLATEAU 等）を手で書いた一覧
 scripts/build-catalog.ts 一覧の生成（LinkData 一覧 TSV、デジタルまっぷの一覧ページ、manual.json）
-scripts/fetch-data.ts    取得と変換（converter ごとの関数）
+scripts/convert.ts       取得と変換（converter ごとの関数）
+scripts/fetch-data.ts    変換結果を data/records と records-index.json に書く
+scripts/check-data.ts    元データと data/records の照合（docs/DATA_CHECK.md）
 scripts/progress.ts      PROGRESS.md 生成
 data/catalog.json        データ一覧（生成物・コミットする）
 data/records/*.json      レコード（生成物・コミットする）。Worker の静的アセットとして同梱
@@ -51,9 +54,13 @@ test/api.test.ts         API テスト
 
 1. 一覧に無ければ追加する。LinkData・デジタルまっぷにあるものは `npm run catalog` で自動で入る。それ以外は `catalog/manual.json` に書く（`id`, `title`, `category`, `publisher`, `source`, `sourcePageUrl`, `files`, `format`, `license`, `latestPeriod`, `updatedAt`, `description`, `notes`, `converter`）
 2. ライセンスを一次情報で確認し、`license.basis` に「どのページに何と書いてあったか」を書く
-3. 既存の converter（`linkdata`, `wagmap-csv`）で足りなければ `scripts/fetch-data.ts` に関数を足す。返す `processing` には加工内容を日本語で書く（CC BY の「変更した旨」の表示に使われる）。列に単位・説明が必要なら `columns` に書く
+3. 既存の converter（`linkdata`, `wagmap-csv`）で足りなければ `scripts/convert.ts` に関数を足す。返す `processing` には加工内容を日本語で書く（CC BY の「変更した旨」の表示に使われる）。列に単位・説明が必要なら `columns` に書く
 4. `npm run data -- <id>` → 出力を目で確認 → `npm run progress` → `npm test`
 5. ブランチを切ってコミットし、PR を出す。対応する GitHub Issue をリンクする
+
+## データチェック
+
+配信中のデータが元データ（市の公開ファイル）と合っているかの確認は [docs/DATA_CHECK.md](docs/DATA_CHECK.md) の手順で行う。`npm run catalog` → `npm run check` → `docs/checks/YYYY-MM-DD.md` に判断を書いて PR。差分があってもチェックの PR ではデータを書き換えない。ライセンス表記の変化や個人名を含む新データは原さんに確認する。
 
 ## 規約
 
