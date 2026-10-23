@@ -24,7 +24,7 @@ for (const name of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
     const exp = strs.filter((v) => /^\d(\.\d+)?E\+?\d+$/i.test(v));
     if (exp.length) out.push(`列「${c.name}」が指数表記 ${exp.length}/${n} 例: ${ex(exp)}`);
     const wa = strs.filter((v) => /^(昭和|平成|令和)|^[SHR](元|\d{1,2})(年|$)/.test(v));
-    if (/年/.test(c.name) && wa.length) out.push(`列「${c.name}」が和暦 ${wa.length}/${n} 例: ${ex(wa)}`);
+    if (/年/.test(c.name) && wa.length && !f.columns.some((x: { name: string }) => x.name === `${c.name}_西暦`)) out.push(`列「${c.name}」が和暦 ${wa.length}/${n} 例: ${ex(wa)}`);
     if (c.type === "string" && strs.length > 5 && !/コード|番号|郵便|〒|ID|No/i.test(c.name)) {
       const bad = strs.filter((v) => !NUMLIKE.test(v));
       if (bad.length && bad.length <= strs.length * 0.2) out.push(`列「${c.name}」は数値だが一部が文字（${bad.length}件）で文字列型 例: ${ex(bad)}`);

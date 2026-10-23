@@ -3237,18 +3237,23 @@
  },
  "iryou-byousho": {
   "datasetId": "iryou-byousho",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8693i/link/iryou_byousho.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "区分",
@@ -3271,18 +3276,23 @@
  },
  "iryou-shisetsu": {
   "datasetId": "iryou-shisetsu",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8693i/link/iryou_shisetsu.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "区分",
@@ -3511,18 +3521,23 @@
  },
  "kenchiku-kensuu": {
   "datasetId": "kenchiku-kensuu",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s7816i/link/kenchiku_kensuu.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "年度",
     "type": "string"
+   },
+   {
+    "name": "年度_西暦",
+    "type": "number",
+    "description": "「年度」を西暦にしたもの（年度の始まる年。平成25年度→2013）"
    },
    {
     "name": "建築確認件数",
@@ -3603,18 +3618,23 @@
  },
  "kogyo": {
   "datasetId": "kogyo",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8220i/link/matsumoto_kogyo.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "事業所数（事業所）",
@@ -3633,14 +3653,14 @@
  },
  "koukou-seitosu": {
   "datasetId": "koukou-seitosu",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8718i/link/koukou_seitosu.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "分類",
@@ -3661,6 +3681,11 @@
    {
     "name": "年度",
     "type": "string"
+   },
+   {
+    "name": "年度_西暦",
+    "type": "number",
+    "description": "「年度」を西暦にしたもの（年度の始まる年。平成25年度→2013）"
    },
    {
     "name": "１学年(男)",
@@ -3699,14 +3724,14 @@
  },
  "koukou-teacher": {
   "datasetId": "koukou-teacher",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8718i/link/koukou_teacher.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "分類",
@@ -3725,6 +3750,11 @@
     "type": "string"
    },
    {
+    "name": "年度_西暦",
+    "type": "number",
+    "description": "「年度」を西暦にしたもの（年度の始まる年。平成25年度→2013）"
+   },
+   {
     "name": "本務教員数(男)",
     "type": "number"
    },
@@ -3741,18 +3771,23 @@
  },
  "matsumotojou-riyoujoukyou": {
   "datasetId": "matsumotojou-riyoujoukyou",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s7815i/link/matsumotojou_riyoujoukyou.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "年度",
     "type": "string"
+   },
+   {
+    "name": "年度_西暦",
+    "type": "number",
+    "description": "「年度」を西暦にしたもの（年度の始まる年。平成25年度→2013）"
    },
    {
     "name": "観覧者数－総数",
@@ -3977,14 +4012,14 @@
  },
  "museum-jyoukyo": {
   "datasetId": "museum-jyoukyo",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8717i/link/matsumoto_museum_jyoukyo.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年度」に西暦の数値列（年度_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "施設",
@@ -3993,6 +4028,11 @@
    {
     "name": "年度",
     "type": "string"
+   },
+   {
+    "name": "年度_西暦",
+    "type": "number",
+    "description": "「年度」を西暦にしたもの（年度の始まる年。平成25年度→2013）"
    },
    {
     "name": "公開日数",
@@ -4144,14 +4184,14 @@
  },
  "nouchi-tenyo": {
   "datasetId": "nouchi-tenyo",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8721i/link/nouchi_tenyo.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "地区別",
@@ -4160,6 +4200,11 @@
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "農業用施設用地件数",
@@ -4206,14 +4251,14 @@
  },
  "noyochi-riyoken": {
   "datasetId": "noyochi-riyoken",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8722i/link/noyochi_riyoken.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "地区名",
@@ -4222,6 +4267,11 @@
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "年度別利用権設定面積実績(ha)",
@@ -4533,14 +4583,14 @@
  },
  "river-suishitsu": {
   "datasetId": "river-suishitsu",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8720i/link/river_suishitsu.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "所管",
@@ -4557,6 +4607,11 @@
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "透視度(cm)",
@@ -4817,18 +4872,23 @@
  },
  "tennyu-todoufuken": {
   "datasetId": "tennyu-todoufuken",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s8691i/link/tennyu_todoufuken.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）",
   "columns": [
    {
     "name": "年次",
     "type": "string"
+   },
+   {
+    "name": "年次_西暦",
+    "type": "number",
+    "description": "「年次」を西暦にしたもの（H12→2000）"
    },
    {
     "name": "都道府県別",
