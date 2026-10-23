@@ -88,6 +88,13 @@ describe("GET /datasets/:id/records", () => {
     for (const r of all) if (r["年齢_注記"] === null) expect(typeof r["年齢"]).toBe("number");
   });
 
+  it("確実な誤字は直し、元の表記を説明に残す", async () => {
+    const { body } = await get("/datasets/river-suishitsu/records?limit=1");
+    const c = body.meta.columns.find((x: any) => x.name === "メチレンブルー活性物質[MBAS](mg/L)");
+    expect(c.description).toContain("メチレンブル一");
+    expect(Object.keys(body.data[0])).toContain("メチレンブルー活性物質[MBAS](mg/L)_注記");
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);

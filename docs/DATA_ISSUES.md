@@ -6,6 +6,7 @@
 - 対応の区分: **市へ**（公開元で直してもらうのがよい。伝えるかは原さんが判断）／**API側**（このリポジトリで直せる。直したら PR を書き添える）／**記録のみ**（いまは何もしない）
 - 候補は `npm run scan [-- <id>...]`（`scripts/scan-records.ts`、`data/records` を読むだけ）で拾える。出力は目で確かめてから書く
 - 片付いたら行を消さず、対応欄に「済: PR #…」と書く
+- 確実な誤字だけ `scripts/fixes.ts` の対応表で変換時に直す（元の表記は列の description と加工内容に残る）。「とみられる」程度のものは直さない
 
 ## ライセンス・出典の表記
 
@@ -41,30 +42,30 @@
 |---|---|---|---|---|
 | `haikibutsu-shobun` `haikibutsu-unpan` `tokubetsu-haikibutsu-unpan` `tokubetsu-haikibutsu-shobun` | 「許可番号」が指数表記（`1.3620005407E10`）。**元ファイル（LinkData の txt）にこの文字列のまま入っている**（変換側ではない）。仮数は11桁ぶんの数字が全部残っていて（`1.361000133E10` のような末尾0の省略だけ）、桁は失われていない。全124件とも `E10`、戻すと 136… で始まる11桁 | 各元ファイル（https://linkdata.org/work/rdf1s9890i ）の許可番号列。全データの文字列列を走査して、指数表記はこの4件の許可番号だけ | 市に文字列で出し直してもらう | API側 済: PR #17（数字の並びのまま `13620005407` に戻す。計算・推測はしない。列の description に記載） |
 | `haikibutsu-unpan` `haikibutsu-shobun` | 許可番号に指数表記でない10桁の値が10件（`2014184281`、`2024143821` など）。ほかは11桁で、先頭の0（長野県の許可の `020…` とみられる）が数値化で落ちた可能性が高い | 元ファイルの許可番号列 | 市に確認。API は推測で0を補わず元のまま | 市へ |
-| `tokubetsu-haikibutsu-unpan` | 列名が「許可番号,」（末尾にカンマ）。「積替え保管あり　許可品目の限定あり」が2回あり、2つ目は「なし」の誤りとみられる（API では `_2` を付けて区別） | 元ファイルの #property 行 | 列名の修正 | 市へ |
+| `tokubetsu-haikibutsu-unpan` | 列名が「許可番号,」（末尾にカンマ）。「積替え保管あり　許可品目の限定あり」が2回あり、2つ目は「なし」の誤りとみられる（API では `_2` を付けて区別） | 元ファイルの #property 行 | 列名の修正 | 列名は API側 済: PR #21（`許可番号`）。「あり」2回は「なし」の誤りか確実でないので市へ |
 | `haikibutsu-*` | 「許可品目(…)」の 0/1 列が文字列型（列名の「許可」で数値化を止めている） | `scripts/lib.ts` の `KEEP_STRING`。`npm run scan` | `KEEP_STRING` の「許可」を「許可番号」などに絞る（型が変わるので利用者への影響に注意） | API側 |
 | `haikibutsu-shobun` `tokubetsu-haikibutsu-shobun` `public-facility` `river-suishitsu` `wagmap-1106` `wagmap-223` `wagmap-25` | 完全に同じ行が重複（11 / 2 / 227 / 60 / 2 / 2 / 1 件） | `npm run scan` | 元データの重複か、区別する列が抜けているかを市に確認。API は元のまま | 市へ |
-| `cashless-public-list` | 列名が「施設名,」（末尾にカンマ）、「備考」が全件空 | 元ファイルの #property 行 | 列名の修正 | 市へ |
+| `cashless-public-list` | 列名が「施設名,」（末尾にカンマ）、「備考」が全件空 | 元ファイルの #property 行 | 列名の修正 | 列名は API側 済: PR #21（`施設名`）。備考の全件空は市へ |
 | `nouchi-tenyo` | 「道路敷地面積(㎡)」が3回ある（API では `_2` `_3`）。区分の見出しが抜けているとみられる | 元ファイルの #property 行 | 列名の修正 | 市へ |
 | `wagmap-66` `wagmap-67` `wagmap-123` `wagmap-261` | 「緯度」「経度」が2組ある（API では2組目に `_2`）。値はほぼ同じ（例 137.959673 と 137.959673000003） | 元 CSV の見出し | 2組目を落とすか市に確認 | API側 / 市へ |
 | `wagmap-66` `wagmap-67` | 列名が途中で切れている（「要援護者優」「想定収容人」）。Shapefile の列名の長さ制限によるとみられる | 元 CSV の見出し | 列名の修正 | 市へ |
 | `wagmap-67` | 「想定収容人」に「10,000 第1～4駐車場合わせて」があり、列全体が文字列型 | 元 CSV | 注記は備考へ | 市へ |
-| `gakkou-souran` `koukou-seitosu` | 統計の「…」（該当なし・秘匿）が数値列に混ざり、列全体が文字列型 | 例: gakkou-souran の短期大学・私立の行 | API で「…」を null にして数値型にする案（加工内容に書く） | API側 済: PR #19（「…」は null、元の表記は `<列名>_注記`。nogyo の「…」も同様） |
-| `river-suishitsu` | 「<0.5」「>30」「2.4×10^2」「5.9×１0」（全角混じり）など不等号・指数の文字があり、測定値の列が文字列型。列名「メチレンブル一活性物質」は長音が漢字の「一」 | 元ファイル https://linkdata.org/work/rdf1s8720i | 列名の修正は市へ。値は文字列のまま（意味があるため） | 値は API側 済: PR #19（`<0.5` `>30` は null、`2.4×10^2` `4.4×10` は数値に直し、元の表記は `<列名>_注記`）。列名の修正は市へ |
+| `gakkou-souran` `koukou-seitosu` | 統計の「…」（該当なし・秘匿）が数値列に混ざり、列全体が文字列型 | 例: gakkou-souran の短期大学・私立の行 | API で「…」を null にして数値型にする案（加工内容に書く） | API側 済: PR #20（「…」は null、元の表記は `<列名>_注記`。nogyo の「…」も同様） |
+| `river-suishitsu` | 「<0.5」「>30」「2.4×10^2」「5.9×１0」（全角混じり）など不等号・指数の文字があり、測定値の列が文字列型。列名「メチレンブル一活性物質」は長音が漢字の「一」 | 元ファイル https://linkdata.org/work/rdf1s8720i | 列名の修正は市へ。値は文字列のまま（意味があるため） | 値は API側 済: PR #20（`<0.5` `>30` は null、`2.4×10^2` `4.4×10` は数値に直し、元の表記は `<列名>_注記`）。列名は API側 済: PR #21（`メチレンブルー活性物質[MBAS](mg/L)`） |
 | `wagmap-251` | 「容量（台帳）」に「不明」が4件、「水利管理番号」に全角・半角の数字が混在 | 元 CSV | 表記の統一 | 市へ |
-| `jinkou-nenreibetsu` | 「年齢」に「不詳」（7件）があり列が文字列型 | 元ファイル | 元の表記のまま。必要なら列の説明に書く | API側 済: PR #19（年齢は数値型、「不詳」の行は null で `年齢_注記` に「不詳」） |
-| `wagmap-251` | 「容量（台帳）」に「不明」4件 | 元 CSV | — | API側 済: PR #19（null と `容量（台帳）_注記`） |
+| `jinkou-nenreibetsu` | 「年齢」に「不詳」（7件）があり列が文字列型 | 元ファイル | 元の表記のまま。必要なら列の説明に書く | API側 済: PR #20（年齢は数値型、「不詳」の行は null で `年齢_注記` に「不詳」） |
+| `wagmap-251` | 「容量（台帳）」に「不明」4件 | 元 CSV | — | API側 済: PR #20（null と `容量（台帳）_注記`） |
 | `wagmap-34` | 「定員」が「18名」「1ユニット9名」のように単位や文章付きで、数値の列にならない | 元 CSV | 数値と単位を分けてもらう | 市へ（API は文字列のまま） |
 | 全体（LinkData の統計） | 「年次」「年度」が和暦（`H12`、`平成25年度` など）で西暦の列が無い（iryou-byousho, iryou-shisetsu, kogyo, koukou-seitosu, koukou-teacher, museum-jyoukyo, nouchi-tenyo, noyochi-riyoken, river-suishitsu, tennyu-todoufuken, kenchiku-kensuu, matsumotojou-riyoujoukyou） | `npm run scan` | API で西暦の列を足す案（観光の Excel では済） | API側 済: PR #18（12件に `年次_西暦` / `年度_西暦` の数値列を追加、元の列は残す） |
 | `wagmap-901` | 「住所」が全件空（シェアサイクルステーション） | 元 CSV https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/CSV/opendata_901.csv | 住所を埋めてもらう | 市へ |
 | `wagmap-25` `wagmap-23` `wagmap-26` `wagmap-28` `wagmap-29` `wagmap-250` `wagmap-27` ほか | 全件空の列が多い（wagmap-250 消火栓は 36 列、wagmap-25 は電話番号・利用可能曜日など 8 列） | `npm run scan` | API で全件空の列を落とす案（列が変わるので慎重に） | 記録のみ |
 | `medicalcorporation-clinic` `medicalcorporation-hospital` | 緯度・経度の列（`http://www.w3.org/2003/01/geo/wgs84_pos#lat` など）が全件空で、列名が URI のまま | 元ファイル | 位置を埋めるか列を外してもらう | 市へ |
 | `elementary-and-junior-high-school-district-choukaibetsu` | 「学校ID」「ポリゴン_ファイル名」など 7 列が全件空 | 元ファイル | 記録のみ | 記録のみ |
-| `homevisitmassage` | 「業務の種類」が 17 件空。表記が「あん摩ﾏｯｻｰｼﾞ指圧」（半角カナ）「あん摩マッサ－ジ指圧」（全角ハイフン）「あん摩マッサージ指圧」と揺れ、区切りも「、」「・」が混在。「はり、きゅうきゅう」という誤記らしき値もある | 元ファイル https://linkdata.org/work/rdf1s9152i | 表記の統一を市へ。API は元のまま | 市へ |
+| `homevisitmassage` | 「業務の種類」が 17 件空。表記が「あん摩ﾏｯｻｰｼﾞ指圧」（半角カナ）「あん摩マッサ－ジ指圧」（全角ハイフン）「あん摩マッサージ指圧」と揺れ、区切りも「、」「・」が混在。「はり、きゅうきゅう」という誤記らしき値もある | 元ファイル https://linkdata.org/work/rdf1s9152i | 表記の統一を市へ。API は元のまま | 「はり、きゅうきゅう」は API側 済: PR #21（「はり、きゅう」）。表記の揺れ・空欄は市へ（API は元のまま） |
 | `homevisitmassage` `medicalcorporation-*` `shimin-katsudo-dantai` ほか | 氏名が「姓　名」の全角スペース区切り。施設名・営業者名にも全角スペースが多い（「株式会社　○○」） | `npm run scan` 以前の走査 | 元の表記のまま（検索するときは空白を無視するよう利用者向けに書く案） | 記録のみ |
 | `shimin-katsudo-dantai` | 番号453の住所欄に代表者以外の個人名と役割（「杉浦真理子（副会長・事務局）」）。代表者欄に複数名（「、」「・」区切り、「（共同代表）」）や肩書き（「理事長　」）が混在。市外（長野市・塩尻市・安曇野市・横浜市など）の住所を含む。空欄は代表者 33・〒と住所 74・リンク 104 件。活動分野 5・18・20 の表は 0 件 | https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html 、PR #11 | 住所欄の個人名は市へ伝える候補。API は元の表記のまま（2026-10-24 配信と決定） | 市へ |
-| `ivento-itiran` | 「開催時期」に全角・半角数字や空白の混在（「10月末～  　　11月１０日頃」）、事業名の誤記らしき「Sustianable」 | 元ファイル | 表記の統一 | 市へ |
-| `wagmap-24` `public-facility` | 「①天然芝…、②人口芝」（人工芝の誤記）、時間に「土；日」（全角セミコロン）や「：」が混在 | 元 CSV | 表記の統一 | 市へ |
+| `ivento-itiran` | 「開催時期」に全角・半角数字や空白の混在（「10月末～  　　11月１０日頃」）、事業名の誤記らしき「Sustianable」 | 元ファイル | 表記の統一 | 「Sustianable」は API側 済: PR #21（「Sustainable」）。数字・空白の混在は市へ |
+| `wagmap-24` `public-facility` | 「①天然芝…、②人口芝」（人工芝の誤記）、時間に「土；日」（全角セミコロン）や「：」が混在 | 元 CSV | 表記の統一 | 「人口芝」は API側 済: PR #21（「人工芝」）。「；」「：」の混在は市へ（誤字ではなく表記の揺れなので元のまま） |
 | `gtfs-guruttomatsumotobus1` `gtfs-guruttomatsumotobus2` | shapes.txt はあるが、trips.txt の shape_id がほぼ空（バス1: 588便中0便、バス2: 360便中2便）。shapes の点（バス1 4545点）を便・経路の線として使えない | 各 feed.zip の trips.txt・shapes.txt（2026-10-24 取得、feed_version「2026/08/01改正-見える化ver2.6d」） | trips に shape_id を入れてもらう。API は元のまま | 市へ |
 | `chiku-chokai-ichiran` | 一覧が「令和５年４月１日現在」のまま（掲載ページの更新日も 2023年4月1日）。ごみ収集日程表（令和8年度）の対応表には一覧に無い「市営浅間南団地」（本郷）がある | https://www.city.matsumoto.nagano.jp/soshiki/49/3577.html 、https://www.city.matsumoto.nagano.jp/soshiki/53/104597.html | 最新の一覧を出してもらう | 市へ |
 | `chiku-chokai-ichiran` `gomi-shushu-nittei` | 同じ町会の表記が2つの資料で違う: 「東源池」/「東源地」（ふりがなは「ひがしげんち」なので町会一覧の「池」が誤記とみられる）、「梅ヶ枝町」/「梅が枝町」、「同心口張」/「同心口張町」、「神林寺家」/「寺屋」、「寿竹渕」/「竹淵」、「大仏・一の海」/「一ノ海」。町会一覧は地区名を付けた名前（「今井上新田」）、対応表は付けない名前（「上新田」）で、そのままでは突き合わせられない | 各元ファイル（`npm run data` の出力を突き合わせ） | 表記の統一。町会コードがあれば両方に付けてもらう | 市へ |

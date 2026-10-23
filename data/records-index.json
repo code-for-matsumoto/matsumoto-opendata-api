@@ -119,18 +119,19 @@
  },
  "cashless-public-list": {
   "datasetId": "cashless-public-list",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s10182i/link/matsumoto_cashless_public_list.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。誤字を直した: 列名「施設名,」→「施設名」",
   "columns": [
    {
-    "name": "施設名,",
-    "type": "string"
+    "name": "施設名",
+    "type": "string",
+    "description": "元の列名は「施設名,」（末尾に余計なカンマのため直した）"
    },
    {
     "name": "所属名または施設種別名",
@@ -3186,7 +3187,7 @@
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。誤字を直した: 「業務の種類」の「はり、きゅうきゅう」→「はり、きゅう」（1件）",
   "columns": [
    {
     "name": "市区町村コード",
@@ -3210,7 +3211,8 @@
    },
    {
     "name": "業務の種類",
-    "type": "string"
+    "type": "string",
+    "description": "元の表記「はり、きゅうきゅう」を「はり、きゅう」に直した（「きゅう」の重複、1件）"
    }
   ],
   "total": 106
@@ -3345,18 +3347,19 @@
  },
  "ivento-itiran": {
   "datasetId": "ivento-itiran",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s9164i/link/ivento_itiran.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。誤字を直した: 「主なイベント事業名」の「Sustianable」→「Sustainable」（1件）",
   "columns": [
    {
     "name": "主なイベント事業名",
-    "type": "string"
+    "type": "string",
+    "description": "元の表記「Sustianable」を「Sustainable」に直した（綴りの誤り、1件）"
    },
    {
     "name": "イベント名（カナ）",
@@ -4605,14 +4608,14 @@
  },
  "public-facility": {
   "datasetId": "public-facility",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://linkdata.org/download/rdf1s9911i/link/matsumoto_public_facility.txt",
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。誤字を直した: 「利用可能曜日」の「人口芝」→「人工芝」（1件）",
   "columns": [
    {
     "name": "施設番号",
@@ -4652,7 +4655,8 @@
    },
    {
     "name": "利用可能曜日",
-    "type": "string"
+    "type": "string",
+    "description": "元の表記「人口芝」を「人工芝」に直した（「天然芝」と並ぶ「人工芝」の誤変換、1件）"
    },
    {
     "name": "開始時間",
@@ -4698,7 +4702,7 @@
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。和暦の「年次」に西暦の数値列（年次_西暦）を追加（元の列はそのまま）。誤字を直した: 列名「メチレンブル一活性物質[MBAS](mg/L)」→「メチレンブルー活性物質[MBAS](mg/L)」。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した",
   "columns": [
    {
     "name": "所管",
@@ -4776,14 +4780,14 @@
     "description": "「大腸菌群数[E'colis](MPN/100mL)」の元の表記（数値でなかったセルだけ。ほかは null）"
    },
    {
-    "name": "メチレンブル一活性物質[MBAS](mg/L)",
+    "name": "メチレンブルー活性物質[MBAS](mg/L)",
     "type": "number",
-    "description": "数値でない表記（「<0.01」「<0.04」「<0.02」など計474件）は null にした。元の表記は「メチレンブル一活性物質[MBAS](mg/L)_注記」"
+    "description": "数値でない表記（「<0.01」「<0.04」「<0.02」など計474件）は null にした。元の表記は「メチレンブルー活性物質[MBAS](mg/L)_注記」。元の列名は「メチレンブル一活性物質[MBAS](mg/L)」（長音が漢字の「一」のため直した）"
    },
    {
-    "name": "メチレンブル一活性物質[MBAS](mg/L)_注記",
+    "name": "メチレンブルー活性物質[MBAS](mg/L)_注記",
     "type": "string",
-    "description": "「メチレンブル一活性物質[MBAS](mg/L)」の元の表記（数値でなかったセルだけ。ほかは null）"
+    "description": "「メチレンブルー活性物質[MBAS](mg/L)」の元の表記（数値でなかったセルだけ。ほかは null）"
    }
   ],
   "total": 789
@@ -5225,12 +5229,12 @@
     "lastModified": null
    }
   ],
-  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。誤字を直した: 列名「許可番号,」→「許可番号」",
   "columns": [
    {
-    "name": "許可番号,",
+    "name": "許可番号",
     "type": "string",
-    "description": "元ファイルで指数表記（例: 1.3660003787E10）になっていた4件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）"
+    "description": "元ファイルで指数表記（例: 1.3660003787E10）になっていた4件は、仮数の数字をそのまま並べて整数の表記に戻した（計算はしていない）。元の列名は「許可番号,」（末尾に余計なカンマのため直した）"
    },
    {
     "name": "氏名又は名称",
@@ -6049,14 +6053,14 @@
  },
  "wagmap-24": {
   "datasetId": "wagmap-24",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_3/CSV/opendata_24.csv",
-    "lastModified": "2026-10-21T16:08:47.000Z"
+    "lastModified": "2026-10-23T16:08:49.000Z"
    }
   ],
-  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。誤字を直した: 「利用可能曜日」の「人口芝」→「人工芝」（1件）",
   "columns": [
    {
     "name": "施設番号",
@@ -6096,7 +6100,8 @@
    },
    {
     "name": "利用可能曜日",
-    "type": "string"
+    "type": "string",
+    "description": "元の表記「人口芝」を「人工芝」に直した（「天然芝」と並ぶ「人工芝」の誤変換、1件）"
    },
    {
     "name": "開始時間",
