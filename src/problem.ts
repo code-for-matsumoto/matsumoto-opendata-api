@@ -19,6 +19,11 @@ export const ERROR_CODES = {
     title: "このデータセットのレコードは配信していません",
     action: "データセットはあるが status が pending か out_of_scope。detail の理由と出典ページを見て、必要なら公開元から直接取得する",
   },
+  rate_limited: {
+    status: 429,
+    title: "リクエストが多すぎます",
+    action: "Retry-After ヘッダーの秒数だけ待ってから再試行する。全件が要るならページ送りより GET /datasets/{id}/download（一括）や aggregate（集計）で回数を減らす",
+  },
   internal_error: { status: 500, title: "サーバー内部のエラーです", action: "時間をおいて再試行し、続くなら報告する" },
 } as const;
 export type ErrorCode = keyof typeof ERROR_CODES;

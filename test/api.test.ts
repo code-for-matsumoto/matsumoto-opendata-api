@@ -291,6 +291,7 @@ describe("その他", () => {
       "invalid_parameter",
       "not_found",
       "records_not_available",
+      "rate_limited",
       "internal_error",
     ]);
   });

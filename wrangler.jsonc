@@ -15,5 +15,8 @@
   }
   // 本番予定（未設定・未デプロイ）:
   // "vars": { "PUBLIC_BASE_URL": "https://api.code4matsumoto.org" },
-  // "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }]
+  // "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }],
+  // 利用回数の制限（src/ratelimit.ts の RATE_LIMIT と同じ値。namespace_id はアカウント内で一意の整数を決める）。
+  // ここ（ローカル・テスト）で有効にするとテストが上限に当たるので、本番の設定にだけ書く:
+  // "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]
 }

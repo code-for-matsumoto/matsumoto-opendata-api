@@ -92,6 +92,19 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 - サイズ（112 件合計）: CSV 8.5 MB、Parquet 1.8 MB。最大は GTFS バス1 stop-times の CSV 1.5 MB。静的アセットの上限（1 ファイル 25 MiB、Free で 20,000 ファイル）に十分収まるので R2 は使わない
 - 絞り込みはできない（絞るなら records / aggregate）
 
+## 利用回数の制限
+
+Workers の Rate Limiting バインディング（`RATE_LIMITER`、`src/ratelimit.ts`）で送信元ごとに数える。**バインディングが無ければ何もしない**（今の wrangler.jsonc・wrangler dev・テストは無し）。
+
+- 上限は `RATE_LIMIT`（60 秒あたり 120 回）。キーは `CF-Connecting-IP`（認証が無いのでほかに安定した識別子が無い。公式は共有 IP の巻き添えから IP を勧めていないので、上限は緩めにした）
+- Cloudflare の拠点ごとの概算（拠点をまたいだ合計ではなく、上限を少し超えて通ることもある）。厳密にするなら Durable Objects が要る（しない）
+- 超えたら 429 `rate_limited`（problem+json）と `Retry-After: 60`・`RateLimit: "default";r=0;t=60`・`RateLimit-Policy: "default";q=120;w=60`（IETF draft-ietf-httpapi-ratelimit-headers）、`Cache-Control: no-store`。CORS のヘッダーも付くのでブラウザから読める
+- 成功応答には `RateLimit-Policy` だけ付ける（バインディングは残り回数を返さないので `RateLimit` は 429 のときだけ）
+- OPTIONS（preflight）は数えない。`/mcp` は POST 1 回を 1 回と数え、ツールの内部呼び出し（REST）は数えない
+- OpenAPI は全操作に 429 を載せている
+
+有効にするとき（デプロイ時の操作。未実施）: 本番の wrangler 設定に `"ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]` を足してデプロイする。`namespace_id` はアカウント内で一意の整数（別の Worker と同じ値だと数を共有する）。事前に作るリソースや dashboard の操作は無い（wrangler 4.36.0 以上）。料金は公式の Rate Limiting・Workers の料金ページに別立ての記載が無く、Workers のリクエスト・CPU 時間の料金に含まれる（Free でも使える）。dashboard には表示されないので、監視は Workers Logs の 429 で見る
+
 ## MCP
 
 `/mcp` は MCP（Model Context Protocol）の Streamable HTTP エンドポイント。Cloudflare Agents SDK の `createMcpHandler`（`agents/mcp/server`）で、リクエストごとにサーバーを作る（セッション・Durable Objects なし）。旧来のクライアント（initialize から始めるもの）も受ける。`GET /mcp` は 405。
