@@ -36,8 +36,14 @@ import {
 } from "./problem.ts";
 import type { Dataset, RecordsFile, Status } from "./types.ts";
 import { aggregate, parseAggregate } from "./aggregate.ts";
+import { POLICY, RATE_LIMIT, rateLimit } from "./ratelimit.ts";
 
-type Env = { ASSETS: Fetcher; PUBLIC_BASE_URL?: string };
+type Env = {
+  ASSETS: Fetcher;
+  PUBLIC_BASE_URL?: string;
+  /** 利用回数の制限（任意。無ければ制限しない。src/ratelimit.ts） */
+  RATE_LIMITER?: RateLimit;
+};
 type Meta = Omit<RecordsFile, "records"> & { total: number };
 
 const catalog = catalogJson as Dataset[];
@@ -644,7 +650,26 @@ const notMcp =
   (mw: MiddlewareHandler): MiddlewareHandler =>
   (c, next) =>
     c.req.path === "/mcp" ? next() : mw(c, next);
-app.use("*", notMcp(cors({ origin: "*", exposeHeaders: ["ETag"] })));
+app.use(
+  "*",
+  notMcp(
+    cors({
+      origin: "*",
+      exposeHeaders: ["ETag", "RateLimit", "RateLimit-Policy", "Retry-After"],
+    }),
+  ),
+);
+// 利用回数の制限（/mcp も含む。RATE_LIMITER バインディングが無ければ何もしない）
+app.use(
+  "*",
+  rateLimit<{ Bindings: Env }>((c) =>
+    fail(
+      c,
+      "rate_limited",
+      `リクエストが多すぎます（${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで）。${RATE_LIMIT.period} 秒ほど待ってから再試行してください`,
+    ),
+  ),
+);
 // 成功応答に ETag（If-None-Match なら 304）と Cache-Control。データはデプロイでしか変わらないので短めに共有キャッシュさせる
 app.use("*", notMcp(etag()));
 app.use(
@@ -749,6 +774,30 @@ const errors = {
       },
     ),
   ),
+  429: {
+    ...pjson(
+      "rate_limited: リクエストが多すぎる（送信元ごとの上限。本番で RATE_LIMITER を有効にしたときだけ）",
+      exProblem(
+        "/datasets",
+        "rate_limited",
+        `リクエストが多すぎます（${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで）。${RATE_LIMIT.period} 秒ほど待ってから再試行してください`,
+      ),
+    ),
+    headers: {
+      "Retry-After": {
+        description: "再試行まで待つ秒数",
+        schema: { type: "integer" as const, example: RATE_LIMIT.period },
+      },
+      RateLimit: {
+        description: "残り回数と回復までの秒数（IETF draft-ietf-httpapi-ratelimit-headers）",
+        schema: { type: "string" as const, example: `"default";r=0;t=${RATE_LIMIT.period}` },
+      },
+      "RateLimit-Policy": {
+        description: "上限（q=回数、w=秒）",
+        schema: { type: "string" as const, example: POLICY },
+      },
+    },
+  },
   500: pjson(
     "internal_error: サーバー側の不具合",
     exProblem(
@@ -885,6 +934,7 @@ export const routes = {
         "入口",
       ),
       400: errors[400],
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -914,6 +964,7 @@ export const routes = {
         "エラーの種類",
       ),
       400: errors[400],
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -999,6 +1050,7 @@ export const routes = {
           },
         ),
       ),
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -1030,6 +1082,7 @@ export const routes = {
         ),
       ),
       400: errors[400],
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -1215,6 +1268,7 @@ export const routes = {
           },
         ),
       ),
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -1368,6 +1422,7 @@ export const routes = {
         "not_found: その ID のデータセットが無い / records_not_available: レコードを配信していない",
         exProblem("/datasets/nope/aggregate", "not_found", "データセット「nope」はありません。GET /datasets?q=キーワード で ID を探してください"),
       ),
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -1432,6 +1487,7 @@ export const routes = {
         "not_found: その ID のデータセットが無い / records_not_available: レコードを配信していない",
         exProblem("/datasets/nope/download", "not_found", "データセット「nope」はありません。GET /datasets?q=キーワード で ID を探してください"),
       ),
+      429: errors[429],
       500: errors[500],
     },
   }),
@@ -1791,6 +1847,7 @@ ${usage(b).join("\n")}
 ## 注意
 - レコードは公開元のデータを変換したもの。出典表記（meta.attribution.text）を表示し、加工内容は attribution.changes にある
 - 列の説明は出典のあるものだけ（推測で埋めていない）。空なら公開元のページ（sourcePageUrl）を確かめる
+- 送信元ごとの回数制限（${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回）を超えると 429 rate_limited。Retry-After の秒数だけ待つ。全件は一括ダウンロード、件数・合計は集計で回数を減らす
 `,
     200,
     { "Content-Type": "text/plain; charset=UTF-8" },
@@ -1810,6 +1867,7 @@ app.openAPIRegistry.registerPath({
       content: { "text/plain": { schema: z.string() } },
     },
     400: errors[400],
+    429: errors[429],
   },
 });
 
@@ -1818,8 +1876,10 @@ const VERSION = "0.1.0";
 app.all("/mcp", (c) => {
   const ctx = c.executionCtx as unknown as ExecutionContext;
   const origin = new URL(c.req.url).origin;
+  // 内部呼び出しは制限しない（/mcp への POST で 1 回数える）
+  const inner = { ...c.env, RATE_LIMITER: undefined };
   const call = async (path: string) =>
-    app.fetch(new Request(origin + path), c.env, ctx);
+    app.fetch(new Request(origin + path), inner, ctx);
   const host = c.env.PUBLIC_BASE_URL
     ? new URL(c.env.PUBLIC_BASE_URL).hostname
     : null;
@@ -1860,6 +1920,7 @@ app.openAPIRegistry.registerPath({
         "text/event-stream": { schema: z.string() },
       },
     },
+    429: errors[429],
   },
 });
 
@@ -1877,6 +1938,7 @@ app.openAPIRegistry.registerPath({
       z.looseObject({ openapi: z.string().openapi({ example: "3.1.0" }) }),
       "OpenAPI 3.1 ドキュメント",
     ),
+    429: errors[429],
   },
 });
 
@@ -1896,6 +1958,9 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 5. 全件を 1 ファイルで取るなら \`GET /datasets/{id}/download?format=csv|parquet|json\`（CSV は UTF-8 BOM 付き、Parquet は型付きで出典のメタデータ入り。URL は詳細の \`downloads\`）
 
 成功時は必ず \`{ "data": ..., "meta"?: ... }\`。失敗時は必ず RFC 9457 の \`application/problem+json\`（\`type\`・\`title\`・\`status\`・\`detail\`・\`instance\` と、拡張の \`code\`（固定値。Problem スキーマと GET /errors に一覧）・\`errors[]\`（パラメータごとの問題）・\`didYouMean\`（近い候補）・\`validValues\`・\`example\`（正しいリクエストの例））。未知のパラメータは黙って無視せず 400 にする。
+
+## 利用回数の制限
+送信元ごとに ${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで（Cloudflare の拠点ごとの概算）。超えると 429 \`rate_limited\` と \`Retry-After\`（秒）・\`RateLimit\`・\`RateLimit-Policy\` ヘッダー（IETF draft-ietf-httpapi-ratelimit-headers）。成功応答にも \`RateLimit-Policy\` が付く。多くの行が要るなら一括ダウンロードか集計で回数を減らす。
 
 ## MCP
 \`POST /mcp\` は MCP（Model Context Protocol）サーバーです（Streamable HTTP、状態なし）。ツール \`search_datasets\`・\`describe_dataset\`・\`query_records\`・\`aggregate_records\` は上の REST と同じ中身を返します。
