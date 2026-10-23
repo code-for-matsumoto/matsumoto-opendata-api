@@ -37,6 +37,38 @@ function seireki(w: string): number {
   return (m[1] === "H" ? 1988 : 2018) + (m[2] === "元" ? 1 : Number(m[2]));
 }
 
+/** 和暦の年・年度（H12, Ｒ5, 平成25年度, 令和元年度）→ 西暦。解釈できなければ null */
+function warekiToYear(w: string): number | null {
+  const m = w.normalize("NFKC").trim().match(/^(H|R|平成|令和)(元|\d+)(年度?)?$/);
+  if (!m) return null;
+  return (m[1] === "H" || m[1] === "平成" ? 1988 : 2018) + (m[2] === "元" ? 1 : Number(m[2]));
+}
+
+/** 「年次」「年度」列が和暦だけのとき、すぐ後ろに西暦の数値列「<列名>_西暦」を足す（元の列は残す） */
+function addSeireki(columns: Column[], records: Rec[]): { columns: Column[]; records: Rec[]; added: string[] } {
+  const added: string[] = [];
+  const out: Column[] = [];
+  for (const c of columns) {
+    out.push(c);
+    if (c.type !== "string" || !/^(年次|年度|年)$/.test(c.name) || columns.some((x) => x.name === `${c.name}_西暦`)) continue;
+    const vals = records.map((r) => r[c.name]).filter((v): v is string => typeof v === "string");
+    if (!vals.length || !vals.every((v) => warekiToYear(v) !== null)) continue;
+    const fiscal = c.name === "年度" || vals.every((v) => v.endsWith("年度"));
+    out.push({ name: `${c.name}_西暦`, type: "number", description: fiscal ? `「${c.name}」を西暦にしたもの（年度の始まる年。平成25年度→2013）` : `「${c.name}」を西暦にしたもの（H12→2000）` });
+    added.push(c.name);
+  }
+  if (!added.length) return { columns, records, added };
+  const recs = records.map((r) => {
+    const o: Rec = {};
+    for (const c of out) {
+      const base = c.name.replace(/_西暦$/, "");
+      o[c.name] = c.name !== base && added.includes(base) ? (typeof r[base] === "string" ? warekiToYear(r[base] as string) : null) : r[c.name];
+    }
+    return o;
+  });
+  return { columns: out, records: recs, added };
+}
+
 export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> = {
   // LinkData の #LINK 形式 TSV。月次ファイルは「基準年月」列を足して縦に連結
   linkdata(files) {
@@ -54,7 +86,10 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
       columns = r.columns;
       all.push(...r.records);
     }
-    return { columns, records: all, processing: files.length > 1 ? "LinkDataのTSVをJSONに変換し、月別ファイルを「基準年月」列付きで連結。空欄はnull、数値だけの列は数値型に変換" : "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換" };
+    const sr = addSeireki(columns, all);
+    const notes = [files.length > 1 ? "LinkDataのTSVをJSONに変換し、月別ファイルを「基準年月」列付きで連結。空欄はnull、数値だけの列は数値型に変換" : "LinkDataのTSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換"];
+    if (sr.added.length) notes.push(`和暦の${sr.added.map((n) => `「${n}」`).join("")}に西暦の数値列（${sr.added.map((n) => `${n}_西暦`).join("、")}）を追加（元の列はそのまま）`);
+    return { columns: sr.columns, records: sr.records, processing: notes.join("。") };
   },
   // 松本デジタルまっぷの CSV（UTF-8 BOM付き）。複数ファイルは同じ列構成なら連結
   "wagmap-csv"(files) {

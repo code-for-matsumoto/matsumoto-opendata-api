@@ -66,6 +66,17 @@ describe("GET /datasets/:id/records", () => {
     expect(r["年"]).toBe(2025);
   });
 
+  it("許可番号は指数表記でなく桁どおりの文字列", async () => {
+    const { body } = await get("/datasets/haikibutsu-shobun/records?limit=1000");
+    for (const r of body.data) expect(r["許可番号"]).toMatch(/^\d{10,11}$/);
+  });
+
+  it("和暦だけの年度に西暦の数値列がある", async () => {
+    const { body } = await get("/datasets/kenchiku-kensuu/records?limit=1000");
+    const r = body.data.find((x: any) => x["年度"] === "令和元年度");
+    expect(r["年度_西暦"]).toBe(2019);
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);
