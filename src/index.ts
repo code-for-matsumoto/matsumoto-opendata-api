@@ -5,6 +5,7 @@ import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { cors } from "hono/cors";
 import catalogJson from "../data/catalog.json";
 import indexJson from "../data/records-index.json";
+import { applyRecordFilter, matchesAll, norm, parseRecordFilter, terms, unknownParams } from "./search.ts";
 import type { Dataset, RecordsFile, Status } from "./types.ts";
 
 type Env = { ASSETS: Fetcher; PUBLIC_BASE_URL?: string };
@@ -19,7 +20,7 @@ const statusOf = (d: Dataset): Status => (index[d.id] ? "served" : d.license.ope
 // ---- エラー ----
 /** error.code の一覧。意味と次にすべきことは OpenAPI の Error スキーマに載る */
 export const ERROR_CODES = {
-  invalid_parameter: "400。クエリの値が不正（message に項目名と理由）。値を直して再リクエストする",
+  invalid_parameter: "400。クエリの値が不正（未知のパラメータ、範囲外、存在しない列名など。message に項目名・理由・使える列名）。値を直して再リクエストする",
   not_found: "404。そのパス・データセット ID が無い。GET /datasets で ID を確かめる",
   records_not_available:
     "404。データセットはあるがレコードを配信していない（status が pending か out_of_scope）。message の理由と出典ページを見て、必要なら公開元から直接取得する",
@@ -247,10 +248,17 @@ export const routes = {
     tags: ["datasets"],
     summary: "データセット一覧",
     description:
-      "松本市が公開するデータセットの一覧（オープンデータでないものも含む）。最初にここで ID と status を調べ、served のものは links.records からレコードを取得する。ページングは無く全件を返す",
+      "松本市が公開するデータセットの一覧（オープンデータでないものも含む）。最初にここで ID と status を調べ、served のものは links.records からレコードを取得する。q と各条件で絞り込める（条件はすべて AND）。ページングは無く該当する全件を返す",
     request: {
       query: z.object({
-        status: StatusSchema.optional().openapi({ description: "status で絞り込む。省略時は全件" }),
+        q: z.string().optional().openapi({
+          description: "キーワード。ID・タイトル・説明・分類・公開元・形式・列名・列の説明の部分一致。空白区切りは AND。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
+          example: "人口",
+        }),
+        status: StatusSchema.optional().openapi({ description: "status で絞り込む（配信中だけなら served）。省略時は全件" }),
+        category: z.string().optional().openapi({ description: "分類の完全一致（data[].category の値。q と同じく正規化して比べる）", example: "人口・世帯" }),
+        format: z.string().optional().openapi({ description: "公開元の提供形式の部分一致（例 CSV、PDF、GTFS）", example: "CSV" }),
+        source: DetailSchema.shape.source.optional().openapi({ description: "取得元の種類で絞り込む" }),
       }),
     },
     responses: {
@@ -267,7 +275,7 @@ export const routes = {
         "一覧",
         exDataset && { data: [summary(exDataset, EX_BASE)], meta: { total: 1, counts: countStatus() } },
       ),
-      400: json(ErrorSchema, "invalid_parameter: status の値が不正", err("invalid_parameter", 'status: Invalid option: expected one of "served"|"pending"|"out_of_scope"')),
+      400: json(ErrorSchema, "invalid_parameter: status / source の値が不正、または未知のパラメータ", err("invalid_parameter", 'status: Invalid option: expected one of "served"|"pending"|"out_of_scope"')),
       500: errors[500],
     },
   }),
@@ -293,6 +301,7 @@ export const routes = {
     summary: "レコード（ページング）",
     description:
       "status が served のデータセットのレコード。data の各要素の形はデータセットごとに異なり、meta.columns（GET /datasets/{id} の columns と同じ）か components.schemas の `Record_<id>` に列ごとの型・説明がある。" +
+      "q（全列の部分一致）、filter[列名]=値（完全一致）、min[列名] / max[列名]（数値列の以上・以下）で絞り込める。条件はすべて AND で、meta.total は絞り込み後の件数。列名は meta.columns の name。" +
       "全件ほしいときは meta.nextOffset が null になるまで offset に nextOffset を入れて繰り返す。使うときは meta.attribution.text を表示する（CC BY）",
     request: {
       params: IdParam,
@@ -304,7 +313,36 @@ export const routes = {
           .max(1000)
           .default(100)
           .openapi({ description: "1 ページの件数。1〜1000（既定 100）", example: 100 }),
-        offset: z.coerce.number().int().min(0).default(0).openapi({ description: "先頭から何件飛ばすか。0 以上（既定 0）。前の応答の meta.nextOffset を入れる", example: 0 }),
+        offset: z.coerce.number().int().min(0).default(0).openapi({ description: "先頭から何件飛ばすか。0 以上（既定 0）。前の応答の meta.nextOffset を入れる（絞り込み条件は同じまま）", example: 0 }),
+        q: z.string().optional().openapi({
+          description: "キーワード。どれかの列の値に部分一致する行（空白区切りは AND）。全角半角・大文字小文字・ひらがなカタカナの違いは無視する",
+          example: "0歳",
+        }),
+        filter: z
+          .record(z.string(), z.string())
+          .optional()
+          .openapi({
+            param: { style: "deepObject", explode: true },
+            description:
+              "列ごとの完全一致。`filter[列名]=値`（列名・値は URL エンコードする。例 `filter%5B%E5%B9%B4%E9%BD%A2%5D=0%E6%AD%B3` は filter[年齢]=0歳）。同じ列を繰り返すと OR。文字列は q と同じ正規化で比べ、数値列は数値として比べる。存在しない列名は 400（使える列名を message に返す）",
+            example: { 基準年月: "2026-08" },
+          }),
+        min: z
+          .record(z.string(), z.string())
+          .optional()
+          .openapi({
+            param: { style: "deepObject", explode: true },
+            description: "数値列の下限（以上）。`min[列名]=数値`。値が null の行は対象外。文字列の列に使うと 400",
+            example: { 総数: "1000" },
+          }),
+        max: z
+          .record(z.string(), z.string())
+          .optional()
+          .openapi({
+            param: { style: "deepObject", explode: true },
+            description: "数値列の上限（以下）。`max[列名]=数値`。値が null の行は対象外。文字列の列に使うと 400",
+            example: { 総数: "2000" },
+          }),
       }),
     },
     responses: {
@@ -313,7 +351,7 @@ export const routes = {
           data: z.array(RecordSchema),
           meta: z.object({
             datasetId: z.string().openapi({ description: "データセット ID" }),
-            total: z.number().int().openapi({ description: "全レコード数" }),
+            total: z.number().int().openapi({ description: "絞り込み後のレコード数" }),
             limit: z.number().int().openapi({ description: "適用した limit" }),
             offset: z.number().int().openapi({ description: "適用した offset" }),
             nextOffset: z.number().int().nullable().openapi({ description: "次ページの offset。最後のページなら null" }),
@@ -338,7 +376,7 @@ export const routes = {
             },
           },
       ),
-      400: json(ErrorSchema, "invalid_parameter: limit / offset が範囲外・整数でない", err("invalid_parameter", "limit: Too big: expected number to be <=1000")),
+      400: json(ErrorSchema, "invalid_parameter: limit / offset が範囲外・整数でない、存在しない列名、数値列に数値でない値、文字列の列に min / max、未知のパラメータ", err("invalid_parameter", "filter[地区]: 列「地区」はありません。使える列: 年齢, 総数, 男, 女, 基準年月")),
       404: json(
         ErrorSchema,
         "not_found: その ID のデータセットが無い / records_not_available: データセットはあるがレコードを配信していない（理由と出典ページは message）",
@@ -348,6 +386,13 @@ export const routes = {
     },
   }),
 };
+
+// 一覧の q の検索対象（起動時に 1 回だけ作る）
+const haystacks = catalog.map((d) =>
+  norm(
+    [d.id, d.title, d.description ?? "", d.category, d.publisher, d.format, ...(index[d.id]?.columns ?? []).flatMap((c) => [c.name, c.description ?? ""])].join("\u0000"),
+  ),
+);
 
 function countStatus() {
   const counts = { served: 0, pending: 0, out_of_scope: 0 };
@@ -370,10 +415,20 @@ app.openapi(routes.root, (c) => {
 });
 
 app.openapi(routes.listDatasets, (c) => {
-  const { status } = c.req.valid("query");
+  const unknown = unknownParams(c.req.url, ["q", "status", "category", "format", "source"]);
+  if (unknown.length) return c.json(err("invalid_parameter", `${unknown.join(", ")}: 未知のパラメータです。使えるのは q, status, category, format, source`), 400);
+  const { q, status, category, format, source } = c.req.valid("query");
+  const ts = terms(q);
   const b = base(c);
   const all = catalog.map((d) => summary(d, b));
-  const data = status ? all.filter((s) => s.status === status) : all;
+  const data = all.filter(
+    (s, i) =>
+      (!status || s.status === status) &&
+      (!category || norm(s.category) === norm(category)) &&
+      (!format || norm(catalog[i].format).includes(norm(format))) &&
+      (!source || catalog[i].source === source) &&
+      matchesAll(haystacks[i], ts),
+  );
   return c.json({ data, meta: { total: data.length, counts: countStatus() } }, 200);
 });
 
@@ -391,10 +446,15 @@ app.openapi(routes.listRecords, async (c) => {
     const why = d.license.openData ? "オープンデータだがまだ整備していない" : `オープンデータとして公開されていない（ライセンス: ${d.license.name}）`;
     return c.json(err("records_not_available", `このデータセットのレコードは配信していません: ${why}。出典ページ: ${d.sourcePageUrl}`), 404);
   }
+  const unknown = unknownParams(c.req.url, ["limit", "offset", "q"], ["filter", "min", "max"]);
+  if (unknown.length)
+    return c.json(err("invalid_parameter", `${unknown.join(", ")}: 未知のパラメータです。使えるのは limit, offset, q, filter[列名], min[列名], max[列名]`), 400);
+  const { limit, offset, q } = c.req.valid("query");
+  const filter = parseRecordFilter(c.req.url, q, m.columns);
+  if (typeof filter === "string") return c.json(err("invalid_parameter", filter), 400);
   const res = await c.env.ASSETS.fetch(`https://assets.local/${d.id}.json`);
   if (!res.ok) throw new Error(`asset ${d.id}: ${res.status}`);
-  const { records } = (await res.json()) as RecordsFile;
-  const { limit, offset } = c.req.valid("query");
+  const records = applyRecordFilter(((await res.json()) as RecordsFile).records, filter);
   const next = offset + limit < records.length ? offset + limit : null;
   return c.json(
     {
