@@ -83,6 +83,8 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 ## 一括ダウンロード
 
+**データセット全体を分析するなら、records をページ送りせずこれを 1 回だけ取る**（`/`・llms.txt・OpenAPI・MCP の説明と 429 の detail でもそう案内する）。
+
 `GET /datasets/{id}/download?format=csv|parquet|json`（既定 `csv`）は全レコードを 1 ファイルで返す（ページ送り不要、`Content-Disposition: attachment`）。URL は詳細の `downloads` にもある（served 以外は null）。
 
 - CSV: RFC 4180、UTF-8（BOM 付き）・CRLF、1 行目は列名、null は空欄。Excel でそのまま開ける
@@ -94,16 +96,17 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 ## 利用回数の制限
 
-Workers の Rate Limiting バインディング（`RATE_LIMITER`、`src/ratelimit.ts`）で送信元ごとに数える。**バインディングが無ければ何もしない**（今の wrangler.jsonc・wrangler dev・テストは無し）。
+Workers の Rate Limiting バインディング（`RATE_LIMITER`、`src/ratelimit.ts`）で送信元ごとに数える。**本番（wrangler.jsonc の `env.production`）だけ有効**。バインディングが無ければ何もしない（トップレベルの設定・`npm run dev`・テストは無し）。
 
-- 上限は `RATE_LIMIT`（60 秒あたり 120 回）。キーは `CF-Connecting-IP`（認証が無いのでほかに安定した識別子が無い。公式は共有 IP の巻き添えから IP を勧めていないので、上限は緩めにした）
+- 上限は送信元 IP ごとに 60 秒あたり 600 回（オーナーの決定）。値は `src/ratelimit-config.ts` の `RATE_LIMIT` と `wrangler.jsonc` の `env.production.ratelimits` の 2 か所にあり、テストの前に `scripts/test-setup.ts` が食い違いを検出する（Worker は実行時にバインディングの上限を読めないので 1 か所にできない）
+- キーは `CF-Connecting-IP`（認証が無いのでほかに安定した識別子が無い。公式は共有 IP の巻き添えから IP を勧めていないので、上限は緩めにした）
 - Cloudflare の拠点ごとの概算（拠点をまたいだ合計ではなく、上限を少し超えて通ることもある）。厳密にするなら Durable Objects が要る（しない）
-- 超えたら 429 `rate_limited`（problem+json）と `Retry-After: 60`・`RateLimit: "default";r=0;t=60`・`RateLimit-Policy: "default";q=120;w=60`（IETF draft-ietf-httpapi-ratelimit-headers）、`Cache-Control: no-store`。CORS のヘッダーも付くのでブラウザから読める
+- 超えたら 429 `rate_limited`（problem+json）と `Retry-After: 60`・`RateLimit: "default";r=0;t=60`・`RateLimit-Policy: "default";q=600;w=60`（IETF draft-ietf-httpapi-ratelimit-headers）、`Cache-Control: no-store`。detail で一括ダウンロードを勧める。CORS のヘッダーも付くのでブラウザから読める
 - 成功応答には `RateLimit-Policy` だけ付ける（バインディングは残り回数を返さないので `RateLimit` は 429 のときだけ）
 - OPTIONS（preflight）は数えない。`/mcp` は POST 1 回を 1 回と数え、ツールの内部呼び出し（REST）は数えない
 - OpenAPI は全操作に 429 を載せている
 
-有効にするとき（デプロイ時の操作。未実施）: 本番の wrangler 設定に `"ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]` を足してデプロイする。`namespace_id` はアカウント内で一意の整数（別の Worker と同じ値だと数を共有する）。事前に作るリソースや dashboard の操作は無い（wrangler 4.36.0 以上）。料金は公式の Rate Limiting・Workers の料金ページに別立ての記載が無く、Workers のリクエスト・CPU 時間の料金に含まれる（Free でも使える）。dashboard には表示されないので、監視は Workers Logs の 429 で見る
+設定: `env.production` に `"ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } }]`（[Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)）。`namespace_id` はアカウント内で一意の整数（別の Worker と同じ値だと数を共有する）。事前に作るリソースや dashboard の操作は無い（wrangler 4.36.0 以上）。料金は公式の Rate Limiting・Workers の料金ページに別立ての記載が無く、Workers のリクエスト・CPU 時間の料金に含まれる（Free でも使える）。dashboard には表示されないので、監視は Workers Logs の 429 で見る
 
 ## MCP
 

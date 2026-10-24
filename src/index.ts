@@ -38,6 +38,9 @@ import type { Dataset, RecordsFile, Status } from "./types.ts";
 import { aggregate, parseAggregate } from "./aggregate.ts";
 import { POLICY, RATE_LIMIT, rateLimit } from "./ratelimit.ts";
 
+/** 429 の detail。ページ送りで回数を使う代わりに一括ダウンロードを勧める */
+const RATE_LIMITED_DETAIL = `リクエストが多すぎます（${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで）。${RATE_LIMIT.period} 秒ほど待ってから再試行してください。データセット全体が要るなら、records をページ送りせず GET /datasets/{id}/download?format=csv|parquet|json で 1 回で取ってください`;
+
 type Env = {
   ASSETS: Fetcher;
   PUBLIC_BASE_URL?: string;
@@ -666,7 +669,7 @@ app.use(
     fail(
       c,
       "rate_limited",
-      `リクエストが多すぎます（${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで）。${RATE_LIMIT.period} 秒ほど待ってから再試行してください`,
+      RATE_LIMITED_DETAIL,
     ),
   ),
 );
@@ -776,11 +779,11 @@ const errors = {
   ),
   429: {
     ...pjson(
-      "rate_limited: リクエストが多すぎる（送信元ごとの上限。本番で RATE_LIMITER を有効にしたときだけ）",
+      `rate_limited: リクエストが多すぎる（送信元 IP ごとに ${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回。本番だけ）`,
       exProblem(
         "/datasets",
         "rate_limited",
-        `リクエストが多すぎます（${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで）。${RATE_LIMIT.period} 秒ほど待ってから再試行してください`,
+        RATE_LIMITED_DETAIL,
       ),
     ),
     headers: {
@@ -1093,7 +1096,7 @@ export const routes = {
     tags: ["records"],
     summary: "レコード（絞り込み・列の選択・ページ送り）",
     description:
-      "status が served のデータセットのレコード。data の各要素の形はデータセットごとに異なり、meta.columns（GET /datasets/{id} の columns と同じ）か components.schemas の `Record_<id>` に列ごとの型・説明がある。" +
+      "status が served のデータセットのレコード。データセット全体を分析するなら、ページ送りせず GET /datasets/{id}/download?format=csv|parquet|json を 1 回だけ取る。data の各要素の形はデータセットごとに異なり、meta.columns（GET /datasets/{id} の columns と同じ）か components.schemas の `Record_<id>` に列ごとの型・説明がある。" +
       "q（全列の部分一致）、filter[列名]=値（完全一致）、min[列名] / max[列名]（数値・日付・時刻の列の以上・以下）で絞り込める。条件はすべて AND で、meta.total は絞り込み後の件数。列名は meta.columns の name。" +
       "fields で返す列を選べる。既定は 50 件で、続きは meta.hasMore が true の間 links.next（cursor 付きの URL）をたどる（offset でも可）。結果が複数ページになる最初のページでは meta.hints に列ごとの値の例と数値の範囲を返す。" +
       "使うときは meta.attribution.text を表示する（CC BY）",
@@ -1433,7 +1436,7 @@ export const routes = {
     tags: ["records"],
     summary: "全レコードの一括ダウンロード（CSV / Parquet / JSON）",
     description:
-      "status が served のデータセットの全レコードを 1 ファイルで返す（ページ送り不要）。列の順と型は GET /datasets/{id} の columns と同じ。" +
+      "status が served のデータセットの全レコードを 1 ファイルで返す（ページ送り不要）。データセット全体を分析するときは records のページ送りよりこちらを先に使う（1 回で済む）。列の順と型は GET /datasets/{id} の columns と同じ。" +
       "csv: RFC 4180、UTF-8（BOM 付き）・CRLF、1 行目は列名、null は空欄。parquet: integer / year は INT64、number は DOUBLE、それ以外（日付・時刻も ISO の文字列）は UTF-8 文字列。ファイルのメタデータ（key-value）に出典・ライセンス・取得日・加工内容。json: 配信の元ファイル（records と columns・取得日・加工内容）。" +
       "絞り込みはできない（絞るなら records か aggregate）。使うときは GET /datasets/{id} の attribution.text を表示する（CC BY）",
     request: {
@@ -1538,9 +1541,9 @@ const noParams = (c: Ctx) => {
 const usage = (b: string) => [
   `1. GET ${b}/datasets?q=キーワード&status=served でデータセットを探す（id と status を見る）`,
   `2. GET ${b}/datasets/{id} で列定義（columns: 型・説明・単位・コード表）・ライセンス・出典を確かめる`,
-  `3. GET ${b}/datasets/{id}/records?filter[列名]=値&min[列名]=値&fields=列,列 でレコードを取る。続きは meta.hasMore が true の間 links.next をたどる`,
-  `4. 件数・合計・平均などは GET ${b}/datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列 でサーバーに集計させる（groupBy=列 だけなら値ごとの件数）`,
-  `5. 全件を 1 ファイルで欲しいときは GET ${b}/datasets/{id}/download?format=csv|parquet|json（URL は詳細の downloads）`,
+  `3. データセット全体を分析するなら、records をページ送りせず GET ${b}/datasets/{id}/download?format=csv|parquet|json を 1 回だけ取る（URL は詳細の downloads）`,
+  `4. 一部の行だけなら GET ${b}/datasets/{id}/records?filter[列名]=値&min[列名]=値&fields=列,列 で絞って取る。続きは meta.hasMore が true の間 links.next をたどる`,
+  `5. 件数・合計・平均などは GET ${b}/datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列 でサーバーに集計させる（groupBy=列 だけなら値ごとの件数）`,
   "6. 使うときは meta.attribution.text（出典表記）を表示する（CC BY 4.0）",
   `7. 失敗時は application/problem+json。code・errors[].didYouMean・example を見て直す（一覧は ${b}/errors）`,
 ];
@@ -1953,9 +1956,10 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 ## 使い方
 1. \`GET /datasets\` で ID と \`status\` を調べる（\`?status=served\` で配信中だけ）
 2. \`GET /datasets/{id}\` で説明・列定義（\`columns\`）・ライセンス・出典を確認する
-3. \`GET /datasets/{id}/records\` でレコードを取得する。\`filter[列名]\`・\`min[列名]\`・\`max[列名]\`・\`q\` で絞り、\`fields\` で列を選ぶ。続きは \`meta.hasMore\` が true の間 \`links.next\` をたどる（既定 50 件、\`limit\` は最大 1000）
-4. 件数・合計・平均・最小・最大・種類数は \`GET /datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列\` でサーバーに集計させる（全件をページ送りで取って数えなくてよい）
-5. 全件を 1 ファイルで取るなら \`GET /datasets/{id}/download?format=csv|parquet|json\`（CSV は UTF-8 BOM 付き、Parquet は型付きで出典のメタデータ入り。URL は詳細の \`downloads\`）
+3. データセット全体を分析するなら、records をページ送りせず \`GET /datasets/{id}/download?format=csv|parquet|json\` を 1 回だけ取る（下の 6）
+4. 一部の行だけなら \`GET /datasets/{id}/records\` でレコードを取得する。\`filter[列名]\`・\`min[列名]\`・\`max[列名]\`・\`q\` で絞り、\`fields\` で列を選ぶ。続きは \`meta.hasMore\` が true の間 \`links.next\` をたどる（既定 50 件、\`limit\` は最大 1000）
+5. 件数・合計・平均・最小・最大・種類数は \`GET /datasets/{id}/aggregate?groupBy=列&metrics=count,sum:列\` でサーバーに集計させる（全件をページ送りで取って数えなくてよい）
+6. 全件を 1 ファイルで取るなら \`GET /datasets/{id}/download?format=csv|parquet|json\`（CSV は UTF-8 BOM 付き、Parquet は型付きで出典のメタデータ入り。URL は詳細の \`downloads\`）
 
 成功時は必ず \`{ "data": ..., "meta"?: ... }\`。失敗時は必ず RFC 9457 の \`application/problem+json\`（\`type\`・\`title\`・\`status\`・\`detail\`・\`instance\` と、拡張の \`code\`（固定値。Problem スキーマと GET /errors に一覧）・\`errors[]\`（パラメータごとの問題）・\`didYouMean\`（近い候補）・\`validValues\`・\`example\`（正しいリクエストの例））。未知のパラメータは黙って無視せず 400 にする。
 

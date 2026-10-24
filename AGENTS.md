@@ -5,8 +5,9 @@ API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)、�
 
 ## 絶対に守ること
 
-- **デプロイしない**。`wrangler deploy`（`--dry-run` を除く）、Cloudflare のリソース作成、ドメイン設定、本番環境への操作は、オーナーの明示的な指示があるまでしない。予定ドメイン `api.code4matsumoto.org` は `wrangler.jsonc` にコメントで書いてあるだけ
-- **main に直接 push しない・force push しない**。作業はブランチを切り、PR を出す（`feat/…`, `data/…`, `fix/…`, `docs/…`）
+- **ブランチ**: `develop` が普段の作業先（既定のブランチ）、`main` が本番。PR は `develop` に出す。**`main` へのマージは本番リリースで、オーナーの承認が要る**（Workers Builds が `main` を `api.code4matsumoto.org` に自動でデプロイする。[docs/DEPLOY.md](docs/DEPLOY.md)）
+- **手でデプロイしない**。`wrangler deploy`（`--dry-run` を除く）、Cloudflare のアカウント・ダッシュボード・ドメインの変更は、オーナーの明示的な指示があるまでしない
+- **main・develop に直接 push しない・force push しない**。作業はブランチを切り、`develop` への PR を出す（`feat/…`, `data/…`, `fix/…`, `docs/…`）
 - **オープンデータとして明示されたものだけ配信する**（下の「ライセンスのルール」）
 - 秘密情報・`node_modules`・`.wrangler` などをコミットしない（`.gitignore` 済み）
 
@@ -60,7 +61,8 @@ src/types.ts             catalog / records の型
 src/search.ts            検索・絞り込み・ページ送り（q / filter / min / max / fields / cursor）
 src/problem.ts           エラー応答（RFC 9457 problem+json）と近い候補（didYouMean）
 src/aggregate.ts         集計（/datasets/:id/aggregate の groupBy / metrics / sort）
-src/ratelimit.ts         利用回数の制限（RATE_LIMITER バインディング。無ければ何もしない。429 rate_limited・Retry-After・RateLimit ヘッダー）
+src/ratelimit.ts         利用回数の制限（RATE_LIMITER バインディング。本番だけ。無ければ何もしない。429 rate_limited・Retry-After・RateLimit ヘッダー）
+src/ratelimit-config.ts  上限の値（60 秒 600 回。wrangler.jsonc の env.production.ratelimits と同じにする。scripts/test-setup.ts が検査）
 src/mcp.ts               MCP ツール（/mcp。REST を内部で呼ぶだけ。ロジックを足すなら REST 側に）
 test/api.test.ts         API テスト
 test/ratelimit.test.ts   利用回数の制限（バインディングをモックにして app.fetch を直接呼ぶ）

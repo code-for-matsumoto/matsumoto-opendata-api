@@ -3,7 +3,7 @@
 #   有効にするときは `git mv docs/ci/data-check.yml .github/workflows/` して PR にする（docs/DATA_CHECK.md「GitHub Actions」）
 # 1. 全件照合して、照合の記録（docs/checks/<日付>.md）だけの PR を作る
 # 2. NG があれば、そのデータだけ作り直した「データ更新」の PR を別に下書きで作る（中身は人が確かめてからマージ）
-# デプロイはしない。main には push しない（ブランチを作って PR にする）
+# デプロイはしない。main・develop には push しない（ブランチを作って develop への PR にする。main へのマージは本番リリース）
 name: データチェック
 
 on:
@@ -71,7 +71,7 @@ jobs:
             echo "記録の「判断・対応」は人が書く（docs/DATA_CHECK.md「差分が出たとき」）。NG があればデータ更新の下書き PR を別に作っている。"
             echo "実行ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } > /tmp/body.md
-          gh pr create --base main --head "$b" --title "データチェックの記録 $d" --body-file /tmp/body.md
+          gh pr create --base develop --head "$b" --title "データチェックの記録 $d" --body-file /tmp/body.md
 
       - name: データ更新の PR（NG があったときだけ。下書き）
         if: steps.check.outputs.exit != '0'
@@ -102,4 +102,4 @@ jobs:
             echo '```'
             echo "実行ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } > /tmp/body.md
-          gh pr create --draft --base main --head "$b" --title "データ更新 $d（チェックの NG 分）" --body-file /tmp/body.md
+          gh pr create --draft --base develop --head "$b" --title "データ更新 $d（チェックの NG 分）" --body-file /tmp/body.md

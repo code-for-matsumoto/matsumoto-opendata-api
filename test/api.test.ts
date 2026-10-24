@@ -150,64 +150,104 @@ describe("GET /datasets/:id/records", () => {
 
   it("緯度・経度が2組ずれる行は、正しいとみられる組と根拠が付く（元の2組は残す）", async () => {
     const { body } = await get("/datasets/wagmap-123/records?limit=100");
-    const r = body.data.find((x: any) => x.施設名 === "デイサービスセンター　ツクイ松本");
+    const r = body.data.find(
+      (x: any) => x.施設名 === "デイサービスセンター　ツクイ松本",
+    );
     expect(r.緯度経度_採用).toBe(2);
     expect(r.緯度経度_採用_根拠).toContain("井川城三丁目4番43号");
     expect(r.緯度).toBe(36.238038);
-    const ok = body.data.find((x: any) => x.施設名 === "特別養護老人ホーム　岡田の里");
+    const ok = body.data.find(
+      (x: any) => x.施設名 === "特別養護老人ホーム　岡田の里",
+    );
     expect(ok.緯度経度_採用).toBeNull();
     expect(ok.緯度経度_採用_根拠).toBeNull();
     const all = (await get("/datasets/wagmap-67/records?limit=100")).body.data;
-    const open = all.filter((x: any) => x.緯度経度_採用 === null && x.緯度経度_採用_根拠 !== null);
+    const open = all.filter(
+      (x: any) => x.緯度経度_採用 === null && x.緯度経度_採用_根拠 !== null,
+    );
     expect(open.length).toBe(13);
-    expect(all.find((x: any) => x.施設名 === "沢渡駐車場(第1駐車場)").緯度経度_採用).toBe(2);
+    expect(
+      all.find((x: any) => x.施設名 === "沢渡駐車場(第1駐車場)").緯度経度_採用,
+    ).toBe(2);
   });
 
   it("単位付きの値・切れた列名・町会名の字の違いを直す（元の表記は残す）", async () => {
-    const kaigo = (await get("/datasets/wagmap-34/records?limit=1000")).body.data;
+    const kaigo = (await get("/datasets/wagmap-34/records?limit=1000")).body
+      .data;
     const nine = kaigo.find((x: any) => x.定員_注記 === "1ユニット9名");
     expect(nine.定員).toBe(9);
     expect(kaigo.find((x: any) => x.定員_注記 === "18名").定員).toBe(18);
-    const multi = kaigo.find((x: any) => x.定員_注記 === "登録29、通い15、宿泊9");
+    const multi = kaigo.find(
+      (x: any) => x.定員_注記 === "登録29、通い15、宿泊9",
+    );
     expect(multi.定員).toBeNull();
     expect(kaigo.some((x: any) => typeof x.定員 === "string")).toBe(false);
-    const nouchi = (await get("/datasets/nouchi-tenyo/records?limit=1")).body.data[0];
+    const nouchi = (await get("/datasets/nouchi-tenyo/records?limit=1")).body
+      .data[0];
     expect(nouchi.その他の敷設用地件数).toBe(8);
     expect(nouchi["その他の敷設用地面積(㎡)"]).toBe(1787);
     expect("道路敷地面積(㎡)_2" in nouchi).toBe(false);
-    const toku = (await get("/datasets/tokubetsu-haikibutsu-unpan/records")).body.data[0];
+    const toku = (await get("/datasets/tokubetsu-haikibutsu-unpan/records"))
+      .body.data[0];
     expect("積替え保管なし　許可品目の限定あり" in toku).toBe(true);
-    expect((await get("/datasets/wagmap-67/records?limit=1")).body.data[0].想定収容人数).toBe("1,820");
+    expect(
+      (await get("/datasets/wagmap-67/records?limit=1")).body.data[0]
+        .想定収容人数,
+    ).toBe("1,820");
     const hinan = (await get("/datasets/wagmap-66/records?limit=1000")).body;
-    expect(hinan.data.filter((x: any) => x["洪水（100年に1度）"] === "○")).toHaveLength(122);
-    expect(hinan.meta.columns.find((c: any) => c.name === "洪水（100年に1度）").description).toContain("想定収容人");
+    expect(
+      hinan.data.filter((x: any) => x["洪水（100年に1度）"] === "○"),
+    ).toHaveLength(122);
+    expect(
+      hinan.meta.columns.find((c: any) => c.name === "洪水（100年に1度）")
+        .description,
+    ).toContain("想定収容人");
     const basho = (await get("/datasets/wagmap-67/records?limit=1000")).body;
     expect("崖崩れ_土" in basho.data[0]).toBe(false);
-    expect(basho.meta.columns.find((c: any) => c.name === "崖崩れ・土石流・地滑り").description).toContain("崖崩れ、土石流及び地滑り");
-    const nittei = (await get("/datasets/gomi-shushu-nittei/records?limit=100")).body.data.map((x: any) => x.町会名).join("・");
+    expect(
+      basho.meta.columns.find((c: any) => c.name === "崖崩れ・土石流・地滑り")
+        .description,
+    ).toContain("崖崩れ、土石流及び地滑り");
+    const nittei = (
+      await get("/datasets/gomi-shushu-nittei/records?limit=100")
+    ).body.data
+      .map((x: any) => x.町会名)
+      .join("・");
     expect(nittei).toContain("東源池");
     expect(nittei).toContain("寺家");
     expect(nittei).not.toContain("竹淵");
   });
 
   it("料金_基本を円の数値にする（無料は0、未定は null、元の表記は注記）", async () => {
-    const pf = (await get("/datasets/public-facility/records?limit=1000")).body.data;
-    expect(pf.find((x: any) => x.料金_基本_注記 === "310円").料金_基本).toBe(310);
+    const pf = (await get("/datasets/public-facility/records?limit=1000")).body
+      .data;
+    expect(pf.find((x: any) => x.料金_基本_注記 === "310円").料金_基本).toBe(
+      310,
+    );
     expect(pf.find((x: any) => x.料金_基本_注記 === "無料").料金_基本).toBe(0);
     const w24 = (await get("/datasets/wagmap-24/records?limit=1000")).body.data;
-    expect(w24.find((x: any) => x.料金_基本_注記 === "未定").料金_基本).toBeNull();
+    expect(
+      w24.find((x: any) => x.料金_基本_注記 === "未定").料金_基本,
+    ).toBeNull();
     expect(w24.some((x: any) => typeof x.料金_基本 === "string")).toBe(false);
     const meta = (await get("/datasets/wagmap-33/records")).body.meta;
-    expect(meta.columns.find((c: any) => c.name === "料金_基本").unit).toBe("円");
+    expect(meta.columns.find((c: any) => c.name === "料金_基本").unit).toBe(
+      "円",
+    );
   });
 
   it("許可番号の先頭の0が落ちた10桁の値は0を補って11桁にする", async () => {
     for (const id of ["haikibutsu-unpan", "haikibutsu-shobun"]) {
-      const nums = (await get(`/datasets/${id}/records?limit=1000`)).body.data.map((x: any) => x.許可番号);
+      const nums = (
+        await get(`/datasets/${id}/records?limit=1000`)
+      ).body.data.map((x: any) => x.許可番号);
       expect(nums.every((n: string) => /^\d{11}$/.test(n))).toBe(true);
     }
-    const shobun = (await get("/datasets/haikibutsu-shobun/records?limit=1000")).body.data;
-    expect(shobun.filter((x: any) => x.許可番号 === "02024143821")).toHaveLength(6);
+    const shobun = (await get("/datasets/haikibutsu-shobun/records?limit=1000"))
+      .body.data;
+    expect(
+      shobun.filter((x: any) => x.許可番号 === "02024143821"),
+    ).toHaveLength(6);
   });
 
   it("配信していないデータは理由付きの 404", async () => {
@@ -382,6 +422,18 @@ describe("その他", () => {
     const text = await llms.text();
     expect(text.startsWith("# ")).toBe(true);
     expect(text).toContain("http://example.com/openapi.json");
+    // データセット全体なら一括ダウンロードを先に、の案内（入口・llms.txt・OpenAPI）
+    const bulk =
+      "records をページ送りせず GET http://example.com/datasets/{id}/download?format=csv|parquet|json";
+    expect(root.usage.join("\n")).toContain(bulk);
+    expect(text).toContain(bulk);
+    const spec = (await get("/openapi.json")).body;
+    expect(spec.paths["/datasets/{id}/records"].get.description).toContain(
+      "ページ送りせず GET /datasets/{id}/download",
+    );
+    expect(spec.paths["/datasets/{id}/download"].get.description).toContain(
+      "records のページ送りよりこちらを先に",
+    );
   });
 
   it("成功応答に ETag と Cache-Control、If-None-Match で 304、エラーは no-store", async () => {
@@ -404,7 +456,8 @@ describe("その他", () => {
 
 describe("GET /datasets/:id/download", () => {
   const ID = "nenreibetsu-danjobetsu";
-  const raw = (path: string, init?: RequestInit) => exports.default.fetch(`http://example.com${path}`, init);
+  const raw = (path: string, init?: RequestInit) =>
+    exports.default.fetch(`http://example.com${path}`, init);
 
   it("詳細に downloads の URL がある（served 以外は null）", async () => {
     const r = await get(`/datasets/${ID}`);
@@ -413,7 +466,9 @@ describe("GET /datasets/:id/download", () => {
       parquet: `http://example.com/datasets/${ID}/download?format=parquet`,
       json: `http://example.com/datasets/${ID}/download?format=json`,
     });
-    expect((await get("/datasets/nihonjin-shukuhaku")).body.data.downloads).toBeNull();
+    expect(
+      (await get("/datasets/nihonjin-shukuhaku")).body.data.downloads,
+    ).toBeNull();
   });
 
   it("CSV（既定）: BOM・CRLF・列名の行・全件。ETag で 304", async () => {
@@ -421,8 +476,13 @@ describe("GET /datasets/:id/download", () => {
     const res = await raw(`/datasets/${ID}/download`);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toMatch(/^text\/csv/);
-    expect(res.headers.get("content-disposition")).toBe(`attachment; filename="${ID}.csv"`);
-    const text = new TextDecoder("utf-8", { ignoreBOM: true, fatal: false }).decode(await res.arrayBuffer());
+    expect(res.headers.get("content-disposition")).toBe(
+      `attachment; filename="${ID}.csv"`,
+    );
+    const text = new TextDecoder("utf-8", {
+      ignoreBOM: true,
+      fatal: false,
+    }).decode(await res.arrayBuffer());
     expect(text.startsWith("\ufeff")).toBe(true);
     const lines = text.slice(1).split("\r\n");
     expect(lines.at(-1)).toBe("");
@@ -430,19 +490,43 @@ describe("GET /datasets/:id/download", () => {
     expect(lines.length - 2).toBe(detail.recordCount);
     const tag = res.headers.get("etag");
     expect(tag).toBeTruthy();
-    expect((await raw(`/datasets/${ID}/download`, { headers: { "If-None-Match": tag! } })).status).toBe(304);
+    expect(
+      (
+        await raw(`/datasets/${ID}/download`, {
+          headers: { "If-None-Match": tag! },
+        })
+      ).status,
+    ).toBe(304);
   });
 
   it("Parquet: 読み戻すと records と同じ値・型、メタデータに出典とライセンス", async () => {
     const { parquetMetadata, parquetReadObjects } = await import("hyparquet");
     const res = await raw(`/datasets/${ID}/download?format=parquet`);
     expect(res.status).toBe(200);
-    expect(res.headers.get("content-type")).toBe("application/vnd.apache.parquet");
+    expect(res.headers.get("content-type")).toBe(
+      "application/vnd.apache.parquet",
+    );
     const buf = await res.arrayBuffer();
     const rows = await parquetReadObjects({ file: buf });
     const first = (await get(`/datasets/${ID}/records?limit=3`)).body.data;
-    expect(rows.slice(0, 3).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === "bigint" ? Number(v) : v])))).toEqual(first);
-    const kv = Object.fromEntries((parquetMetadata(buf).key_value_metadata ?? []).map((e) => [e.key, e.value]));
+    expect(
+      rows
+        .slice(0, 3)
+        .map((r) =>
+          Object.fromEntries(
+            Object.entries(r).map(([k, v]) => [
+              k,
+              typeof v === "bigint" ? Number(v) : v,
+            ]),
+          ),
+        ),
+    ).toEqual(first);
+    const kv = Object.fromEntries(
+      (parquetMetadata(buf).key_value_metadata ?? []).map((e) => [
+        e.key,
+        e.value,
+      ]),
+    );
     expect(kv.datasetId).toBe(ID);
     expect(kv.license).toContain("CC");
   });
@@ -450,7 +534,10 @@ describe("GET /datasets/:id/download", () => {
   it("format の誤りは validValues 付きの 400", async () => {
     const r = await get(`/datasets/${ID}/download?format=xlsx`);
     expect(r.status).toBe(400);
-    expect(r.body.errors[0]).toMatchObject({ parameter: "format", validValues: ["csv", "parquet", "json"] });
+    expect(r.body.errors[0]).toMatchObject({
+      parameter: "format",
+      validValues: ["csv", "parquet", "json"],
+    });
   });
 });
 
@@ -488,6 +575,9 @@ describe("MCP（/mcp）", () => {
     });
     expect(init.status).toBe(200);
     expect(init.msg.result.serverInfo.name).toBe("matsumoto-opendata");
+    expect(init.msg.result.instructions).toContain(
+      "query_records でページ送りせず",
+    );
     expect(init.headers.get("etag")).toBeNull();
     const { msg } = await rpc("tools/list");
     const tools = msg.result.tools;

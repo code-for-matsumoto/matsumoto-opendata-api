@@ -1,4 +1,5 @@
-// ローカル開発（wrangler dev）とテスト用の設定。デプロイはしない（AGENTS.md 参照）
+// トップレベル: ローカル開発（wrangler dev）とテスト用の設定。
+// env.production: 本番（main ブランチを Workers Builds が `npx wrangler deploy --env production` でデプロイする）。docs/DEPLOY.md 参照
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "matsumoto-opendata-api",
@@ -12,11 +13,27 @@
   "vars": {
     // レスポンス中のリンクに使う公開URL。空ならリクエストのオリジンを使う
     "PUBLIC_BASE_URL": ""
+  },
+  "env": {
+    "production": {
+      // name を書かないと wrangler は「matsumoto-opendata-api-production」という別の Worker にする。
+      // ダッシュボードの Worker 名と同じにするため、ここで同じ名前を明示する
+      "name": "matsumoto-opendata-api",
+      // main・compatibility_date・build は継承される（inheritable）が、本番で変わらないことを読んで分かるように同じ値を書く
+      "main": "src/index.ts",
+      "compatibility_date": "2026-10-01",
+      "build": { "command": "npm run bulk" },
+      "assets": { "directory": "./data/records", "binding": "ASSETS", "run_worker_first": true },
+      // vars は継承されない（non-inheritable）ので、ここで書く
+      "vars": { "PUBLIC_BASE_URL": "https://api.code4matsumoto.org" },
+      // Custom Domain。DNS レコードと証明書は Cloudflare が作る（ゾーン code4matsumoto.org が同じアカウントにある前提）
+      "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }],
+      // workers.dev の URL では公開しない（routes があるときの既定も false だが明示する）
+      "workers_dev": false,
+      // 利用回数の制限: 送信元 IP ごとに 60 秒あたり 600 回（オーナーの決定）。src/ratelimit.ts の RATE_LIMIT と同じ値にする
+      // （食い違いは scripts/test-setup.ts がテストの前に検出する）。ratelimits は継承されないので env.production に書く。
+      // namespace_id はアカウント内で一意の整数。トップレベル（ローカル・テスト）に書くとテストが上限に当たるので書かない
+      "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } }]
+    }
   }
-  // 本番予定（未設定・未デプロイ）:
-  // "vars": { "PUBLIC_BASE_URL": "https://api.code4matsumoto.org" },
-  // "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }],
-  // 利用回数の制限（src/ratelimit.ts の RATE_LIMIT と同じ値。namespace_id はアカウント内で一意の整数を決める）。
-  // ここ（ローカル・テスト）で有効にするとテストが上限に当たるので、本番の設定にだけ書く:
-  // "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]
 }
