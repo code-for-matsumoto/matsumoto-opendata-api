@@ -6901,14 +6901,14 @@
  },
  "wagmap-123": {
   "datasetId": "wagmap-123",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_123.csv",
-    "lastModified": "2026-10-21T16:18:12.000Z"
+    "lastModified": "2026-10-23T16:17:54.000Z"
    }
   ],
-  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。緯度・経度の2組が約50m超ずれる1行のうち1行に、正しいとみられる組を「緯度経度_採用」で示した（根拠と出典は「緯度経度_採用_根拠」、元の2組はそのまま）",
   "columns": [
    {
     "name": "施設名",
@@ -6953,6 +6953,16 @@
    {
     "name": "分類",
     "type": "string"
+   },
+   {
+    "name": "緯度経度_採用",
+    "type": "integer",
+    "description": "緯度・経度が2組あり 0.0005 度（約50m）超ずれている行で、正しいとみられる組（1 = 緯度・経度、2 = 緯度_2・経度_2）。ずれていない行と、決められなかった行は null。元の2組はどちらも消さずに残す"
+   },
+   {
+    "name": "緯度経度_採用_根拠",
+    "type": "string",
+    "description": "「緯度経度_採用」の根拠と出典（OpenStreetMap、国土地理院の住所検索、市や観光協会のページ）。決められなかった行は2組の距離。ずれていない行は null"
    }
   ],
   "total": 60
@@ -7677,14 +7687,14 @@
  },
  "wagmap-261": {
   "datasetId": "wagmap-261",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_27/CSV/opendata_261.csv",
-    "lastModified": "2026-10-21T16:16:00.000Z"
+    "lastModified": "2026-10-23T16:16:04.000Z"
    }
   ],
-  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。緯度・経度の2組が約50m超ずれる13行のうち3行に、正しいとみられる組を「緯度経度_採用」で示した（根拠と出典は「緯度経度_採用_根拠」、元の2組はそのまま）。残る10行は決めていない",
   "columns": [
    {
     "name": "番号",
@@ -7811,6 +7821,16 @@
    {
     "name": "分類",
     "type": "string"
+   },
+   {
+    "name": "緯度経度_採用",
+    "type": "integer",
+    "description": "緯度・経度が2組あり 0.0005 度（約50m）超ずれている行で、正しいとみられる組（1 = 緯度・経度、2 = 緯度_2・経度_2）。ずれていない行と、決められなかった行は null。元の2組はどちらも消さずに残す"
+   },
+   {
+    "name": "緯度経度_採用_根拠",
+    "type": "string",
+    "description": "「緯度経度_採用」の根拠と出典（OpenStreetMap、国土地理院の住所検索、市や観光協会のページ）。決められなかった行は2組の距離。ずれていない行は null"
    }
   ],
   "total": 398
@@ -8873,14 +8893,14 @@
  },
  "wagmap-66": {
   "datasetId": "wagmap-66",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_66.csv",
-    "lastModified": "2026-10-21T16:06:58.000Z"
+    "lastModified": "2026-10-23T16:06:59.000Z"
    }
   ],
-  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。緯度・経度の2組が約50m超ずれる25行のうち7行に、正しいとみられる組を「緯度経度_採用」で示した（根拠と出典は「緯度経度_採用_根拠」、元の2組はそのまま）。残る18行は決めていない",
   "columns": [
    {
     "name": "施設名",
@@ -8939,20 +8959,30 @@
    {
     "name": "分類",
     "type": "string"
+   },
+   {
+    "name": "緯度経度_採用",
+    "type": "integer",
+    "description": "緯度・経度が2組あり 0.0005 度（約50m）超ずれている行で、正しいとみられる組（1 = 緯度・経度、2 = 緯度_2・経度_2）。ずれていない行と、決められなかった行は null。元の2組はどちらも消さずに残す"
+   },
+   {
+    "name": "緯度経度_採用_根拠",
+    "type": "string",
+    "description": "「緯度経度_採用」の根拠と出典（OpenStreetMap、国土地理院の住所検索、市や観光協会のページ）。決められなかった行は2組の距離。ずれていない行は null"
    }
   ],
   "total": 159
  },
  "wagmap-67": {
   "datasetId": "wagmap-67",
-  "retrievedAt": "2026-10-23",
+  "retrievedAt": "2026-10-24",
   "sourceFiles": [
    {
     "url": "https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_4/CSV/opendata_67.csv",
-    "lastModified": "2026-10-21T16:08:55.000Z"
+    "lastModified": "2026-10-23T16:08:57.000Z"
    }
   ],
-  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換",
+  "processing": "松本デジタルまっぷのCSVをJSONに変換。空欄はnull、数値だけの列は数値型に変換。緯度・経度の2組が約50m超ずれる17行のうち4行に、正しいとみられる組を「緯度経度_採用」で示した（根拠と出典は「緯度経度_採用_根拠」、元の2組はそのまま）。残る13行は決めていない",
   "columns": [
    {
     "name": "施設名",
@@ -9011,6 +9041,16 @@
    {
     "name": "分類",
     "type": "string"
+   },
+   {
+    "name": "緯度経度_採用",
+    "type": "integer",
+    "description": "緯度・経度が2組あり 0.0005 度（約50m）超ずれている行で、正しいとみられる組（1 = 緯度・経度、2 = 緯度_2・経度_2）。ずれていない行と、決められなかった行は null。元の2組はどちらも消さずに残す"
+   },
+   {
+    "name": "緯度経度_採用_根拠",
+    "type": "string",
+    "description": "「緯度経度_採用」の根拠と出典（OpenStreetMap、国土地理院の住所検索、市や観光協会のページ）。決められなかった行は2組の距離。ずれていない行は null"
    }
   ],
   "total": 58

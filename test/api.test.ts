@@ -148,6 +148,21 @@ describe("GET /datasets/:id/records", () => {
     expect(keys.has("城北") && keys.has("島内B")).toBe(true);
   });
 
+  it("緯度・経度が2組ずれる行は、正しいとみられる組と根拠が付く（元の2組は残す）", async () => {
+    const { body } = await get("/datasets/wagmap-123/records?limit=100");
+    const r = body.data.find((x: any) => x.施設名 === "デイサービスセンター　ツクイ松本");
+    expect(r.緯度経度_採用).toBe(2);
+    expect(r.緯度経度_採用_根拠).toContain("井川城三丁目4番43号");
+    expect(r.緯度).toBe(36.238038);
+    const ok = body.data.find((x: any) => x.施設名 === "特別養護老人ホーム　岡田の里");
+    expect(ok.緯度経度_採用).toBeNull();
+    expect(ok.緯度経度_採用_根拠).toBeNull();
+    const all = (await get("/datasets/wagmap-67/records?limit=100")).body.data;
+    const open = all.filter((x: any) => x.緯度経度_採用 === null && x.緯度経度_採用_根拠 !== null);
+    expect(open.length).toBe(13);
+    expect(all.find((x: any) => x.施設名 === "沢渡駐車場(第1駐車場)").緯度経度_採用).toBe(2);
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);
