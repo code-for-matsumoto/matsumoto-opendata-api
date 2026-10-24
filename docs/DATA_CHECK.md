@@ -12,7 +12,7 @@
 
 ```sh
 export PATH=/path/to/node22/bin:$PATH   # Node 22 以上
-git switch main && git pull --ff-only
+git switch develop && git pull --ff-only
 git switch -c docs/check-YYYY-MM-DD
 npm ci
 
@@ -38,7 +38,7 @@ npm run check                   # 2. 全件照合。結果は標準出力と doc
 
 1. `npm run catalog` → `npm run check`（`CHECK_NG_FILE` 付き）
 2. 一覧の変更を戻し、`docs/checks/YYYY-MM-DD.md` だけの PR（`docs/check-YYYY-MM-DD-run<N>`）を作る。本文に結果と一覧の違い（追加・削除・updatedAt 以外の変更）
-3. NG があれば、実行時の main から別ブランチ（`data/update-YYYY-MM-DD-run<N>`）を切り、NG の id だけ `npm run catalog -- <id>...` → `npm run data -- <id>...` → `npm run progress` → `npm test` して**下書き** PR を作る
+3. NG があれば、実行時の develop から別ブランチ（`data/update-YYYY-MM-DD-run<N>`）を切り、NG の id だけ `npm run catalog -- <id>...` → `npm run data -- <id>...` → `npm run progress` → `npm test` して**下書き** PR を作る
 
 どちらの PR も人が中身を見て、記録の「判断・対応」を書いてからマージする。下書きのデータ更新は「差分が出たとき」の表で原因を確かめてから（変換の不具合なら閉じて `fix/…` で直す）。
 
@@ -91,8 +91,8 @@ API の出力（`/datasets/:id/records`）は `data/records/<id>.json` をその
 
 ## やってはいけないこと
 
-- main に直接 push しない・force push しない。ブランチを切って PR を出す
+- main・develop に直接 push しない・force push しない。ブランチを切って develop への PR を出す（main へのマージは本番リリース。docs/DEPLOY.md）
 - PR を自分でマージしない
-- 本番にデプロイしない（`wrangler deploy` など。AGENTS.md「絶対に守ること」）
+- 手でデプロイしない（`wrangler deploy` など。AGENTS.md「絶対に守ること」）
 - 個人名を含む新しいデータ、ライセンスが変わったデータを、原さんの確認なしに配信しない
 - チェックの結果を見ずにデータを丸ごと作り直さない（差分の理由が分からなくなる）
