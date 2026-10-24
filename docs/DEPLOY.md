@@ -107,6 +107,12 @@ curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://api.code4matsu
 
 注意: `assets.run_worker_first: true` なので、すべてのリクエストが Worker を通り、Worker のリクエストとして数えられる（静的アセットの無料分にはならない）。無料プランは 1 回あたりの CPU 時間の上限が小さい。大きなデータの records や aggregate がそれを超えないかは本番で確かめていない。
 
+## 課金を抑える設定（wrangler.jsonc の env.production）
+
+- `preview_urls: false`・`workers_dev: false`：workers.dev とプレビュー URL を出さない（WAF を通らない入口を閉じる）
+- `observability.head_sampling_rate: 0.01`：Workers Logs は 100 件に 1 件。障害を調べるときは一時的に 1 にする
+- `limits.cpu_ms: 500`：1 リクエストの CPU 時間の上限。いちばん重い問い合わせがローカルで 60 ms 未満（2026-10-25）。上限に当たると 503 になるので、ダッシュボードの Metrics で CPU 時間の p99 を見て、近づいたら上げる
+
 ## 利用回数の制限
 
 本番は送信元 IP ごとに 60 秒あたり 600 回（オーナーの決定）。`wrangler.jsonc` の `env.production` に次がある。事前に作るリソースやダッシュボードの操作は要らない（wrangler 4.36.0 以上。[Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)）。
