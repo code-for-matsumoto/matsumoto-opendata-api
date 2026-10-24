@@ -178,6 +178,12 @@ describe("GET /datasets/:id/records", () => {
     const toku = (await get("/datasets/tokubetsu-haikibutsu-unpan/records")).body.data[0];
     expect("積替え保管なし　許可品目の限定あり" in toku).toBe(true);
     expect((await get("/datasets/wagmap-67/records?limit=1")).body.data[0].想定収容人数).toBe("1,820");
+    const hinan = (await get("/datasets/wagmap-66/records?limit=1000")).body;
+    expect(hinan.data.filter((x: any) => x["洪水（100年に1度）"] === "○")).toHaveLength(122);
+    expect(hinan.meta.columns.find((c: any) => c.name === "洪水（100年に1度）").description).toContain("想定収容人");
+    const basho = (await get("/datasets/wagmap-67/records?limit=1000")).body;
+    expect("崖崩れ_土" in basho.data[0]).toBe(false);
+    expect(basho.meta.columns.find((c: any) => c.name === "崖崩れ・土石流・地滑り").description).toContain("崖崩れ、土石流及び地滑り");
     const nittei = (await get("/datasets/gomi-shushu-nittei/records?limit=100")).body.data.map((x: any) => x.町会名).join("・");
     expect(nittei).toContain("東源池");
     expect(nittei).toContain("寺家");

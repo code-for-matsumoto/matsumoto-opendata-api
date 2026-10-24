@@ -4,7 +4,8 @@
 import type { Rec } from "./lib.ts";
 import type { Column } from "../src/types.ts";
 
-type ColumnFix = { from: string; to: string; why: string };
+/** note は description に足す補足（出典・値の意味など） */
+type ColumnFix = { from: string; to: string; why: string; note?: string };
 type ValueFix = { column: string; from: string; to: string; count: number; why: string };
 /** 緯度・経度が2組あってずれている行で、どちらの組が正しいかを決めた表。name は名前の列の値（完全一致）、pick は 1（緯度・経度）か 2（緯度_2・経度_2） */
 type CoordPick = { name: string; pick: 1 | 2; why: string };
@@ -32,7 +33,7 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   //   環境省「産業廃棄物処理業者及び特別管理産業廃棄物処理業者に係る許可番号取扱要領について」（平成12年3月17日 衛環21号）https://www.env.go.jp/hourei/11/000164.html
   //   環境省「産業廃棄物処理業者及び特別管理産業廃棄物処理業者に係る許可番号等取扱要領について（通知）」（令和3年1月29日）https://www.env.go.jp/content/900479564.pdf
   //     （許可番号は11桁、1〜3桁目が都道府県市番号で別紙1の長野県は「020」、4桁目が業の種類。この4件の4桁目は収集運搬が1、処分が4・2で業の種類と合う）
-  //   産廃情報ネット（さんぱいくん）許可業者検索 https://www2.sanpainet.or.jp/sanpai/search.php/ は10桁の許可番号に0を付けて検索するよう案内している（2026-10-24 はメンテナンス中で開けず、オーナーの確認による）
+  //   産廃情報ネット（さんぱいくん）許可業者検索 https://www2.sanpainet.or.jp/sanpai/search.php/ に「10桁の許可番号の場合、先頭に0を付けて11桁としてください」とある（2026-10-24 11:40 JST ごろ閲覧）
   // オーナーの判断で元の10桁は残さない
   "haikibutsu-unpan": { pads: [
     { column: "許可番号", values: [{ from: "2014184281", count: 1 }], why: "長野県の許可番号（020…）の先頭の0が数値化で落ちた10桁の値" },
@@ -61,8 +62,15 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   //   波田 = 松本市「松本市波田公民館」https://www.city.matsumoto.nagano.jp/site/chiku-info/4248.html （波田支所の1〜3階）
   // 列名の切れ（Shapefile の列名の長さ制限）: 市の「松本市の避難場所　一覧表」https://www.city.matsumoto.nagano.jp/uploaded/attachment/125155.pdf
   // （旧版 https://www.city.matsumoto.nagano.jp/uploaded/attachment/10374.pdf ）の見出しは「要援護者優先」「想定収容人数」
+  // wagmap-66「想定収容人」は見出しの付け違い: 値（○122・×3・-34）が旧版（令和3年5月10日現在）の「洪水（100年に1度）」の列と、
+  //   名前が一致した154施設すべてで同じ。ほかの列とは合わず、一覧表の想定収容人数の列はどれも数字。「-」は四賀・安曇・奈川の施設だけで、凡例に意味が無い
+  // wagmap-67「崖崩れ_土」: 災害対策基本法 第49条の4 https://laws.e-gov.go.jp/law/336AC0000000223 と同法施行令 第20条の4第2号
+  //   https://laws.e-gov.go.jp/law/337CO0000000288 の災害の種類「崖崩れ、土石流及び地滑り」。値は現行の一覧表（125155.pdf）の同じ列と合う。
+  //   Shapefile の列名の長さ制限（Shift_JIS で10バイト）で「崖崩れ、土」で切れ、「、」が「_」になったとみられる（原因は推測）
   "wagmap-66": { columns: [
     { from: "要援護者優", to: "要援護者優先", why: "列名が途中で切れている（市の「松本市の避難場所　一覧表」の見出しは「要援護者優先」）" },
+    { from: "想定収容人", to: "洪水（100年に1度）", why: "見出しの付け違い（中身は洪水（100年に1度）のときの避難場所としての可否の印）",
+      note: "根拠: 値（○122件・×3件・-34件）が市の「松本市の避難場所　一覧表」旧版（令和3年5月10日現在）https://www.city.matsumoto.nagano.jp/uploaded/attachment/10374.pdf の「洪水（100年に1度）」の列と、施設名が一致した154施設のすべてで同じ。ほかの列とは合わず、一覧表の想定収容人数の列はどれも数字。「-」は四賀・安曇・奈川の施設だけにあり、意味は一覧表の凡例に無い" },
   ], coords: { nameColumn: "施設名", picks: [
     { name: "松本平広域公園体育館", pick: 2, why: "2組目はOSMの「松本平広域公園体育館」から約17m、1組目は約255m（道路上）" },
     { name: "上高地観光センター\n※冬期は除く", pick: 2, why: "2組目はOSMの「上高地観光センター」から約4m、1組目は約809m（清水橋付近）" },
@@ -74,6 +82,8 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   ] } },
   "wagmap-67": { columns: [
     { from: "想定収容人", to: "想定収容人数", why: "列名が途中で切れている（市の「松本市の避難場所　一覧表」の見出しは「想定収容人数」で、値も同じ人数。例: 駅前記念公園 1,820、松本城公園 14,540）" },
+    { from: "崖崩れ_土", to: "崖崩れ・土石流・地滑り", why: "列名の途中での切れ（Shapefile の列名の長さ制限（Shift_JIS で10バイト）で「崖崩れ、土」で切れ、「、」が「_」になったとみられる）",
+      note: "根拠: 災害対策基本法 第49条の4 https://laws.e-gov.go.jp/law/336AC0000000223 と同法施行令 第20条の4第2号 https://laws.e-gov.go.jp/law/337CO0000000288 の災害の種類「崖崩れ、土石流及び地滑り」。値（○41件・×16件・※1件）は市の「松本市の避難場所　一覧表」https://www.city.matsumoto.nagano.jp/uploaded/attachment/125155.pdf の同じ列と合う" },
   ], coords: { nameColumn: "施設名", picks: [
     { name: "臨空工業団地体育館", pick: 2, why: "1組目が (0, 0)（値の欠け）。2組目はGSIの和田4010番地から約298m" },
     { name: "沢渡駐車場(第1駐車場)", pick: 2, why: "第1駐車場はいっぷく平駐車場（沢渡）。2組目はOSMの「いっぷく平駐車場」の中、1組目は約11.6km東（島々）" },
@@ -210,7 +220,7 @@ export function applyFixes(id: string, columns: Column[], records: Rec[]): strin
       if (x.description) x.description = x.description.split(f.from).join(f.to);
       for (const r of records) { r[x.name] = r[old]; delete r[old]; }
     }
-    c.description = [c.description, `元の列名は「${f.from}」（${f.why}のため直した）`].filter(Boolean).join("。");
+    c.description = [c.description, `元の列名は「${f.from}」（${f.why}のため直した）`, f.note].filter(Boolean).join("。");
     notes.push(`列名「${f.from}」→「${f.to}」`);
   }
   // 列の順番を保つため、列名を変えたらキーを並べ直す
