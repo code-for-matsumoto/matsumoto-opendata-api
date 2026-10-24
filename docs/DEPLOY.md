@@ -74,6 +74,9 @@ ETAG=$(curl -sS -D - -o /dev/null "$BASE/datasets/nenreibetsu-danjobetsu" | tr -
 curl -sS -o /dev/null -w '%{http_code}\n' -H "If-None-Match: $ETAG" "$BASE/datasets/nenreibetsu-danjobetsu"
 # 10. エラー（404・application/problem+json）
 curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
+# 11. 文字コードと http からの転送
+curl -sS -o /dev/null -w '%{content_type}\n' "$BASE/"
+curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://api.code4matsumoto.org/datasets"
 ```
 
 期待する結果:
@@ -88,6 +91,7 @@ curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
 8. `# 松本市オープンデータ API（非公式）`
 9. ETag の値と `304`（`curl -sI "$BASE/datasets" | grep -i ratelimit-policy` で `"default";q=600;w=60` も見る）
 10. `type` が `https://api.code4matsumoto.org/errors#not_found` の JSON と `404 application/problem+json`
+11. `application/json; charset=UTF-8` と `301 https://api.code4matsumoto.org/datasets`
 
 ## ロールバック
 
