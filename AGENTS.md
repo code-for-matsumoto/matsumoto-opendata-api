@@ -61,7 +61,8 @@ src/types.ts             catalog / records の型
 src/search.ts            検索・絞り込み・ページ送り（q / filter / min / max / fields / cursor）
 src/problem.ts           エラー応答（RFC 9457 problem+json）と近い候補（didYouMean）
 src/aggregate.ts         集計（/datasets/:id/aggregate の groupBy / metrics / sort）
-src/ratelimit.ts         利用回数の制限（RATE_LIMITER バインディング。無ければ何もしない。429 rate_limited・Retry-After・RateLimit ヘッダー）
+src/ratelimit.ts         利用回数の制限（RATE_LIMITER バインディング。本番だけ。無ければ何もしない。429 rate_limited・Retry-After・RateLimit ヘッダー）
+src/ratelimit-config.ts  上限の値（60 秒 600 回。wrangler.jsonc の env.production.ratelimits と同じにする。scripts/test-setup.ts が検査）
 src/mcp.ts               MCP ツール（/mcp。REST を内部で呼ぶだけ。ロジックを足すなら REST 側に）
 test/api.test.ts         API テスト
 test/ratelimit.test.ts   利用回数の制限（バインディングをモックにして app.fetch を直接呼ぶ）

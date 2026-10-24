@@ -11,6 +11,7 @@
 
 - `wrangler.jsonc` のトップレベル: ローカル（`npm run dev`）とテスト用。`PUBLIC_BASE_URL` は空
 - `wrangler.jsonc` の `env.production`: 本番用。Worker 名 `matsumoto-opendata-api`（`name` を書かないと `-production` が付く）、`PUBLIC_BASE_URL`、Custom Domain `api.code4matsumoto.org`、`workers_dev: false`
+  - 利用回数の制限 `ratelimits`（60 秒あたり 600 回。下の「利用回数の制限」）
   - `vars` やバインディング（`ratelimits` など）は継承されないので env の中に書く。`main`・`build`・`assets` などは継承されるが、同じ値を env の中にも書いてある（[Environments](https://developers.cloudflare.com/workers/wrangler/environments/)、[継承される・されないキー](https://developers.cloudflare.com/workers/wrangler/configuration/#inheritable-keys)）
 - `.node-version`: `22`（Workers Builds はこれで Node.js の版を決める。[Build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)）
 - 一括ダウンロードの CSV / Parquet は `wrangler deploy` が `build.command`（`npm run bulk`）で作る
@@ -85,7 +86,7 @@ curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
 6. `3.1.0` と `https://api.code4matsumoto.org`
 7. `event: message` と `"serverInfo":{"name":"matsumoto-opendata"…}`
 8. `# 松本市オープンデータ API（非公式）`
-9. ETag の値と `304`
+9. ETag の値と `304`（`curl -sI "$BASE/datasets" | grep -i ratelimit-policy` で `"default";q=600;w=60` も見る）
 10. `type` が `https://api.code4matsumoto.org/errors#not_found` の JSON と `404 application/problem+json`
 
 ## ロールバック
@@ -102,10 +103,14 @@ curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
 
 注意: `assets.run_worker_first: true` なので、すべてのリクエストが Worker を通り、Worker のリクエストとして数えられる（静的アセットの無料分にはならない）。無料プランは 1 回あたりの CPU 時間の上限が小さい。大きなデータの records や aggregate がそれを超えないかは本番で確かめていない。
 
-## 利用回数の制限（未決）
+## 利用回数の制限
 
-本番でも今は無効。決めたら `wrangler.jsonc` の `env.production` に次を足す（`src/ratelimit.ts` の `RATE_LIMIT` と同じ値。`namespace_id` はアカウント内で一意の整数。トップレベルに書くとテストが上限に当たるので、`env.production` にだけ書く）。仕組みは [Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) と docs/API_DESIGN.md「利用回数の制限」。
+本番は送信元 IP ごとに 60 秒あたり 600 回（オーナーの決定）。`wrangler.jsonc` の `env.production` に次がある。事前に作るリソースやダッシュボードの操作は要らない（wrangler 4.36.0 以上。[Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)）。
 
 ```jsonc
-"ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]
+"ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } }]
 ```
+
+- 値を変えるときは `src/ratelimit-config.ts` の `RATE_LIMIT` も同じにする（違うと `npm test` の前に止まる）
+- トップレベル（ローカル・テスト）には書かない（テストが上限に当たる）
+- Cloudflare の拠点ごとの概算で、少し超えて通ることもある。dry-run の bindings に `env.RATE_LIMITER (600 requests/60s)` が出ることを確かめる

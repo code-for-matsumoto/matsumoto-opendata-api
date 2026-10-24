@@ -31,18 +31,24 @@ async function get(call: Call, path: string) {
 const value = z.union([z.string(), z.number()]);
 
 export function createServer(call: Call, version: string) {
-  const server = new McpServer({
-    name: "matsumoto-opendata",
-    title: "松本市オープンデータ（非公式）",
-    version,
-  });
+  const server = new McpServer(
+    {
+      name: "matsumoto-opendata",
+      title: "松本市オープンデータ（非公式）",
+      version,
+    },
+    {
+      instructions:
+        "松本市のオープンデータ（非公式）。search_datasets で id を探し、describe_dataset で列・ライセンス・出典を見る。データセット全体を分析するなら、query_records でページ送りせず、describe_dataset の downloads の URL（GET /datasets/{id}/download?format=csv|parquet|json）を 1 回だけ取る。件数・合計などは aggregate_records。結果を使うときは attribution（出典表記）を表示する",
+    },
+  );
 
   server.registerTool(
     "search_datasets",
     {
       title: "データセットを探す",
       description:
-        "松本市のオープンデータの一覧から、キーワード（データ名・説明・列名にすべて含むもの）や分類で探す。返る id を describe_dataset / query_records に渡す。status が served のものだけレコードを取得できる",
+        "松本市のオープンデータの一覧から、キーワード（データ名・説明・列名にすべて含むもの）や分類で探す。返る id を describe_dataset / query_records に渡す。status が served のものだけレコードを取得できる。データセット全体が要るなら describe_dataset の downloads（一括ダウンロード）を使う",
       inputSchema: z.object({
         query: z
           .string()
@@ -93,7 +99,7 @@ export function createServer(call: Call, version: string) {
     {
       title: "データセットの列定義・ライセンスを見る",
       description:
-        "データセットの説明、列（name・type・説明・単位・コード表）、ライセンス、出典表記、全件の一括ダウンロード URL（CSV / Parquet / JSON）を返す。query_records の filter / min / max / fields には columns[].name を使う",
+        "データセットの説明、列（name・type・説明・単位・コード表）、ライセンス、出典表記、全件の一括ダウンロード URL（downloads: CSV / Parquet / JSON）を返す。データセット全体を分析するなら query_records でページ送りせず、downloads の URL を 1 回だけ取る。query_records の filter / min / max / fields には columns[].name を使う",
       inputSchema: z.object({
         id: z.string().describe("データセット ID（search_datasets の id）"),
       }),
@@ -132,7 +138,7 @@ export function createServer(call: Call, version: string) {
     {
       title: "レコードを取得する",
       description:
-        "データセットのレコードを条件で絞って取得する（status が served のものだけ）。結果を使うときは attribution（出典表記）を表示する。続きは nextCursor を cursor に渡す",
+        "データセットのレコードを条件で絞って取得する（status が served のものだけ）。一部の行を見る用。データセット全体が要るなら、ページ送りせず describe_dataset の downloads（一括ダウンロード）を使う。結果を使うときは attribution（出典表記）を表示する。続きは nextCursor を cursor に渡す",
       inputSchema: z.object({
         id: z.string().describe("データセット ID"),
         filter: z
