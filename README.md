@@ -17,6 +17,7 @@ curl -O -J "http://localhost:8787/datasets/nenreibetsu-danjobetsu/download?forma
 
 本番のドメインは `api.code4matsumoto.org`（`main` ブランチを Cloudflare Workers Builds でデプロイ。手順と確認は [docs/DEPLOY.md](docs/DEPLOY.md)）。普段の作業は `develop` ブランチ。リンクのベース URL は環境変数 `PUBLIC_BASE_URL` で変えられる。
 
+- API 仕様書（エンドポイント・パラメータ・実際の応答の例）: [docs/API_SPEC.md](docs/API_SPEC.md)
 - 使い方と設計方針（API 利用者向け）: [docs/API_DESIGN.md](docs/API_DESIGN.md)
 - 整備状況: [docs/PROGRESS.md](docs/PROGRESS.md)
 - 開発に参加する人・エージェント向け: [AGENTS.md](AGENTS.md)
