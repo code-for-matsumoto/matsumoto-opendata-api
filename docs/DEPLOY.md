@@ -25,6 +25,8 @@
    - ダッシュボードの Worker 名と `wrangler.jsonc` の `name` が違うとビルドが失敗する。どちらも `matsumoto-opendata-api`
 2. ビルドの設定（**Settings > Build**。[Configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)）
    - **Git branch**（本番のブランチ。**Settings > Build > Branch control** でも変えられる）: `main`
+     - リポジトリをつないだ直後は、リポジトリの既定のブランチ（`develop`）が本番のブランチになっている。必ず `main` に変える。`develop` のままだと、`develop` へのマージがそのまま本番にデプロイされ、`main` へのマージは Preview command（`npx wrangler preview`）で動いて「`previews` block がない」と失敗する（2026-10-25 に起きた）
+     - 確かめ方: `develop` にマージしたときに GitHub のチェックに「Workers Builds」が出ない（Preview Builds がオフのとき）、`main` にマージしたときにビルドのログが `Executing user deploy command: npx wrangler deploy --env production` になっている
    - **Build command**: 空のまま（`wrangler deploy` が `npm run bulk` を実行する。ビルドのログに `[custom build] Running: npm run bulk` と `bulk: 112件` が出ることを確かめる。出なければ `npm run bulk` を入れる）
    - **Deploy command**: `npx wrangler deploy --env production`
    - **Root directory**: 既定（空）
