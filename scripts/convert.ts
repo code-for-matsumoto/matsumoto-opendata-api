@@ -204,11 +204,11 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
       columns: [
         { name: "地区", type: "string" },
         { name: "日程表の区分", type: "string", description: "日程表が地区内で分かれる場合は「中央A」「波田1班」など。分かれない地区は地区名" },
-        { name: "町会名", type: "string", description: "この区分の町会（元の表記のまま「・」または「、」区切り。ただし「千手・駒越」のように「・」を含む町会名もある）" },
+        { name: "町会名", type: "string", description: "この区分の町会（「・」または「、」区切り。ただし「千手・駒越」のように「・」を含む町会名もある）" },
         { name: "日程表PDF", type: "string", description: "その町会の収集日程表（PDF）のURL" },
       ],
       records,
-      processing: "ページ内の「地区名・町会名」の表を日程表の区分（（Ａ）（Ｂ）など）ごとに1行にし、地区別の日程表PDFへのリンクを付けた。町会名は元の表記のまま。収集日（日付×品目）は gomi-shushu-bi にPDFのカレンダーから取り出している",
+      processing: "ページ内の「地区名・町会名」の表を日程表の区分（（Ａ）（Ｂ）など）ごとに1行にし、地区別の日程表PDFへのリンクを付けた。町会名は元の表記のまま（市の町会一覧と字が違うものだけ後述のとおり直した）。収集日（日付×品目）は gomi-shushu-bi にPDFのカレンダーから取り出している",
     };
   },
   // 地区別の収集日程表 PDF（build で日程表ページのリンクから取ってくる。files[0] は日程表ページ、以降が PDF で label は日程表の区分）
@@ -417,13 +417,14 @@ export async function build(d: Dataset): Promise<RecordsFile> {
   }
   const out = converters[d.converter!](files, d);
   if (!out.records.length) throw new Error("レコード0件");
+  const symbolNotes = out.columns.some((c) => c.name.endsWith("_注記")); // 対応表で足す注記（単位など）より前に判定する
   const fixed = applyFixes(d.id, out.columns, out.records);
   if (fixed) out.processing = `${out.processing}。${fixed}`;
   return {
     datasetId: d.id,
     retrievedAt: today(),
     sourceFiles: files.map((f) => ({ url: f.url, lastModified: f.lastModified ? new Date(f.lastModified).toISOString() : null })),
-    processing: out.columns.some((c) => c.name.endsWith("_注記"))
+    processing: symbolNotes
       ? `${out.processing}。数値の列に混ざる「…」「不詳」「<0.5」などの記号はnull（「×10^n」は数値に直す）にして、元の表記を「<列名>_注記」列に残した`
       : out.processing,
     columns: out.columns,
