@@ -77,7 +77,7 @@ export function expandExp(v: string): string {
   return m[1] + m[2] + "0".repeat(Number(m[3]) - m[2].length);
 }
 
-/** 統計の記号（「…」該当なし・秘匿、「不詳」「不明」、「<0.5」定量下限未満、「>30」測定上限超え）→ 数値にせず null */
+/** 統計の記号（「…」該当なし・秘匿、「不詳」「不明」、「<0.5」下限値未満、「>30」測定上限超え）→ 数値にせず null */
 const NOTE_ONLY = /^(…+|・・・|不詳|不明|[<>＜＞]\s*\d+(\.\d+)?)$/;
 /** 「2.4×10^2」「4.4×10」→ 数値（小数点を文字列のままずらすので丸めない）。それ以外は null */
 export function sciToNumber(v: string): number | null {
