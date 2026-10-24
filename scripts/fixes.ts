@@ -11,7 +11,9 @@ type CoordPick = { name: string; pick: 1 | 2; why: string };
 type CoordFix = { nameColumn: string; picks: CoordPick[] };
 /** 「18名」のような単位付きの値を数値にする列。patterns の1つ目の () が数値。どれにも合わない文字列は null にする。元の表記は「<列名>_注記」に残す */
 type UnitFix = { column: string; unit: string; patterns: RegExp[]; count: number; nulls: number; why: string };
-export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[]; coords?: CoordFix; units?: UnitFix[] }> = {
+/** 先頭の0が落ちた番号に0を補う（値は完全一致で置き換え、元の値は残さない）。count は値ごとの件数 */
+type PadFix = { column: string; values: { from: string; count: number }[]; why: string };
+export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[]; coords?: CoordFix; units?: UnitFix[]; pads?: PadFix[] }> = {
   "river-suishitsu": { columns: [{ from: "メチレンブル一活性物質[MBAS](mg/L)", to: "メチレンブルー活性物質[MBAS](mg/L)", why: "長音が漢字の「一」" }] },
   // 2つ目の「積替え保管あり　許可品目の限定あり」は「積替え保管なし許可品目(…)」の列のすぐ後ろにある。同じ市の産業廃棄物収集運搬業（haikibutsu-unpan、
   // https://linkdata.org/work/rdf1s9890i ）では同じ位置が「積替え保管なし　許可品目の限定あり」。値（0/1）は変えない
@@ -25,6 +27,18 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   "nouchi-tenyo": { columns: [
     { from: "道路敷地面積(㎡)_2", to: "その他の敷設用地件数", why: "元ファイルでは「道路敷地面積(㎡)」が3回あり（APIでは _2 _3）、市の統計書（1009 地区別農地転用の状況）ではこの位置が「その他の敷設用地」の件数であること" },
     { from: "道路敷地面積(㎡)_3", to: "その他の敷設用地面積(㎡)", why: "元ファイルでは「道路敷地面積(㎡)」が3回あり（APIでは _2 _3）、市の統計書（1009 地区別農地転用の状況）ではこの位置が「その他の敷設用地」の面積であること" },
+  ] },
+  // 許可番号の10桁の値: 平成12年度までの都道府県の許可番号は10桁（都道府県番号2桁、長野県=20）で、11桁の様式では都道府県番号が3桁（長野県=020）。
+  //   環境省「産業廃棄物処理業者及び特別管理産業廃棄物処理業者に係る許可番号取扱要領について」（平成12年3月17日 衛環21号）https://www.env.go.jp/hourei/11/000164.html
+  //   環境省「産業廃棄物処理業者及び特別管理産業廃棄物処理業者に係る許可番号等取扱要領について（通知）」（令和3年1月29日）https://www.env.go.jp/content/900479564.pdf
+  //     （許可番号は11桁、1〜3桁目が都道府県市番号で別紙1の長野県は「020」、4桁目が業の種類。この4件の4桁目は収集運搬が1、処分が4・2で業の種類と合う）
+  //   産廃情報ネット（さんぱいくん）許可業者検索 https://www2.sanpainet.or.jp/sanpai/search.php/ は10桁の許可番号に0を付けて検索するよう案内している（2026-10-24 はメンテナンス中で開けず、オーナーの確認による）
+  // オーナーの判断で元の10桁は残さない
+  "haikibutsu-unpan": { pads: [
+    { column: "許可番号", values: [{ from: "2014184281", count: 1 }], why: "長野県の許可番号（020…）の先頭の0が数値化で落ちた10桁の値" },
+  ] },
+  "haikibutsu-shobun": { pads: [
+    { column: "許可番号", values: [{ from: "2043039520", count: 1 }, { from: "2024143821", count: 6 }, { from: "2024033844", count: 2 }], why: "長野県の許可番号（020…）の先頭の0が数値化で落ちた10桁の値" },
   ] },
   "cashless-public-list": { columns: [{ from: "施設名,", to: "施設名", why: "末尾に余計なカンマ" }] },
   "ivento-itiran": { values: [{ column: "主なイベント事業名", from: "Sustianable", to: "Sustainable", count: 1, why: "綴りの誤り" }] },
@@ -82,6 +96,22 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
     { name: "下今井諏訪神社諏訪社", pick: 2, why: "1組目の緯度 36.459… は池田町（北安曇郡）。所在地の今井2971番地2（GSIの大字今井から約433m）に合うのは2組目の 36.158…（経度はほぼ同じ）" },
   ] } },
 };
+
+/** 番号の先頭に0を補う（完全一致の値だけ） */
+function applyPad(id: string, f: PadFix, columns: Column[], records: Rec[]): string {
+  const c = columns.find((x) => x.name === f.column);
+  if (!c) throw new Error(`${id}: 列「${f.column}」が無い`);
+  let total = 0;
+  for (const { from, count } of f.values) {
+    const hit = records.filter((r) => r[f.column] === from);
+    if (hit.length !== count) throw new Error(`${id}: 「${f.column}」の「${from}」が ${hit.length} 件（対応表は ${count} 件）。元データを確認して対応表を直す`);
+    for (const r of hit) r[f.column] = `0${from}`;
+    total += count;
+  }
+  const ex = f.values[0].from;
+  c.description = [c.description, `${f.why}（${total}件、例: ${ex} → 0${ex}）は先頭に0を補って11桁にした。根拠は環境省の許可番号取扱要領（旧様式は都道府県番号2桁の10桁、現行は3桁の11桁で長野県は020）と産廃情報ネットの案内`].filter(Boolean).join("。");
+  return `「${f.column}」の10桁の値${total}件に先頭の0を補って11桁にした`;
+}
 
 /** 単位付きの値を数値にして、元の表記（数字だけでない値）を「<列名>_注記」に残す */
 function applyUnit(id: string, u: UnitFix, columns: Column[], records: Rec[]): string {
@@ -184,6 +214,7 @@ export function applyFixes(id: string, columns: Column[], records: Rec[]): strin
     notes.push(`「${f.column}」の「${f.from}」→「${f.to}」（${f.count}件）`);
   }
   const out = notes.length ? [`誤字を直した: ${notes.join("、")}`] : [];
+  for (const f of fx.pads ?? []) out.push(applyPad(id, f, columns, records));
   for (const u of fx.units ?? []) out.push(applyUnit(id, u, columns, records));
   if (fx.coords) out.push(applyCoordPicks(id, fx.coords, columns, records));
   return out.join("。");

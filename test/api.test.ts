@@ -184,6 +184,15 @@ describe("GET /datasets/:id/records", () => {
     expect(nittei).not.toContain("竹淵");
   });
 
+  it("許可番号の先頭の0が落ちた10桁の値は0を補って11桁にする", async () => {
+    for (const id of ["haikibutsu-unpan", "haikibutsu-shobun"]) {
+      const nums = (await get(`/datasets/${id}/records?limit=1000`)).body.data.map((x: any) => x.許可番号);
+      expect(nums.every((n: string) => /^\d{11}$/.test(n))).toBe(true);
+    }
+    const shobun = (await get("/datasets/haikibutsu-shobun/records?limit=1000")).body.data;
+    expect(shobun.filter((x: any) => x.許可番号 === "02024143821")).toHaveLength(6);
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);
