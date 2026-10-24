@@ -56,6 +56,7 @@
 | `jinkou-nenreibetsu` | 「年齢」に「不詳」（7件）があり列が文字列型 | 元ファイル | 元の表記のまま。必要なら列の説明に書く | API側 済: PR #20（年齢は数値型、「不詳」の行は null で `年齢_注記` に「不詳」） |
 | `wagmap-251` | 「容量（台帳）」に「不明」4件 | 元 CSV | — | API側 済: PR #20（null と `容量（台帳）_注記`） |
 | `wagmap-34` | 「定員」が「18名」「1ユニット9名」のように単位や文章付きで、数値の列にならない | 元 CSV | 数値と単位を分けてもらう | API側 済: PR #39（「定員」を数値・単位「人」にし、数字だけでない元の表記 36件は `定員_注記`。「1ユニット9名」は 9。「登録29、通い15、宿泊9」2件は1つの数にできないので null で注記に残す）。元ファイルは市へ |
+| `public-facility` `wagmap-24` `wagmap-33` | 「料金_基本」が「310円」「無料」「未定」のように単位や語付きで、数値の列にならない。「料金_詳細」は「大人310円、小中学生無料」のように区分ごとの料金を書いた文 | 元ファイル（public-facility は LinkData、wagmap-24・33 は CSV） | 数値と単位を分けてもらう | API側 済: PR #42（「料金_基本」を数値・単位「円」にし、「無料」は 0（オーナーの判断）。数字だけでない元の表記は `料金_基本_注記`（public-facility 17件・wagmap-24 15件・wagmap-33 15件）。「未定」（wagmap-24・33 各1件）は null。public-facility の「700」4件は数字だけで注記なし）。「料金_詳細」は1つの数にできないので文字列のまま。元ファイルは市へ |
 | 全体（LinkData の統計） | 「年次」「年度」が和暦（`H12`、`平成25年度` など）で西暦の列が無い（iryou-byousho, iryou-shisetsu, kogyo, koukou-seitosu, koukou-teacher, museum-jyoukyo, nouchi-tenyo, noyochi-riyoken, river-suishitsu, tennyu-todoufuken, kenchiku-kensuu, matsumotojou-riyoujoukyou） | `npm run scan` | API で西暦の列を足す案（観光の Excel では済） | API側 済: PR #18（12件に `年次_西暦` / `年度_西暦` の数値列を追加、元の列は残す） |
 | `wagmap-901` | 「住所」が全件空（シェアサイクルステーション） | 元 CSV https://www2.wagmap.jp/matsumoto/matsumoto/opendata/map_29/CSV/opendata_901.csv | 住所を埋めてもらう | 市へ |
 | `wagmap-25` `wagmap-23` `wagmap-26` `wagmap-28` `wagmap-29` `wagmap-250` `wagmap-27` ほか | 全件空の列が多い（wagmap-250 消火栓は 36 列、wagmap-25 は電話番号・利用可能曜日など 8 列） | `npm run scan` | API で全件空の列を落とす案（列が変わるので慎重に） | 記録のみ |
