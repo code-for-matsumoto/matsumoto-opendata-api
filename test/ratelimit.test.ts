@@ -64,6 +64,10 @@ describe("利用回数の制限", () => {
       code: "rate_limited",
       instance: "/datasets",
     });
+    expect(body.detail).toContain(
+      `${RATE_LIMIT.period} 秒あたり ${RATE_LIMIT.limit} 回まで`,
+    );
+    expect(body.detail).toContain("/datasets/{id}/download"); // 一括ダウンロードを勧める
     expect(keys).toEqual(["203.0.113.1", "203.0.113.1", "203.0.113.1"]);
     // OpenAPI の 429 のスキーマどおり（全操作に 429 がある）
     const schema =

@@ -2,5 +2,5 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "types": ["node"], "lib": ["ES2022", "DOM"] },
-  "include": [".", "../src/types.ts", "../vitest.config.ts"]
+  "include": [".", "../src/types.ts", "../src/ratelimit-config.ts", "../vitest.config.ts"]
 }

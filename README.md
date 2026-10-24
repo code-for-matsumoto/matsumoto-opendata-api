@@ -9,7 +9,11 @@
 npm ci && npm run dev
 curl http://localhost:8787/datasets
 curl http://localhost:8787/datasets/nenreibetsu-danjobetsu/records?limit=10
+# データセット全体を使うなら、records をページ送りせず一括ダウンロードを 1 回
+curl -O -J "http://localhost:8787/datasets/nenreibetsu-danjobetsu/download?format=csv"
 ```
+
+本番の利用回数の制限は送信元 IP ごとに 60 秒あたり 600 回（超えると 429）。
 
 本番のドメインは `api.code4matsumoto.org`（`main` ブランチを Cloudflare Workers Builds でデプロイ。手順と確認は [docs/DEPLOY.md](docs/DEPLOY.md)）。普段の作業は `develop` ブランチ。リンクのベース URL は環境変数 `PUBLIC_BASE_URL` で変えられる。
 

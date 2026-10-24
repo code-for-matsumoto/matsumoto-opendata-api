@@ -29,11 +29,11 @@
       // Custom Domain。DNS レコードと証明書は Cloudflare が作る（ゾーン code4matsumoto.org が同じアカウントにある前提）
       "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }],
       // workers.dev の URL では公開しない（routes があるときの既定も false だが明示する）
-      "workers_dev": false
-      // 利用回数の制限は未決のため本番でも無効。決まったら "workers_dev": false の後ろにカンマを付けて次を足す
-      // （src/ratelimit.ts の RATE_LIMIT と同じ値。ratelimits は継承されないので env.production に書く。
-      //   namespace_id はアカウント内で一意の整数。トップレベル（ローカル・テスト）に書くとテストが上限に当たるので書かない）:
-      // "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]
+      "workers_dev": false,
+      // 利用回数の制限: 送信元 IP ごとに 60 秒あたり 600 回（オーナーの決定）。src/ratelimit.ts の RATE_LIMIT と同じ値にする
+      // （食い違いは scripts/test-setup.ts がテストの前に検出する）。ratelimits は継承されないので env.production に書く。
+      // namespace_id はアカウント内で一意の整数。トップレベル（ローカル・テスト）に書くとテストが上限に当たるので書かない
+      "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } }]
     }
   }
 }

@@ -1,9 +1,9 @@
 // 利用回数の制限（Workers Rate Limiting バインディング RATE_LIMITER）。バインディングが無ければ何もしない（wrangler dev・テストの既定）。
-// 本番で有効にするときは wrangler.jsonc の ratelimits を RATE_LIMIT と同じ値で書く（docs/API_DESIGN.md「利用回数の制限」）
+// 本番（wrangler.jsonc の env.production.ratelimits）で有効。値は RATE_LIMIT と同じにする（テストの前に scripts/test-setup.ts が食い違いを検出する）
 import type { MiddlewareHandler } from "hono";
+import { RATE_LIMIT } from "./ratelimit-config.ts";
 
-/** 送信元ごと・Cloudflare の拠点ごとの上限（wrangler.jsonc の ratelimits[].simple と合わせる。period は 10 か 60 だけ） */
-export const RATE_LIMIT = { limit: 120, period: 60 } as const;
+export { RATE_LIMIT };
 
 /** RateLimit-Policy / RateLimit ヘッダー（IETF draft-ietf-httpapi-ratelimit-headers の形）。q=上限、w=窓の秒数、r=残り、t=回復までの秒数 */
 export const POLICY = `"default";q=${RATE_LIMIT.limit};w=${RATE_LIMIT.period}`;
