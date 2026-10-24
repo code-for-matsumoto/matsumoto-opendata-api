@@ -648,6 +648,29 @@ const app = new OpenAPIHono<{ Bindings: Env }>({
     }
   },
 });
+// PUBLIC_BASE_URL が https なら、同じホストへの http のリクエストを https へ転送する（GET・HEAD は 301、ほかは 308 でメソッドと本文を保つ）
+app.use("*", async (c, next) => {
+  const url = new URL(c.req.url);
+  const base = c.env.PUBLIC_BASE_URL ? new URL(c.env.PUBLIC_BASE_URL) : null;
+  if (
+    base?.protocol !== "https:" ||
+    url.protocol !== "http:" ||
+    url.hostname !== base.hostname
+  )
+    return next();
+  url.protocol = "https:";
+  url.port = "";
+  return c.redirect(
+    url.toString(),
+    ["GET", "HEAD"].includes(c.req.method) ? 301 : 308,
+  );
+});
+// application/json に charset=UTF-8 を付ける。JSON の仕様上は要らないが、iOS の Safari などは無いと別の文字コードで読んで文字化けする
+app.use("*", async (c, next) => {
+  await next();
+  if (c.res.headers.get("Content-Type") === "application/json")
+    c.header("Content-Type", "application/json; charset=UTF-8");
+});
 // /mcp は CORS・Origin の確認を MCP ハンドラーに任せ、ETag・キャッシュも付けない（JSON-RPC の POST とストリーム）
 const notMcp =
   (mw: MiddlewareHandler): MiddlewareHandler =>

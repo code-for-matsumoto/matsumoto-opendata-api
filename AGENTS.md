@@ -1,7 +1,7 @@
 # AGENTS.md（このリポジトリで作業する人・エージェント向け）
 
 松本市のオープンデータを JSON API として配信する Cloudflare Workers アプリ（TypeScript + Hono）。
-API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)、整備状況は [docs/PROGRESS.md](docs/PROGRESS.md)。
+API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)（仕様書は [docs/API_SPEC.md](docs/API_SPEC.md)。応答を変えたら例も直す）、整備状況は [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ## 絶対に守ること
 

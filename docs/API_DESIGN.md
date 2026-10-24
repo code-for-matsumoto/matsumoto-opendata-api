@@ -2,6 +2,7 @@
 
 > この文書は **API を使う側**（人間の開発者、および API を呼び出す AI エージェント）向けの約束ごとです。
 > このリポジトリで作業する人・エージェント向けの手順は [AGENTS.md](../AGENTS.md) にあります。
+> エンドポイントごとのパラメータと実際の応答の例は [API_SPEC.md](API_SPEC.md)（仕様書）にあります。
 
 機械可読な仕様は `GET /openapi.json`（OpenAPI 3.1、`src/index.ts` のルート定義から自動生成）。各操作の説明・パラメータの範囲と既定値・応答の各項目・エラーコードと次にすべきこと・実データの例を含む。データセットごとのレコードの形は `components.schemas` の `Record_<id>`（`data/records-index.json` の列定義から生成。列定義の正は `GET /datasets/:id` の `columns`）。
 

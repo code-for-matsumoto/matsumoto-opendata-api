@@ -74,6 +74,9 @@ ETAG=$(curl -sS -D - -o /dev/null "$BASE/datasets/nenreibetsu-danjobetsu" | tr -
 curl -sS -o /dev/null -w '%{http_code}\n' -H "If-None-Match: $ETAG" "$BASE/datasets/nenreibetsu-danjobetsu"
 # 10. エラー（404・application/problem+json）
 curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
+# 11. 文字コードと http からの転送
+curl -sS -o /dev/null -w '%{content_type}\n' "$BASE/"
+curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://api.code4matsumoto.org/datasets"
 ```
 
 期待する結果:
@@ -88,6 +91,7 @@ curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
 8. `# 松本市オープンデータ API（非公式）`
 9. ETag の値と `304`（`curl -sI "$BASE/datasets" | grep -i ratelimit-policy` で `"default";q=600;w=60` も見る）
 10. `type` が `https://api.code4matsumoto.org/errors#not_found` の JSON と `404 application/problem+json`
+11. `application/json; charset=UTF-8` と `301 https://api.code4matsumoto.org/datasets`
 
 ## ロールバック
 
@@ -102,6 +106,12 @@ curl -sS -w '\n%{http_code} %{content_type}\n' "$BASE/datasets/nope"
 - 静的アセット: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
 
 注意: `assets.run_worker_first: true` なので、すべてのリクエストが Worker を通り、Worker のリクエストとして数えられる（静的アセットの無料分にはならない）。無料プランは 1 回あたりの CPU 時間の上限が小さい。大きなデータの records や aggregate がそれを超えないかは本番で確かめていない。
+
+## 課金を抑える設定（wrangler.jsonc の env.production）
+
+- `preview_urls: false`・`workers_dev: false`：workers.dev とプレビュー URL を出さない（WAF を通らない入口を閉じる）
+- `observability.head_sampling_rate: 0.01`：Workers Logs は 100 件に 1 件。障害を調べるときは一時的に 1 にする
+- `limits.cpu_ms: 500`：1 リクエストの CPU 時間の上限。いちばん重い問い合わせがローカルで 60 ms 未満（2026-10-25）。上限に当たると 503 になるので、ダッシュボードの Metrics で CPU 時間の p99 を見て、近づいたら上げる
 
 ## 利用回数の制限
 
