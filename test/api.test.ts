@@ -163,6 +163,27 @@ describe("GET /datasets/:id/records", () => {
     expect(all.find((x: any) => x.施設名 === "沢渡駐車場(第1駐車場)").緯度経度_採用).toBe(2);
   });
 
+  it("単位付きの値・切れた列名・町会名の字の違いを直す（元の表記は残す）", async () => {
+    const kaigo = (await get("/datasets/wagmap-34/records?limit=1000")).body.data;
+    const nine = kaigo.find((x: any) => x.定員_注記 === "1ユニット9名");
+    expect(nine.定員).toBe(9);
+    expect(kaigo.find((x: any) => x.定員_注記 === "18名").定員).toBe(18);
+    const multi = kaigo.find((x: any) => x.定員_注記 === "登録29、通い15、宿泊9");
+    expect(multi.定員).toBeNull();
+    expect(kaigo.some((x: any) => typeof x.定員 === "string")).toBe(false);
+    const nouchi = (await get("/datasets/nouchi-tenyo/records?limit=1")).body.data[0];
+    expect(nouchi.その他の敷設用地件数).toBe(8);
+    expect(nouchi["その他の敷設用地面積(㎡)"]).toBe(1787);
+    expect("道路敷地面積(㎡)_2" in nouchi).toBe(false);
+    const toku = (await get("/datasets/tokubetsu-haikibutsu-unpan/records")).body.data[0];
+    expect("積替え保管なし　許可品目の限定あり" in toku).toBe(true);
+    expect((await get("/datasets/wagmap-67/records?limit=1")).body.data[0].想定収容人数).toBe("1,820");
+    const nittei = (await get("/datasets/gomi-shushu-nittei/records?limit=100")).body.data.map((x: any) => x.町会名).join("・");
+    expect(nittei).toContain("東源池");
+    expect(nittei).toContain("寺家");
+    expect(nittei).not.toContain("竹淵");
+  });
+
   it("配信していないデータは理由付きの 404", async () => {
     const { status, body } = await get("/datasets/nihonjin-shukuhaku/records");
     expect(status).toBe(404);

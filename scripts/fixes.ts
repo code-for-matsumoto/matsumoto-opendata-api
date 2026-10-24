@@ -9,9 +9,23 @@ type ValueFix = { column: string; from: string; to: string; count: number; why: 
 /** 緯度・経度が2組あってずれている行で、どちらの組が正しいかを決めた表。name は名前の列の値（完全一致）、pick は 1（緯度・経度）か 2（緯度_2・経度_2） */
 type CoordPick = { name: string; pick: 1 | 2; why: string };
 type CoordFix = { nameColumn: string; picks: CoordPick[] };
-export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[]; coords?: CoordFix }> = {
+/** 「18名」のような単位付きの値を数値にする列。patterns の1つ目の () が数値。どれにも合わない文字列は null にする。元の表記は「<列名>_注記」に残す */
+type UnitFix = { column: string; unit: string; patterns: RegExp[]; count: number; nulls: number; why: string };
+export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[]; coords?: CoordFix; units?: UnitFix[] }> = {
   "river-suishitsu": { columns: [{ from: "メチレンブル一活性物質[MBAS](mg/L)", to: "メチレンブルー活性物質[MBAS](mg/L)", why: "長音が漢字の「一」" }] },
-  "tokubetsu-haikibutsu-unpan": { columns: [{ from: "許可番号,", to: "許可番号", why: "末尾に余計なカンマ" }] },
+  // 2つ目の「積替え保管あり　許可品目の限定あり」は「積替え保管なし許可品目(…)」の列のすぐ後ろにある。同じ市の産業廃棄物収集運搬業（haikibutsu-unpan、
+  // https://linkdata.org/work/rdf1s9890i ）では同じ位置が「積替え保管なし　許可品目の限定あり」。値（0/1）は変えない
+  "tokubetsu-haikibutsu-unpan": { columns: [
+    { from: "許可番号,", to: "許可番号", why: "末尾に余計なカンマ" },
+    { from: "積替え保管あり　許可品目の限定あり_2", to: "積替え保管なし　許可品目の限定あり", why: "元ファイルでは「積替え保管あり　許可品目の限定あり」が2回あり（APIでは2つ目に _2 を付けていた）、2つ目は「積替え保管なし」の品目の列の後ろにあって、同じ市の産業廃棄物収集運搬業（haikibutsu-unpan）では同じ位置が「積替え保管なし　許可品目の限定あり」であること" },
+  ] },
+  // 市の統計書「J 農林水産業」1009 地区別農地転用の状況 https://www.city.matsumoto.nagano.jp/uploaded/attachment/22419.pdf
+  // （https://www.city.matsumoto.nagano.jp/soshiki/5/6009.html ）の見出しは …道路敷地（件数・面積）、その他の敷設用地（件数・面積）。
+  // 平成30年の本庁管内（2・747・17・12,546）、島内（2・118・3・11,382）などが元ファイルの値と一致
+  "nouchi-tenyo": { columns: [
+    { from: "道路敷地面積(㎡)_2", to: "その他の敷設用地件数", why: "元ファイルでは「道路敷地面積(㎡)」が3回あり（APIでは _2 _3）、市の統計書（1009 地区別農地転用の状況）ではこの位置が「その他の敷設用地」の件数であること" },
+    { from: "道路敷地面積(㎡)_3", to: "その他の敷設用地面積(㎡)", why: "元ファイルでは「道路敷地面積(㎡)」が3回あり（APIでは _2 _3）、市の統計書（1009 地区別農地転用の状況）ではこの位置が「その他の敷設用地」の面積であること" },
+  ] },
   "cashless-public-list": { columns: [{ from: "施設名,", to: "施設名", why: "末尾に余計なカンマ" }] },
   "ivento-itiran": { values: [{ column: "主なイベント事業名", from: "Sustianable", to: "Sustainable", count: 1, why: "綴りの誤り" }] },
   "wagmap-24": { values: [{ column: "利用可能曜日", from: "人口芝", to: "人工芝", count: 1, why: "「天然芝」と並ぶ「人工芝」の誤変換" }] },
@@ -22,7 +36,11 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   //   GSI = 国土地理院「地理院地図」住所検索 https://msearch.gsi.go.jp/address-search/AddressSearch （住居表示・番地の代表点）
   //   沢渡 = 上高地公式ウェブサイト「沢渡（さわんど）駐車場周辺案内」https://www.kamikochi.or.jp/access/sawando/ （第1=いっぷく平、第4=岩見平）
   //   波田 = 松本市「松本市波田公民館」https://www.city.matsumoto.nagano.jp/site/chiku-info/4248.html （波田支所の1〜3階）
-  "wagmap-66": { coords: { nameColumn: "施設名", picks: [
+  // 列名の切れ（Shapefile の列名の長さ制限）: 市の「松本市の避難場所　一覧表」https://www.city.matsumoto.nagano.jp/uploaded/attachment/125155.pdf
+  // （旧版 https://www.city.matsumoto.nagano.jp/uploaded/attachment/10374.pdf ）の見出しは「要援護者優先」「想定収容人数」
+  "wagmap-66": { columns: [
+    { from: "要援護者優", to: "要援護者優先", why: "列名が途中で切れている（市の「松本市の避難場所　一覧表」の見出しは「要援護者優先」）" },
+  ], coords: { nameColumn: "施設名", picks: [
     { name: "松本平広域公園体育館", pick: 2, why: "2組目はOSMの「松本平広域公園体育館」から約17m、1組目は約255m（道路上）" },
     { name: "上高地観光センター\n※冬期は除く", pick: 2, why: "2組目はOSMの「上高地観光センター」から約4m、1組目は約809m（清水橋付近）" },
     { name: "上高地アルペンホテル\n※冬期は除く", pick: 2, why: "2組目はOSMの「上高地アルペンホテル」から約3m、1組目は約123m（隣の上高地西糸屋山荘の位置）" },
@@ -31,12 +49,30 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
     { name: "梓川保健センター", pick: 2, why: "1組目が (0, 0)（値の欠け）。2組目はGSIの梓川梓2288番地から約104m" },
     { name: "波田公民館", pick: 2, why: "1組目が (0, 0)（値の欠け）。波田公民館は波田支所の中にあり（波田）、2組目はOSMの「松本市役所波田支所」から約25m" },
   ] } },
-  "wagmap-67": { coords: { nameColumn: "施設名", picks: [
+  "wagmap-67": { columns: [
+    { from: "想定収容人", to: "想定収容人数", why: "列名が途中で切れている（市の「松本市の避難場所　一覧表」の見出しは「想定収容人数」で、値も同じ人数。例: 駅前記念公園 1,820、松本城公園 14,540）" },
+  ], coords: { nameColumn: "施設名", picks: [
     { name: "臨空工業団地体育館", pick: 2, why: "1組目が (0, 0)（値の欠け）。2組目はGSIの和田4010番地から約298m" },
     { name: "沢渡駐車場(第1駐車場)", pick: 2, why: "第1駐車場はいっぷく平駐車場（沢渡）。2組目はOSMの「いっぷく平駐車場」の中、1組目は約11.6km東（島々）" },
     { name: "沢渡駐車場(第4駐車場)", pick: 2, why: "第4駐車場は岩見平駐車場（沢渡）。2組目はOSMの「岩見平駐車場」の中、1組目は約400m西の白骨温泉線上" },
     { name: "横尾山荘", pick: 2, why: "2組目はOSMの「横尾山荘」から約24m、1組目は約7.3km離れている" },
   ] } },
+  // 町会名の字の違い: 市の「松本市地区別町会一覧（令和５年４月１日現在）」https://www.city.matsumoto.nagano.jp/uploaded/attachment/70201.pdf と
+  // 「お住まいの地区名を知りたい場合」https://www.city.matsumoto.nagano.jp/site/chiku-info/57661.html の表記に合わせる（地区名を前に付けない短い形はこの表のまま）。
+  // 寺家は「神林地区」https://www.city.matsumoto.nagano.jp/site/chiku-info/50806.html 、大仏・一の海は「入山辺地区地域づくりセンターからのお知らせ」
+  // https://www.city.matsumoto.nagano.jp/site/chiku-info/122754.html にも同じ表記。「同心口張町」は町会一覧では「同心口張」だが、
+  // 避難所の一覧や町会一覧のふりがな（どうしんこうばりちょう）では「町」付きもあり決められないので直さない
+  "gomi-shushu-nittei": { values: [
+    { column: "町会名", from: "東源地", to: "東源池", count: 1, why: "市の町会一覧の表記（ひがしげんち。源池小学校と同じ字）" },
+    { column: "町会名", from: "梅が枝町", to: "梅ヶ枝町", count: 1, why: "市の町会一覧の表記" },
+    { column: "町会名", from: "寺屋", to: "寺家", count: 1, why: "市の町会一覧（神林寺家、かんばやしじけ）と神林地区のページの表記" },
+    { column: "町会名", from: "竹淵", to: "竹渕", count: 1, why: "市の町会一覧の表記（寿竹渕）" },
+    { column: "町会名", from: "一ノ海", to: "一の海", count: 1, why: "市の町会一覧（入山辺大仏・一の海）と入山辺地区のページの表記" },
+  ] },
+  // 定員: 「18名」などを数値（人）にする。「1ユニット9名」は9。「登録29、通い15、宿泊9」（小規模多機能型の3種類の定員）は1つの数にできないので null
+  "wagmap-34": { units: [
+    { column: "定員", unit: "人", patterns: [/^(\d+)名?$/, /^1ユニット(\d+)名$/], count: 134, nulls: 2, why: "「18名」「1ユニット9名」のように単位や文章付きの値が混ざり、列が文字列だった" },
+  ] },
   "wagmap-123": { coords: { nameColumn: "施設名", picks: [
     { name: "デイサービスセンター　ツクイ松本", pick: 2, why: "2組目はGSIの井川城三丁目4番43号から約21m、1組目は約2.3km離れた松本市役所の位置" },
   ] } },
@@ -46,6 +82,35 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
     { name: "下今井諏訪神社諏訪社", pick: 2, why: "1組目の緯度 36.459… は池田町（北安曇郡）。所在地の今井2971番地2（GSIの大字今井から約433m）に合うのは2組目の 36.158…（経度はほぼ同じ）" },
   ] } },
 };
+
+/** 単位付きの値を数値にして、元の表記（数字だけでない値）を「<列名>_注記」に残す */
+function applyUnit(id: string, u: UnitFix, columns: Column[], records: Rec[]): string {
+  const i = columns.findIndex((c) => c.name === u.column);
+  if (i < 0) throw new Error(`${id}: 列「${u.column}」が無い`);
+  const note = `${u.column}_注記`;
+  let num = 0;
+  let nulls = 0;
+  for (const r of records) {
+    const v = r[u.column];
+    const o: Rec = {};
+    for (const [k, x] of Object.entries(r)) { o[k] = x; if (k === u.column) o[note] = null; }
+    if (typeof v === "string") {
+      const m = u.patterns.map((p) => v.match(p)).find(Boolean);
+      o[u.column] = m ? Number(m[1]) : null;
+      if (m) num++; else nulls++;
+      if (!/^\d+$/.test(v)) o[note] = v;
+    } else if (typeof v === "number") num++;
+    for (const k of Object.keys(r)) delete r[k];
+    Object.assign(r, o);
+  }
+  if (num !== u.count || nulls !== u.nulls) throw new Error(`${id}: 「${u.column}」の数値 ${num} 件・null ${nulls} 件（対応表は ${u.count} 件・${u.nulls} 件）。元データを確認して対応表を直す`);
+  const c = columns[i];
+  c.type = "number";
+  c.unit = u.unit;
+  c.description = [c.description, `単位は${u.unit}。元は文字列（${u.why}）。数値にし、数字だけでない元の表記は「${note}」に残した。1つの数にできない値（${nulls}件）は null`].filter(Boolean).join("。");
+  columns.splice(i + 1, 0, { name: note, type: "string", description: `「${u.column}」の元の表記（数字だけの値は null）` });
+  return `「${u.column}」の単位付きの値（「18名」など）を数値（${u.unit}）にし、元の表記を「${note}」に残した（${nulls}件は1つの数にできないので null）`;
+}
 
 /** 2組の緯度・経度が 0.0005 度（約50m）超ずれているか。(0, 0) や範囲外の値もずれに含める */
 function coordsDiffer(r: Rec): boolean {
@@ -119,6 +184,7 @@ export function applyFixes(id: string, columns: Column[], records: Rec[]): strin
     notes.push(`「${f.column}」の「${f.from}」→「${f.to}」（${f.count}件）`);
   }
   const out = notes.length ? [`誤字を直した: ${notes.join("、")}`] : [];
+  for (const u of fx.units ?? []) out.push(applyUnit(id, u, columns, records));
   if (fx.coords) out.push(applyCoordPicks(id, fx.coords, columns, records));
   return out.join("。");
 }
