@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { get, decodeText, parseLinkData, parseCsv, toRecords, today, unzip } from "./lib.ts";
 import type { Column, Dataset, Rec, RecordsFile } from "../src/types.ts";
 import { applyFixes } from "./fixes.ts";
-import { parseCalendar } from "./gomi-calendar.ts";
+import { parseCalendar, parseAzumiCalendar } from "./gomi-calendar.ts";
 
 type Out = { columns: Column[]; records: Rec[]; processing: string };
 type Fetched = { url: string; label?: string; body: Buffer; lastModified: string | null };
@@ -220,7 +220,9 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
     for (const a of areas) {
       const f = pdfs.find((p) => p.url === a.日程表PDF);
       if (!f) throw new Error(`日程表PDFを取っていない: ${a.日程表の区分}`);
-      const c = parseCalendar(f.body);
+      // ほとんどの地区は「ごみ・資源物収集日程表」（月ごとのカレンダー）。安曇だけ「くらしのカレンダー」（1日1行の表）
+      let c = parseCalendar(f.body);
+      if (!c.title) { const z = parseAzumiCalendar(f.body); if (z.title) c = z; }
       // 表題の地区名と対応表の地区名が合うかも確かめる（「令和8年度島内地区Bごみ・資源物収集日程表」）
       const titleOk = c.title.replace(/\s/g, "").includes(`${a.地区}地区`);
       if (c.problems.length || !titleOk) {
@@ -239,12 +241,12 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
         { name: "地区", type: "string" },
         { name: "日付", type: "string", description: "収集日（YYYY-MM-DD）。収集の無い日の行は無い" },
         { name: "曜日", type: "string" },
-        { name: "品目", type: "string", description: "カレンダーのマスに書かれた略号のまま（「可」「プラ資・埋」など。地区により略号が違う）。「※」は特別収集（有料）" },
-        { name: "品目の説明", type: "string", description: "同じPDFの凡例の文字（「雑びん・ペットボトル・小型家電・電池類」など）。凡例から確実に取れない略号は null" },
+        { name: "品目", type: "string", description: "カレンダーのマスに書かれた略号のまま（「可」「プラ資・埋」など。地区により略号が違う）。「※」は特別収集（有料）、「◎」は粗大ごみの戸別収集（有料、奈川・安曇）。安曇は「可燃」「ペット・大型」のように別の書き方（2行以上の文字は「・」でつないだ）" },
+        { name: "品目の説明", type: "string", description: "同じPDFの凡例の文字（「雑びん・ペットボトル・小型家電・電池類」など）。凡例から確実に取れない略号は null。「◎」は欄外の案内（「◎松本市指定粗大ごみ収集（有料）」「◯月◯日（◯） 戸別収集」）の日付と◎のマスの日付が全部合うときだけ説明を付けた。安曇の日程表には凡例が無いので「◎」以外は null" },
         { name: "日程表PDF", type: "string" },
       ],
       records,
-      processing: `地区別の日程表PDF（${period}）のカレンダーを pdftotext -bbox の文字の座標で読み、日付の数字のマスに品目の略号を割り当てて1日1品目1行にした。全日付が1回ずつあること・曜日・凡例にある略号か・凡例の「毎週◯曜日」の抜けが祝日と年末年始だけかを確かめ、確かめられない日程表は配信していない（${skipped.join("、") || "なし"}）。マスの中の「休」の印と、粗大ごみの戸別収集など欄外の案内は含まない`,
+      processing: `地区別の日程表PDF（${period}）のカレンダーを pdftotext -bbox の文字の座標で読み、日付の数字のマスに品目の略号を割り当てて1日1品目1行にした。全日付が1回ずつあること・曜日・凡例にある略号か・凡例の「毎週◯曜日」の抜けが祝日と年末年始だけかを確かめ、確かめられない日程表は配信していない（${skipped.join("、") || "なし"}）。奈川はカレンダーの空きマスにある粗大ごみ戸別収集の案内を読み飛ばし、案内の日付を「◎」のマスと照合した。安曇は様式の違う「くらしのカレンダー」（1日1行の表）で、日付・曜日の行ごとに品目欄の文字を割り当て、全日付・曜日・「◎」の日付を確かめた（7月の見出しの英字が「JUN」になっているため、月は和風月名「ふみづき」などで決めた）。奈川・安曇は全12か月をPDFの画像と目で突き合わせた。マスの中の「休」の印と、行事・粗大ごみの申し込み方法など欄外の案内は含まない`,
     };
   },
   // GTFS-JP の zip。files[0].label がテーブル名（stops 等）ならそのテーブル、無ければテーブルの一覧（親データセット）

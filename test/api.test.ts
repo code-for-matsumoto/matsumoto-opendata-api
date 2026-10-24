@@ -126,7 +126,7 @@ describe("GET /datasets/:id/records", () => {
     );
   });
 
-  it("ごみの収集日: 2日入りのマスは小さい日付の右の品目をその日にし、確かめられない地区は配信しない", async () => {
+  it("ごみの収集日: 2日入りのマスは小さい日付の右の品目をその日にし、奈川・安曇も配信する", async () => {
     const day = async (k: string, d: string) =>
       (
         await get(
@@ -137,6 +137,10 @@ describe("GET /datasets/:id/records", () => {
     expect(await day("城北", "2026-08-31")).toEqual(["プラ資"]);
     expect(await day("島内B", "2026-09-13")).toEqual(["※", "資源"]);
     expect(await day("奈川", "2026-04-02")).toEqual([]);
+    expect(await day("奈川", "2026-04-01")).toEqual(["プラ資"]);
+    expect(await day("奈川", "2026-05-28")).toEqual(["◎"]);
+    expect(await day("安曇", "2026-06-04")).toEqual(["古布・生きびん・雑びん"]);
+    expect(await day("安曇", "2026-07-18")).toEqual(["大プラ"]);
     const { body } = await get(
       "/datasets/gomi-shushu-nittei/records?limit=100",
     );

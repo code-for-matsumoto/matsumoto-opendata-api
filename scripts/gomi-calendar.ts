@@ -53,6 +53,7 @@ export function parseCalendar(buf: Buffer): Calendar {
   if (months.join() !== "4,5,6,7,8,9,10,11,12,1,2,3") problems.push(`月の見出しが12か月そろわない: ${months.join(",")}`);
 
   const rows: CalendarRow[] = [];
+  const sodai: string[] = []; // 粗大ごみ戸別収集の案内にある日付（奈川）
   const fragments = new Map<string, string[]>();
   const seen = new Map<string, number>();
   for (const hd of heads) {
@@ -94,6 +95,11 @@ export function parseCalendar(buf: Buffer): Calendar {
     for (let d = 1; d <= daysIn(year, hd.month); d++) seen.set(ymd(year, hd.month, d), seen.get(ymd(year, hd.month, d)) ?? 0);
     for (const ds of cells.values()) for (const d of ds) seen.set(ymd(year, hd.month, +d.t), (seen.get(ymd(year, hd.month, +d.t)) ?? 0) + 1);
 
+    // 粗大ごみ戸別収集の案内（奈川）: 「◯月◯日（◯）」と同じ高さの右に「戸別収集」がある。日付の文字は幅が広く品目から除かれることがあるので、ここで拾う
+    for (const w of blockWords) {
+      const m = w.t.match(/(\d{1,2})月(\d{1,2})日（[日月火水木金土]）/);
+      if (m && blockWords.some((o) => o.t === "戸別収集" && Math.abs(o.y0 - w.y0) < 3 && o.x0 > w.x0)) sodai.push(ymd(+m[1] >= 4 ? fy : fy + 1, +m[1], +m[2]));
+    }
     // 品目の文字: 数字以外で、週の行（数字の高さ）から次の行の手前までにあるもの。1マスの幅より広い文（注記）は除く
     const items = new Map<string, Word[]>();
     for (const w of blockWords) {
@@ -118,7 +124,13 @@ export function parseCalendar(buf: Buffer): Calendar {
     for (const [k, v] of items) {
       const ds = cells.get(k);
       const label = v.map((w) => w.t).join("");
-      if (!ds) { problems.push(`${hd.month}月: 日付のないマスに「${label}」`); continue; }
+      if (!ds) {
+        // 奈川: 日付の無いマスに「◎ 6月25日（木） 松本市指定粗大ごみ収集（有料） 戸別収集」の案内がある。案内の文字だけなら日付を覚えて読み飛ばす（◎のマスと照合する）
+        if (v.every((w) => /^(◎|戸別収集|◎?\d{1,2}月\d{1,2}日（[日月火水木金土]）◎?)$/.test(w.t))) {
+          continue;
+        }
+        problems.push(`${hd.month}月: 日付のないマスに「${label}」`); continue;
+      }
       if (ds.length === 1) {
         // ふつうのマス: 品目は数字より下にある
         // 「13※」のように数字の右に付く「※」（特別収集）は別の品目にする
@@ -157,6 +169,13 @@ export function parseCalendar(buf: Buffer): Calendar {
   if (used.has("※")) {
     if (all.replace(/\s/g, "").includes("※特別収集（有料）")) legend.push({ 品目: "※", 説明: "特別収集（有料）" });
     else problems.push("「※」の説明が見つからない");
+  }
+  // 「◎」は案内（「◎ 松本市指定粗大ごみ収集（有料）」「◯月◯日（◯） 戸別収集」）の日付と、◎のマスの日付が全部合うときだけ説明を付ける
+  if (used.has("◎")) {
+    const marked = rows.filter((x) => x.品目 === "◎").map((x) => x.日付).sort().join();
+    if (!all.replace(/\s/g, "").includes("◎松本市指定粗大ごみ収集（有料）")) problems.push("「◎」の説明が見つからない");
+    else if (marked !== [...new Set(sodai)].sort().join()) problems.push(`「◎」のマス（${marked}）と案内の日付（${[...new Set(sodai)].sort().join()}）が合わない`);
+    else legend.push({ 品目: "◎", 説明: "松本市指定粗大ごみ収集（有料）戸別収集" });
   }
   // 品目の略号は凡例にあるはず（凡例の略号が2行に折り返しているものは、凡例の文字の並びに含まれるかで確かめる）
   const flat = (t: string) => t.replace(/[・\s]/g, "");
@@ -222,4 +241,92 @@ function parseLegend(ws: Word[], top: number, used: Set<string>): Legend[] {
     out.push({ 品目: code, 説明: d && d.length <= 40 && !others.length && !/[。、]/.test(d) ? d : "" });
   }
   return out;
+}
+
+/**
+ * 安曇の「くらしのカレンダー」（A4 横・1ページに2か月、1日1行の表）。日付の数字（大きい字）・曜日の行ごとに、
+ * 2列目（曜日の右から行事欄の手前まで）の品目の文字を割り当てる。凡例が無いので品目の説明は付けない（「◎」は欄外の案内で確かめる）。
+ * 確かめること: 12か月そろう・全日付が1回ずつ・曜日の字が暦と合う・品目欄の文字がどれかの日の行に入る・「◎」の日と案内の日付が合う
+ */
+export function parseAzumiCalendar(buf: Buffer): Calendar {
+  const ws = words(buf);
+  const problems: string[] = [];
+  const all = ws.map((w) => w.t).join("").normalize("NFKC");
+  // 表紙（「令和8年度 安曇地区くらしのカレンダー」）は画像で文字が無い。年度は4月の見出し「2026 APR」と、その横の「令和8年」で決める
+  const apr = ws.find((w) => w.t === "APR" && w.y1 < 80);
+  const y4 = apr && ws.find((w) => w.page === apr.page && /^20\d\d$/.test(w.t) && Math.abs(w.y0 - apr.y0) < 6 && w.x1 < apr.x0 && apr.x0 - w.x1 < 25);
+  const r = apr && ws.find((w) => w.page === apr.page && /^令和\d+年$/.test(w.t) && Math.abs(cx(w) - cx(y4 ?? apr)) < 40 && w.y0 > apr.y0)?.t.match(/^令和(\d+)年$/);
+  if (!y4 || !r || 2018 + Number(r[1]) !== +y4.t) return { title: "", rows: [], legend: [], problems: ["4月の見出し（2026 APR・令和N年）から年度が決められない"] };
+  const fy = +y4.t;
+  const title = all.includes("松本市安曇地区町会連合会") ? `令和${r[1]}年度安曇地区くらしのカレンダー（松本市安曇地区町会連合会）` : "";
+  const KANA = ["むつき", "きさらぎ", "やよい", "うづき", "さつき", "みなづき", "ふみづき", "はづき", "ながつき", "かんなづき", "しもつき", "しわす"];
+  const rows: CalendarRow[] = [];
+  const seen = new Map<string, number>();
+  const sodai: string[] = [];
+  const months: number[] = [];
+  const pages = [...new Set(ws.map((w) => w.page))];
+  for (const page of pages) {
+    for (const left of [true, false]) {
+      const half = ws.filter((w) => w.page === page && (cx(w) < 421) === left);
+      // 月は見出しの和風月名（「うづき」）で決める。英語の略号は7月の見出しが「JUN」になっている（誤記）ので使わない
+      const head = half.find((w) => w.y1 < 85 && KANA.includes(w.t));
+      if (!head) continue;
+      const month = KANA.indexOf(head.t) + 1;
+      const year = month >= 4 ? fy : fy + 1;
+      const yw = half.find((w) => w.y1 < 80 && /^20\d\d$/.test(w.t));
+      if (!yw || +yw.t !== year) problems.push(`${month}月: 見出しの年（${yw?.t}）が ${year} でない`);
+      months.push(month);
+      // 日付の数字（大きい字、左端）と同じ行の曜日の字
+      const days = half.filter((w) => isDay(w) && h(w) > 25 && w.x0 < (left ? 60 : 465));
+      const wdOf = (d: Word) => half.find((w) => WD.includes(w.t) && h(w) > 12 && h(w) < 20 && w.x0 > d.x1 && w.x0 - d.x1 < 20 && Math.abs((w.y0 + w.y1) / 2 - (d.y0 + d.y1) / 2) < 8);
+      const n = daysIn(year, month);
+      const got = days.map((d) => +d.t).sort((a, b) => a - b).join();
+      if (got !== Array.from({ length: n }, (_, i) => i + 1).join()) { problems.push(`${month}月: 日付の数字がそろわない（${got}）`); continue; }
+      const col: { day: number; y: number; x0: number; x1: number }[] = [];
+      for (const d of days) {
+        const w = wdOf(d);
+        if (!w || w.t !== WD[weekday(year, month, +d.t)]) { problems.push(`${month}月${d.t}日: 曜日の字（${w?.t}）が暦と合わない`); continue; }
+        col.push({ day: +d.t, y: (d.y0 + d.y1) / 2, x0: w.x1, x1: w.x1 + 55 });
+        const k = ymd(year, month, +d.t);
+        seen.set(k, (seen.get(k) ?? 0) + 1);
+      }
+      if (col.length !== n) continue;
+      const pitch = (Math.max(...col.map((c) => c.y)) - Math.min(...col.map((c) => c.y))) / (n - 2); // 上下2段に分かれるので概算
+      const x0 = Math.min(...col.map((c) => c.x0)), x1 = Math.max(...col.map((c) => c.x1));
+      const yMin = Math.min(...col.map((c) => c.y)) - 15, yMax = Math.max(...col.map((c) => c.y)) + 15;
+      const cell = new Map<number, Word[]>();
+      for (const w of half) {
+        if (w.x0 < x0 + 2 || w.x1 > x1 || w.y0 < yMin || w.y1 > yMax) continue;
+        if (isDay(w) || WD.includes(w.t) || h(w) < 10 && /^(大安|赤口|先勝|友引|先負|仏滅)$/.test(w.t)) continue;
+        const c = col.filter((c) => Math.abs((w.y0 + w.y1) / 2 - c.y) < 14.5);
+        if (c.length !== 1) { problems.push(`${month}月: 品目欄の「${w.t}」がどの日の行か決められない`); continue; }
+        cell.set(c[0].day, [...(cell.get(c[0].day) ?? []), w]);
+      }
+      void pitch;
+      for (const [d, v] of cell) {
+        v.sort((p, q) => p.y0 - q.y0 || p.x0 - q.x0);
+        // 2行以上の品目（「ペット」「大型」、「小型家電・蛍光管」「体温計・電池類」…）は「・」でつなぐ。「（有料）」はそのまま続ける
+        const txt = v.map((w) => w.t.replace(/\s/g, "")).reduce((a, t) => (!a ? t : /^（/.test(t) ? a + t : `${a}・${t}`), "");
+        rows.push({ 日付: ymd(year, month, d), 曜日: WD[weekday(year, month, d)], 品目: txt });
+      }
+      // 欄外の案内「◎松本市指定粗大ごみ収集（有料） ５月28日（木） 戸別収集」
+      for (const w of half) {
+        const m = w.t.normalize("NFKC").match(/^(\d{1,2})月(\d{1,2})日/);
+        if (m && half.some((o) => o.t.startsWith("◎松本市指定粗大ごみ収集") && Math.abs(o.y0 - w.y0) < 3 && o.x0 < w.x0) && half.some((o) => o.t === "戸別収集" && Math.abs(o.y0 - w.y0) < 3 && o.x0 > w.x0))
+          sodai.push(ymd(+m[1] >= 4 ? fy : fy + 1, +m[1], +m[2]));
+      }
+    }
+  }
+  const order = months.map((m) => (m + 8) % 12).sort((a, b) => a - b).map((m) => ((m + 3) % 12) + 1);
+  if (order.join() !== "4,5,6,7,8,9,10,11,12,1,2,3") problems.push(`月の見出しが12か月そろわない: ${months.join(",")}`);
+  const total = (Date.UTC(fy + 1, 2, 31) - Date.UTC(fy, 3, 1)) / 864e5 + 1;
+  const bad = [...seen].filter(([, c]) => c !== 1);
+  if (seen.size !== total || bad.length) problems.push(`日付が ${seen.size} 日（${total} 日のはず）${bad.length ? `、重複 ${bad.map(([d]) => d).join(" ")}` : ""}`);
+  const legend: Legend[] = [];
+  const marked = rows.filter((x) => x.品目 === "◎").map((x) => x.日付).sort().join();
+  if (marked) {
+    if (marked !== [...new Set(sodai)].sort().join()) problems.push(`「◎」の日（${marked}）と欄外の案内の日付（${[...new Set(sodai)].sort().join()}）が合わない`);
+    else legend.push({ 品目: "◎", 説明: "松本市指定粗大ごみ収集（有料）戸別収集" });
+  }
+  return { title, rows: rows.sort((p, q) => p.日付.localeCompare(q.日付)), legend, problems };
 }
