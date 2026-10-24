@@ -11,7 +11,7 @@ curl http://localhost:8787/datasets
 curl http://localhost:8787/datasets/nenreibetsu-danjobetsu/records?limit=10
 ```
 
-公開予定のドメインは `api.code4matsumoto.org`（未設定・未デプロイ）。リンクのベース URL は環境変数 `PUBLIC_BASE_URL` で変えられる。
+本番のドメインは `api.code4matsumoto.org`（`main` ブランチを Cloudflare Workers Builds でデプロイ。手順と確認は [docs/DEPLOY.md](docs/DEPLOY.md)）。普段の作業は `develop` ブランチ。リンクのベース URL は環境変数 `PUBLIC_BASE_URL` で変えられる。
 
 - 使い方と設計方針（API 利用者向け）: [docs/API_DESIGN.md](docs/API_DESIGN.md)
 - 整備状況: [docs/PROGRESS.md](docs/PROGRESS.md)

@@ -5,8 +5,9 @@ API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)、�
 
 ## 絶対に守ること
 
-- **デプロイしない**。`wrangler deploy`（`--dry-run` を除く）、Cloudflare のリソース作成、ドメイン設定、本番環境への操作は、オーナーの明示的な指示があるまでしない。予定ドメイン `api.code4matsumoto.org` は `wrangler.jsonc` にコメントで書いてあるだけ
-- **main に直接 push しない・force push しない**。作業はブランチを切り、PR を出す（`feat/…`, `data/…`, `fix/…`, `docs/…`）
+- **ブランチ**: `develop` が普段の作業先（既定のブランチ）、`main` が本番。PR は `develop` に出す。**`main` へのマージは本番リリースで、オーナーの承認が要る**（Workers Builds が `main` を `api.code4matsumoto.org` に自動でデプロイする。[docs/DEPLOY.md](docs/DEPLOY.md)）
+- **手でデプロイしない**。`wrangler deploy`（`--dry-run` を除く）、Cloudflare のアカウント・ダッシュボード・ドメインの変更は、オーナーの明示的な指示があるまでしない
+- **main・develop に直接 push しない・force push しない**。作業はブランチを切り、`develop` への PR を出す（`feat/…`, `data/…`, `fix/…`, `docs/…`）
 - **オープンデータとして明示されたものだけ配信する**（下の「ライセンスのルール」）
 - 秘密情報・`node_modules`・`.wrangler` などをコミットしない（`.gitignore` 済み）
 
