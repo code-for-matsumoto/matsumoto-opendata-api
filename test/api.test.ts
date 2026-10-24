@@ -184,6 +184,17 @@ describe("GET /datasets/:id/records", () => {
     expect(nittei).not.toContain("竹淵");
   });
 
+  it("料金_基本を円の数値にする（無料は0、未定は null、元の表記は注記）", async () => {
+    const pf = (await get("/datasets/public-facility/records?limit=1000")).body.data;
+    expect(pf.find((x: any) => x.料金_基本_注記 === "310円").料金_基本).toBe(310);
+    expect(pf.find((x: any) => x.料金_基本_注記 === "無料").料金_基本).toBe(0);
+    const w24 = (await get("/datasets/wagmap-24/records?limit=1000")).body.data;
+    expect(w24.find((x: any) => x.料金_基本_注記 === "未定").料金_基本).toBeNull();
+    expect(w24.some((x: any) => typeof x.料金_基本 === "string")).toBe(false);
+    const meta = (await get("/datasets/wagmap-33/records")).body.meta;
+    expect(meta.columns.find((c: any) => c.name === "料金_基本").unit).toBe("円");
+  });
+
   it("許可番号の先頭の0が落ちた10桁の値は0を補って11桁にする", async () => {
     for (const id of ["haikibutsu-unpan", "haikibutsu-shobun"]) {
       const nums = (await get(`/datasets/${id}/records?limit=1000`)).body.data.map((x: any) => x.許可番号);

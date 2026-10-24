@@ -9,8 +9,8 @@ type ValueFix = { column: string; from: string; to: string; count: number; why: 
 /** 緯度・経度が2組あってずれている行で、どちらの組が正しいかを決めた表。name は名前の列の値（完全一致）、pick は 1（緯度・経度）か 2（緯度_2・経度_2） */
 type CoordPick = { name: string; pick: 1 | 2; why: string };
 type CoordFix = { nameColumn: string; picks: CoordPick[] };
-/** 「18名」のような単位付きの値を数値にする列。patterns の1つ目の () が数値。どれにも合わない文字列は null にする。元の表記は「<列名>_注記」に残す */
-type UnitFix = { column: string; unit: string; patterns: RegExp[]; count: number; nulls: number; why: string };
+/** 「18名」のような単位付きの値を数値にする列。patterns の1つ目の () が数値、words は決まった語の値（「無料」→ 0 など）。どれにも合わない文字列は null にする。元の表記は「<列名>_注記」に残す。count は数値になる件数（0 を含む） */
+type UnitFix = { column: string; unit: string; patterns: RegExp[]; words?: Record<string, number>; example: string; count: number; nulls: number; why: string };
 /** 先頭の0が落ちた番号に0を補う（値は完全一致で置き換え、元の値は残さない）。count は値ごとの件数 */
 type PadFix = { column: string; values: { from: string; count: number }[]; why: string };
 export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[]; coords?: CoordFix; units?: UnitFix[]; pads?: PadFix[] }> = {
@@ -42,8 +42,17 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   ] },
   "cashless-public-list": { columns: [{ from: "施設名,", to: "施設名", why: "末尾に余計なカンマ" }] },
   "ivento-itiran": { values: [{ column: "主なイベント事業名", from: "Sustianable", to: "Sustainable", count: 1, why: "綴りの誤り" }] },
-  "wagmap-24": { values: [{ column: "利用可能曜日", from: "人口芝", to: "人工芝", count: 1, why: "「天然芝」と並ぶ「人工芝」の誤変換" }] },
-  "public-facility": { values: [{ column: "利用可能曜日", from: "人口芝", to: "人工芝", count: 1, why: "「天然芝」と並ぶ「人工芝」の誤変換" }] },
+  // 料金_基本: 「310円」などを数値（円）にし、「無料」は 0（オーナーの判断）。「未定」は null。
+  // 料金_詳細（「大人310円、小中学生無料」など、区分ごとに複数の料金を書いた文）は1つの数にできないので文字列のまま
+  "wagmap-24": { values: [{ column: "利用可能曜日", from: "人口芝", to: "人工芝", count: 1, why: "「天然芝」と並ぶ「人工芝」の誤変換" }], units: [
+    { column: "料金_基本", unit: "円", patterns: [/^(\d+)円?$/], words: { 無料: 0 }, example: "310円", count: 14, nulls: 1, why: "「310円」「無料」のように単位や語の値が混ざり、列が文字列だった" },
+  ] },
+  "wagmap-33": { units: [
+    { column: "料金_基本", unit: "円", patterns: [/^(\d+)円?$/], words: { 無料: 0 }, example: "310円", count: 14, nulls: 1, why: "「310円」「無料」のように単位や語の値が混ざり、列が文字列だった" },
+  ] },
+  "public-facility": { values: [{ column: "利用可能曜日", from: "人口芝", to: "人工芝", count: 1, why: "「天然芝」と並ぶ「人工芝」の誤変換" }], units: [
+    { column: "料金_基本", unit: "円", patterns: [/^(\d+)円?$/], words: { 無料: 0 }, example: "310円", count: 21, nulls: 0, why: "「310円」「無料」のように単位や語の値が混ざり、列が文字列だった" },
+  ] },
   "homevisitmassage": { values: [{ column: "業務の種類", from: "はり、きゅうきゅう", to: "はり、きゅう", count: 1, why: "「きゅう」の重複" }] },
   // 2組の緯度・経度（決め方は docs/DATA_ISSUES.md）。出典:
   //   OSM = OpenStreetMap の施設（Nominatim https://nominatim.openstreetmap.org/ の名前検索・逆ジオコーディング、2026-10-24）
@@ -85,7 +94,7 @@ export const FIXES: Record<string, { columns?: ColumnFix[]; values?: ValueFix[];
   ] },
   // 定員: 「18名」などを数値（人）にする。「1ユニット9名」は9。「登録29、通い15、宿泊9」（小規模多機能型の3種類の定員）は1つの数にできないので null
   "wagmap-34": { units: [
-    { column: "定員", unit: "人", patterns: [/^(\d+)名?$/, /^1ユニット(\d+)名$/], count: 134, nulls: 2, why: "「18名」「1ユニット9名」のように単位や文章付きの値が混ざり、列が文字列だった" },
+    { column: "定員", unit: "人", patterns: [/^(\d+)名?$/, /^1ユニット(\d+)名$/], example: "18名", count: 134, nulls: 2, why: "「18名」「1ユニット9名」のように単位や文章付きの値が混ざり、列が文字列だった" },
   ] },
   "wagmap-123": { coords: { nameColumn: "施設名", picks: [
     { name: "デイサービスセンター　ツクイ松本", pick: 2, why: "2組目はGSIの井川城三丁目4番43号から約21m、1組目は約2.3km離れた松本市役所の位置" },
@@ -126,8 +135,9 @@ function applyUnit(id: string, u: UnitFix, columns: Column[], records: Rec[]): s
     for (const [k, x] of Object.entries(r)) { o[k] = x; if (k === u.column) o[note] = null; }
     if (typeof v === "string") {
       const m = u.patterns.map((p) => v.match(p)).find(Boolean);
-      o[u.column] = m ? Number(m[1]) : null;
-      if (m) num++; else nulls++;
+      const w = u.words?.[v];
+      o[u.column] = m ? Number(m[1]) : w ?? null;
+      if (m || w !== undefined) num++; else nulls++;
       if (!/^\d+$/.test(v)) o[note] = v;
     } else if (typeof v === "number") num++;
     for (const k of Object.keys(r)) delete r[k];
@@ -137,9 +147,10 @@ function applyUnit(id: string, u: UnitFix, columns: Column[], records: Rec[]): s
   const c = columns[i];
   c.type = "number";
   c.unit = u.unit;
-  c.description = [c.description, `単位は${u.unit}。元は文字列（${u.why}）。数値にし、数字だけでない元の表記は「${note}」に残した。1つの数にできない値（${nulls}件）は null`].filter(Boolean).join("。");
+  const words = Object.entries(u.words ?? {}).map(([k, x]) => `「${k}」は ${x}`).join("、");
+  c.description = [c.description, `単位は${u.unit}。元は文字列（${u.why}）。数値にし${words ? `（${words}）` : ""}、数字だけでない元の表記は「${note}」に残した${nulls ? `。1つの数にできない値（${nulls}件）は null` : ""}`].filter(Boolean).join("。");
   columns.splice(i + 1, 0, { name: note, type: "string", description: `「${u.column}」の元の表記（数字だけの値は null）` });
-  return `「${u.column}」の単位付きの値（「18名」など）を数値（${u.unit}）にし、元の表記を「${note}」に残した（${nulls}件は1つの数にできないので null）`;
+  return `「${u.column}」の単位付きの値（「${u.example}」など）を数値（${u.unit}）にし${words ? `（${words}）` : ""}、元の表記を「${note}」に残した${nulls ? `（${nulls}件は1つの数にできないので null）` : ""}`;
 }
 
 /** 2組の緯度・経度が 0.0005 度（約50m）超ずれているか。(0, 0) や範囲外の値もずれに含める */
