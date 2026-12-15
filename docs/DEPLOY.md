@@ -8,6 +8,7 @@
 
 - GitHub 連携は対象リポジトリに限定。Worker 名は [wrangler.jsonc](../wrangler.jsonc) の `name` に合わせます。
 - **本番ブランチは `main`**。リポジトリの既定値 `develop` を指定すると、開発中の変更が本番に反映されます。Preview Builds は無効にします。
+- [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) は、Node.js のバージョンを [.node-version](../.node-version) から、npm のバージョンを [package.json](../package.json) の `packageManager` から取得します。
 - 本番の Deploy command は Workers Builds 用の `npx wrangler deploy --env production`。CSV と Parquet は `build.command` で生成するため、ビルドログで `npm run bulk` の成功を確認します。
 - ローカルとテストはトップレベルの設定、本番は `env.production` を使います。利用回数の上限を変更する際は [src/ratelimit-config.ts](../src/ratelimit-config.ts) も合わせてください。`npm test` が一致を確認します。
 

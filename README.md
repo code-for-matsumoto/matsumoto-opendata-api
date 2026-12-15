@@ -30,7 +30,9 @@ curl -fsS "$url/download?format=csv" -o population.csv
 
 ## ローカルで動かす
 
-TypeScript、Hono、Cloudflare Workers を使っています。Node.js 22 以上、npm 11 系推奨。収録済みのデータで起動でき、元ファイルの再取得や Cloudflare のアカウントは不要です。
+TypeScript、Hono、Cloudflare Workers を使っています。収録済みのデータで起動でき、元ファイルの再取得や Cloudflare のアカウントは不要です。
+
+Node.js は [.node-version](.node-version)、npm は [package.json](package.json) の `packageManager` で指定したバージョンを使います。依存パッケージの設定は[セットアップ手順](AGENTS.md#セットアップ)をご覧ください。
 
 ```sh
 npm ci

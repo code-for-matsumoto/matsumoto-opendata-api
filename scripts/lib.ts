@@ -1,4 +1,4 @@
-// スクリプト共通処理（Node 22 で実行。Worker には含めない）
+// スクリプト共通処理（Node.js で実行。Worker には含めない）
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { inflateRawSync } from "node:zlib";
