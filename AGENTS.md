@@ -22,6 +22,8 @@ npm run typecheck
 npm run dev       # wrangler dev → http://localhost:8787
 ```
 
+`xlsx`（SheetJS）は `vendor/xlsx-<版>.tgz` をコミットして `file:` で参照している。npm レジストリの `xlsx` は 0.18.5 で止まっていて、正式な配布元は SheetJS の CDN（[公式の案内](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/#vendoring)）。CDN の URL を直接指定すると npm 12 では既定で拒否され（`EALLOWREMOTE`）、CDN が落ちるとビルドも止まるため。更新するときは CDN から新しい tgz を取ってきて `vendor/` に置き、古いものを消して `npm i -D file:vendor/xlsx-<版>.tgz` を実行する。
+
 ## コマンド
 
 | コマンド | 内容 |
