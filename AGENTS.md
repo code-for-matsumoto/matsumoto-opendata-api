@@ -13,10 +13,12 @@ API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)（�
 
 ## セットアップ
 
-Node.js 22 以上（wrangler の要件）。npm は 11 系を推奨（npm 10.9 で `edgesOut` のエラーが出る環境があった）。
+Node.js は [.node-version](.node-version)、npm は [package.json](package.json) の `packageManager` に合わせる。Node.js 同梱の npm と版が違うことがあるので、`node -v` と `npm -v` で確認する。
+
+[.npmrc](.npmrc) で、レジストリから新たに選ぶバージョンは公開後 7 日以上経ったものに限定し、インストール時のスクリプトを無効にしている。待機期間に対応する npm 11.10.0 以上を使う。`npm ci` は固定済みの版の公開日を再確認しないため、依存更新の PR では `package-lock.json` の差分も確認する。
 
 ```sh
-npm ci            # 失敗したら npx -y npm@11 ci
+npm ci
 npm test          # vitest（Workers ランタイム上で実ルートを叩く）
 npm run typecheck
 npm run dev       # wrangler dev → http://localhost:8787

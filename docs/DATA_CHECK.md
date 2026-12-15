@@ -11,7 +11,6 @@
 ## 手順
 
 ```sh
-export PATH=/path/to/node22/bin:$PATH   # Node 22 以上
 git switch develop && git pull --ff-only
 git switch -c docs/check-YYYY-MM-DD
 npm ci

@@ -5,6 +5,8 @@
 - データ一覧: 松本市が公開するオープンデータ（LinkData、松本デジタルまっぷ、市サイト、GTFS、PLATEAU）
 - 配信: CC BY 4.0 などオープンデータとして明示されたものだけ、各データの最新年分を配信。出典とライセンスはレスポンスに含む
 
+開発には [.node-version](.node-version) の Node.js と [package.json](package.json) の `packageManager` に指定した npm を使います。[依存パッケージの設定と手順](AGENTS.md#セットアップ)も参照してください。
+
 ```sh
 npm ci && npm run dev
 curl http://localhost:8787/datasets

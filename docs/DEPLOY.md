@@ -13,7 +13,7 @@
 - `wrangler.jsonc` の `env.production`: 本番用。Worker 名 `matsumoto-opendata-api`（`name` を書かないと `-production` が付く）、`PUBLIC_BASE_URL`、Custom Domain `api.code4matsumoto.org`、`workers_dev: false`
   - 利用回数の制限 `ratelimits`（60 秒あたり 600 回。下の「利用回数の制限」）
   - `vars` やバインディング（`ratelimits` など）は継承されないので env の中に書く。`main`・`build`・`assets` などは継承されるが、同じ値を env の中にも書いてある（[Environments](https://developers.cloudflare.com/workers/wrangler/environments/)、[継承される・されないキー](https://developers.cloudflare.com/workers/wrangler/configuration/#inheritable-keys)）
-- `.node-version`: `22`（Workers Builds はこれで Node.js の版を決める。[Build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)）
+- [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) は Node.js の版を [.node-version](../.node-version)、npm の版を [package.json](../package.json) の `packageManager` から選ぶ
 - 一括ダウンロードの CSV / Parquet は `wrangler deploy` が `build.command`（`npm run bulk`）で作る
 
 ## 最初の設定（オーナーが 1 回だけ）
