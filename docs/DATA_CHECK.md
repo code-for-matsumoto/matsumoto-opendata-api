@@ -20,7 +20,7 @@ git diff --stat data/catalog.json
 npm run check                   # 2. 全件照合。結果は標準出力と docs/checks/YYYY-MM-DD.md
 ```
 
-1. `npm run catalog` の差分を見る。`files` が増えた・変わった（新しい月のファイル）、`license` が変わった、データセットが増減した、を確認する。デジタルまっぷの `updatedAt` は毎晩変わる日付なので、`npm run catalog` がほかが変わらない限り前の値を残す
+1. `npm run catalog` の差分を見る。`files` が増えた・変わった（新しい月のファイル）、`license` が変わった、データセットが増減した、を確認する。デジタルまっぷの `updatedAt` は毎日変わるので、それだけなら気にしなくてよい
 2. `npm run check` は `data/catalog.json` の `files` を取りに行くので、1 の後に走らせれば新しいファイルの分も差分として出る
 3. `docs/checks/YYYY-MM-DD.md` の「判断・対応」に、NG・注意ごとの原因と対応を書く（下の「差分が出たとき」）
 4. `git checkout data/catalog.json` で一覧の変更を戻し、記録ファイルだけをコミットして PR を出す（`docs/check-YYYY-MM-DD` など）。データの更新が要るなら、下の「差分が出たとき」の手順で別の PR にする（チェックの記録とデータ更新を混ぜない）
