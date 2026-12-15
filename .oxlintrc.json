@@ -1,23 +1,16 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  // 型情報を使うルール（typescript/*）を oxlint-tsgolint で動かす
   "options": { "typeAware": true },
   "rules": {
-    // Workers では await し忘れた処理が応答の後に打ち切られることがある
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error",
-    // 使わない引数は _ で始める。{ a: _, ...rest } で項目を除く書き方も許す
     "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "ignoreRestSiblings": true }],
-    // URLSearchParams や元データのセルの値（unknown）をわざと文字列にしている
     "typescript/restrict-template-expressions": "off",
     "typescript/no-base-to-string": "off",
-    // noUncheckedIndexedAccess が無いので、正規表現の省略できるグループ（m[2] など）も string 扱いになり、要る既定値を「不要」と誤る
+    // noUncheckedIndexedAccess が無いため、正規表現の省略できるグループの既定値を誤って「不要」とする
     "typescript/no-useless-default-assignment": "off",
-    // テストで文字列の配列を並べているだけ
     "typescript/require-array-sort-compare": "off",
-    // 元データの全角スペースをコメントや文字列にそのまま書いている
     "no-irregular-whitespace": "off",
-    // ASCII だけかの判定で \x00 を使っている
     "no-control-regex": "off"
   }
 }
