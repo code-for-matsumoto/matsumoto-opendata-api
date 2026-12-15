@@ -22,4 +22,8 @@ curl -O -J "http://localhost:8787/datasets/nenreibetsu-danjobetsu/download?forma
 - 整備状況: [docs/PROGRESS.md](docs/PROGRESS.md)
 - 開発に参加する人・エージェント向け: [AGENTS.md](AGENTS.md)
 
-データの出典: 松本市（各データのライセンスに従う）。このリポジトリは松本市の公式のものではありません。
+## データの出典と利用条件
+
+同梱レコードの出典は松本市です。市の公開データを [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) に基づいて Code for Matsumoto が加工しています。データの利用条件と実装コードのライセンスは別です。
+
+[データの利用方法と出典の記載例](data/README.md) · [データセット別の出典・取得日・加工内容](data/ATTRIBUTION.md)
