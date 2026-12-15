@@ -9,7 +9,7 @@ API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)（�
 - **手でデプロイしない**。`wrangler deploy`（`--dry-run` を除く）、Cloudflare のアカウント・ダッシュボード・ドメインの変更は、オーナーの明示的な指示があるまでしない
 - **main・develop に直接 push しない・force push しない**。作業はブランチを切り、`develop` への PR を出す（`feat/…`, `data/…`, `fix/…`, `docs/…`）
 - **オープンデータとして明示されたものだけ配信する**（下の「ライセンスのルール」）
-- 秘密情報・`node_modules`・`.wrangler` などをコミットしない（`.gitignore` 済み）
+- 秘密情報・`node_modules`・`.wrangler` などをコミットしない。コミット前に著者名とメールアドレスが公開用か確認する（個人メールを非公開にする場合は GitHub の `noreply` を使う）
 
 ## セットアップ
 
@@ -34,7 +34,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | `npm run terms` | 列の説明に使う外部の語彙（自治体標準オープンデータセットの項目名英語、GTFS リファレンス）を取得して `catalog/ods-terms.json`・`catalog/gtfs-fields.json` を作り直す |
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
-| `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |
+| `npm run progress` | `docs/PROGRESS.md` の一覧と `data/ATTRIBUTION.md` を作り直す |
 | `npm test` / `npm run typecheck` / `npm run dev` | 上記 |
 
 データを更新したら `npm run data && npm run progress && npm test` を通してからコミットする。
@@ -52,7 +52,8 @@ scripts/convert.ts       取得と変換（converter ごとの関数）
 scripts/fetch-data.ts    変換結果を data/records と records-index.json に書く
 scripts/check-data.ts    元データと data/records の照合（docs/DATA_CHECK.md）
 scripts/scan-records.ts  元データの不備の候補を出す（docs/DATA_ISSUES.md）
-scripts/progress.ts      PROGRESS.md 生成
+scripts/progress.ts      docs/PROGRESS.md と data/ATTRIBUTION.md の生成
+scripts/attribution.ts   同梱レコードの出典一覧を生成。ビルド時にも一覧の更新漏れを検査
 scripts/build-bulk.ts    一括ダウンロードの CSV / Parquet を data/records/bulk/ に作る（npm run bulk。wrangler の build.command とテストの globalSetup で自動）
 data/catalog.json        データ一覧（生成物・コミットする）
 data/records/*.json      レコード（生成物・コミットする）。Worker の静的アセットとして同梱
@@ -69,7 +70,7 @@ src/mcp.ts               MCP ツール（/mcp。REST を内部で呼ぶだけ。
 test/api.test.ts         API テスト
 test/ratelimit.test.ts   利用回数の制限（バインディングをモックにして app.fetch を直接呼ぶ）
 test/openapi.test.ts     OpenAPI と実装の食い違いの検出（実際の応答をスキーマで検証、未記載ルート、Record_<id>）
-docs/ci/data-check.yml   データチェックの GitHub Actions（手動起動のみ。.github/workflows/ に移すと動く。docs/DATA_CHECK.md）
+docs/ci/data-check.yml   照合記録の PR を作る GitHub Actions の例（未稼働。docs/DATA_CHECK.md）
 docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 ```
 
@@ -83,7 +84,7 @@ docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 
 ## データチェック
 
-配信中のデータが元データ（市の公開ファイル）と合っているかの確認は [docs/DATA_CHECK.md](docs/DATA_CHECK.md) の手順で行う。`npm run catalog` → `npm run check` → `docs/checks/YYYY-MM-DD.md` に判断を書いて PR。差分があってもチェックの PR ではデータを書き換えない。ライセンス表記の変化や個人名を含む新データは原さんに確認する。
+配信中のデータが元データ（市の公開ファイル）と合っているかの確認は [docs/DATA_CHECK.md](docs/DATA_CHECK.md) の手順で行う。`npm run catalog` → `npm run check` → `docs/checks/YYYY-MM-DD.md` に判断を書いて PR。差分があってもチェックの PR ではデータを書き換えない。ライセンス表記の変化や個人名を含む新データはオーナーに確認する。
 
 ## 規約
 
@@ -93,14 +94,16 @@ docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 - **値**: 空欄は `null`。数値列の判定は `scripts/lib.ts` の `toRecords`（コード・番号・電話等は文字列のまま）
 - **日付・時刻**: 取得日は JST の `YYYY-MM-DD`
 - **ドキュメントは日本語**
-- 元データの不備・表記ゆれ・改善したい点に気づいたら [docs/DATA_ISSUES.md](docs/DATA_ISSUES.md) に書く（データを直す前に、事実と根拠を残す）
+- 元データの不備・表記ゆれ・改善したい点に気づいたら [docs/DATA_ISSUES.md](docs/DATA_ISSUES.md) に書く（データを直す前に、事実と根拠を残す。個人名や連絡先は転載しない）
 - エラーは `src/index.ts` の `fail` / `invalid`（problem+json）で返し、`c.json` で独自の形を返さない。メッセージは日本語で、直し方・候補（`didYouMean` / `validValues`）・正しい例（`example`）を付ける
 - **ルートや応答の項目を変えたら OpenAPI 定義（`src/index.ts` の zod スキーマ・説明・例）も更新する**。食い違いは `npm test` が検出する。列の説明は `columns`（records-index.json）から生成するので手で二重に書かない
 - 小さく書く。足す前に削れないか考える。完了と言う前に実データ・実ルートで確かめる
 
 ## ライセンスのルール
 
+実装コードは [MIT](LICENSE)。[データと外部資料の利用条件](data/README.md) は個別に確認する。
+
 - `license.openData: true` は、公開元がオープンデータ（CC BY 4.0 など再配布可能なライセンス）として**明示**しているものだけ
 - 明示が無い・不明なものは `openData: false`（`license.id: "unknown"`）にして一覧にだけ載せる。推測で true にしない
-- 個人名を含むなど、ライセンス上は可能でも配信に注意が要るものは、配信する前に原さんに確認する。配信する場合は `scripts/build-catalog.ts` の `CAUTION` に注意書きを足す（例: `homevisitmassage`、`shimin-katsudo-dantai`（市民活動団体）は 2026-10-24 に配信と決定）。保留する場合は `converter: null` にして `notes` に理由を書く
+- 個人名を含むなど、ライセンス上は可能でも配信に注意が要るものは、公開ブランチへの push や配信の前にオーナーに確認する。配信する場合は `scripts/build-catalog.ts` の `CAUTION` に注意書きを足す（例: `homevisitmassage`、`shimin-katsudo-dantai`（市民活動団体）は 2026-10-24 に配信と決定）。保留する場合は `converter: null` にして `notes` に理由を書く
 - 配信するデータには出典・ライセンス・取得日・加工内容が必ずレスポンスに入る（`src/index.ts` の `attribution`）
