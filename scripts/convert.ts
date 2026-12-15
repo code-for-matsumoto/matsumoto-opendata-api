@@ -1,13 +1,10 @@
 // 元ファイルの取得と変換（converter ごとの関数）。fetch-data.ts（書き出し）と check-data.ts（照合）が使う
 import * as XLSX from "xlsx";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { get, decodeText, parseLinkData, parseCsv, toRecords, today, unzip } from "./lib.ts";
 import type { Column, Dataset, Rec, RecordsFile } from "../src/types.ts";
 import { applyFixes } from "./fixes.ts";
 import { parseCalendar, parseAzumiCalendar } from "./gomi-calendar.ts";
+import { pdftotext } from "./pdftotext.ts";
 
 type Out = { columns: Column[]; records: Rec[]; processing: string };
 type Fetched = { url: string; label?: string; body: Buffer; lastModified: string | null };
@@ -24,13 +21,6 @@ const MONTHS = ["１月", "２月", "３月", "４月", "５月", "６月", "７
 /** HTML の断片 → 文字列（タグ・「＜外部リンク＞」・セル内改行・ゼロ幅空白を除き、文字参照を戻す） */
 const text = (s: string) => s.replace(/<span class="external_link_text">.*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s*\n\s*/g, "").replace(/\u200b/g, "")
   .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&");
-
-/** PDF → テキスト（poppler-utils の pdftotext -layout。表の列位置を保つ） */
-function pdfText(buf: Buffer): string {
-  const file = join(mkdtempSync(join(tmpdir(), "pdf-")), "in.pdf");
-  writeFileSync(file, buf);
-  return execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-}
 
 /** 和暦の年（H7, R元, R7 など）→ 西暦 */
 function seireki(w: string): number {
@@ -137,7 +127,7 @@ export const converters: Record<string, (files: Fetched[], d: Dataset) => Out> =
   },
   // 松本市地区別町会一覧（PDF）。「（地区名）番号 町会名 ふりがな」の行と「計 N 町会」の行が地区ごとに並ぶ
   "chiku-chokai-pdf"([f]) {
-    const lines = pdfText(f.body).split("\n");
+    const lines = pdftotext(f.body, "-layout").split("\n");
     const end = lines.findIndex((l) => /全\s*\S+\s*地区\s*\S+\s*町会/.test(l));
     if (end < 0) throw new Error("「全 N 地区 N 町会」の行が無い");
     const records: Rec[] = [];

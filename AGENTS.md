@@ -13,7 +13,7 @@ API の使い方・形の約束は [docs/API_DESIGN.md](docs/API_DESIGN.md)（�
 
 ## セットアップ
 
-Node.js 22 以上（wrangler の要件）。npm は 11 系を推奨（npm 10.9 で `edgesOut` のエラーが出る環境があった）。
+Node.js 22 以上（wrangler の要件）。PDF のデータ（`chiku-chokai-ichiran`・`gomi-shushu-bi`）を取り直す・照合するときだけ Docker も要る。npm は 11 系を推奨（npm 10.9 で `edgesOut` のエラーが出る環境があった）。
 
 ```sh
 npm ci            # 失敗したら npx -y npm@11 ci
@@ -30,7 +30,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | コマンド | 内容 |
 |---|---|
 | `npm run catalog [-- <id>...]` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す。id を指定するとその項目だけ差し替え（デジタルまっぷの `updatedAt` の毎日の揺れを持ち込まない）。どちらも今の一覧との違いを表示 |
-| `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換に poppler-utils の `pdftotext` を使う） |
+| `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換は `pdftotext` を Docker で動かす。`docker/pdftotext`） |
 | `npm run index` | 取得せずに `data/records/` から `data/records-index.json` を作り直す（列の型の判定と説明の付与。`catalog/columns.json` などを変えたとき） |
 | `npm run terms` | 列の説明に使う外部の語彙（自治体標準オープンデータセットの項目名英語、GTFS リファレンス）を取得して `catalog/ods-terms.json`・`catalog/gtfs-fields.json` を作り直す |
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |

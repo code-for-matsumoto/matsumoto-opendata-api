@@ -26,8 +26,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: pdftotext（PDF の変換に使う）
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - run: npm ci
       - name: git の設定
         run: |

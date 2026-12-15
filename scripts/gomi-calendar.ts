@@ -1,10 +1,7 @@
 // ごみ・資源物収集日程表（地区別 PDF、A3 2ページ、月ごとのカレンダー）から 日付×品目 を取り出す。
 // pdftotext -bbox の単語の座標で、日付の数字のマス（7列×週）に品目の文字を割り当てる。
 // 確かめられないもの（未知の品目・日付の抜け・曜日のずれ・毎週の収集日の抜け）は problems に入れ、呼び出し側で配信しない。
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { pdftotext } from "./pdftotext.ts";
 
 type Word = { x0: number; y0: number; x1: number; y1: number; t: string; page: number };
 export type CalendarRow = { 日付: string; 曜日: string; 品目: string };
@@ -15,9 +12,7 @@ const WD = ["日", "月", "火", "水", "木", "金", "土"];
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
 
 function words(buf: Buffer): Word[] {
-  const file = join(mkdtempSync(join(tmpdir(), "pdf-")), "in.pdf");
-  writeFileSync(file, buf);
-  const html = execFileSync("pdftotext", ["-bbox", file, "-"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+  const html = pdftotext(buf, "-bbox");
   const out: Word[] = [];
   html.split(/<page /).slice(1).forEach((pg, page) => {
     for (const m of pg.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<\/word>/g))
