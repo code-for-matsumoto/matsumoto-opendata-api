@@ -5,12 +5,11 @@
 - 設計の理由・細かい約束: [API_DESIGN.md](API_DESIGN.md)
 - 機械が読む完全な仕様: `GET /openapi.json`（OpenAPI 3.1）
 
-例の応答は、2026-10-24 に手元で `wrangler dev --env production` を動かして取った実物です。長いところは省いています（省いた項目は書いていません。値は実物のまま）。
+応答例は収録データを使った実行結果の抜粋です。件数や対象期間はデータの更新に伴い変わります。
 
 ## 1. 概要
 
-- **ベース URL**: `https://api.code4matsumoto.org`
-  - まだデプロイしていません（`main` を Workers Builds につなぐと公開）
+- **ベース URL**: [https://api.code4matsumoto.org](https://api.code4matsumoto.org/)
 - **認証**: 不要
 - **メソッド**: GET だけ（`/mcp` は POST）
 - **成功**: `{ "data": ..., "meta": ..., "links": ... }`
@@ -27,10 +26,9 @@
 
 ### ライセンス
 
-- 配信する 112 件はすべて `CC-BY-4.0`（SPDX の識別子）
-- 各データの `license.spdx` に入ります
-  - SPDX に無いもの・不明は `null`
-- 使うときは出典表記 `attribution.text` を表示してください
+- データセットごとの利用条件は `license.url`、判定根拠は `license.basis` で確認できます。`license.spdx` は SPDX 識別子（例 `CC-BY-4.0`）で、未登録・不明のときは `null` です。
+- 出典文は詳細の `data.attribution.text`、レコード・集計の `meta.attribution.text`、MCP の `attribution` にあります。追加の加工をした場合はその内容も記載してください。
+- OpenAPI の `info.license` は実装コードの [MIT License](../LICENSE) を示します。[データの出典と利用条件](../data/README.md) も参照してください。
 
 ### 利用回数の制限
 
@@ -141,7 +139,14 @@ curl "$B/datasets/river-suishitsu"
     "title": "河川水質調査状況",
     "status": "served",
     "recordCount": 789,
-    "license": { "spdx": "CC-BY-4.0" },
+    "license": {
+      "spdx": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    },
+    "attribution": {
+      "sourceUrl": "https://linkdata.org/work/rdf1s8720i",
+      "retrievedAt": "2026-10-24"
+    },
     "columns": [
       { "name": "所管", "type": "string" },
       { "name": "測定川", "type": "string" }
@@ -280,20 +285,23 @@ curl -g "$B/datasets/gomi-shushu-bi/aggregate?filter[地区]=第一&groupBy=品�
 形式:
 
 - `csv` … UTF-8（BOM 付き）、CRLF、1 行目は列名、null は空欄
-- `parquet` … 型付き。ファイルのメタデータに出典・ライセンス
+- `parquet` … 型付き。ファイルのメタデータに出典・ライセンス名と URL（`licenseUrl`）・取得日・加工内容
 - `json` … 配信の元ファイル（records と columns など）
 
 ```sh
-curl -O -J "$B/datasets/river-suishitsu/download?format=csv"
+curl -D - -O -J "$B/datasets/river-suishitsu/download?format=csv"
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/csv; charset=UTF-8; header=present
 Content-Disposition: attachment; filename="river-suishitsu.csv"
+Link: <https://api.code4matsumoto.org/datasets/river-suishitsu>; rel="describedby", <https://creativecommons.org/licenses/by/4.0/deed.ja>; rel="license"
 Cache-Control: public, max-age=300
-ETag: "0fbd76a2fd3065331ccac28ea28ff3a0"
+ETag: "b64d85d3f71208af58e99d1d15d3451e"
 ```
+
+どの形式でも `Link` ヘッダーからデータセット詳細（`describedby`）とライセンス（`license`）を確認できます。CSV や JSON を保存する場合は、詳細の出典文も一緒に保存してください。
 
 ファイルの大きさ（実測）:
 
@@ -410,17 +418,8 @@ RateLimit-Policy: "default";q=600;w=60
 - `/mcp` には付けません
 
 ```sh
-curl -I "$B/datasets/river-suishitsu"
-```
-
-```http
-HTTP/1.1 200 OK
-Cache-Control: public, max-age=300
-ETag: "cee66e00e0d3d4766c51d85df43c648f17aae978"
-```
-
-```sh
-curl -I -H 'If-None-Match: "cee66e00e0d3d4766c51d85df43c648f17aae978"' "$B/datasets/river-suishitsu"
+etag=$(curl -fsSI "$B/datasets/river-suishitsu" | tr -d '\r' | awk -F': ' 'tolower($1)=="etag"{print $2}')
+curl -I -H "If-None-Match: $etag" "$B/datasets/river-suishitsu"
 ```
 
 ```http

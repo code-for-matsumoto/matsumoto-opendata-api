@@ -68,7 +68,7 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 | GTFS Schedule リファレンス（gtfs.org 日本語版）               | GTFS 各テーブルの列の `description`（最初の一文）、列挙型の `codes`・`constraints.enum` | `catalog/gtfs-fields.json`（同上）                   |
 | 手書き                                                        | 上で足りない分（出典を確かめたものだけ）                                                | `catalog/columns.json`（`"*"` は全データセット共通） |
 
-これらは `npm run index`（取得なし）か `npm run data` で `data/records-index.json` に反映する。
+外部資料の出典と利用条件は [データの出典と利用条件](../data/README.md) を参照。これらは `npm run index`（取得なし）か `npm run data` で `data/records-index.json` に反映する。
 
 ## 集計
 
@@ -86,10 +86,10 @@ AI エージェントが事前知識なしで「何があるか調べる → 意
 
 **データセット全体を分析するなら、records をページ送りせずこれを 1 回だけ取る**（`/`・llms.txt・OpenAPI・MCP の説明と 429 の detail でもそう案内する）。
 
-`GET /datasets/{id}/download?format=csv|parquet|json`（既定 `csv`）は全レコードを 1 ファイルで返す（ページ送り不要、`Content-Disposition: attachment`）。URL は詳細の `downloads` にもある（served 以外は null）。
+`GET /datasets/{id}/download?format=csv|parquet|json`（既定 `csv`）は全レコードを 1 ファイルで返す（ページ送り不要、`Content-Disposition: attachment`）。URL は詳細の `downloads` にもある（served 以外は null）。全形式で `Link` ヘッダーから詳細（`rel="describedby"`）とライセンス（`rel="license"`）をたどれる。
 
 - CSV: RFC 4180、UTF-8（BOM 付き）・CRLF、1 行目は列名、null は空欄。Excel でそのまま開ける
-- Parquet: integer / year は INT64、number は DOUBLE、それ以外（日付・時刻も ISO の文字列）は UTF-8 文字列。key-value メタデータに datasetId・title・publisher・sourcePageUrl・license・retrievedAt・processing
+- Parquet: integer / year は INT64、number は DOUBLE、それ以外（日付・時刻も ISO の文字列）は UTF-8 文字列。key-value メタデータに datasetId・title・publisher・sourcePageUrl・license・licenseUrl・retrievedAt・processing
 - JSON: 配信の元ファイル（`data/records/<id>.json`）そのもの
 - CSV / Parquet は `scripts/build-bulk.ts`（`npm run bulk`、hyparquet-writer）でビルド時に `data/records/bulk/` に作り、静的アセットとして返す（コミットしない）。`wrangler dev` / `wrangler deploy` の前に `build.command` で、テストの前に vitest の globalSetup で自動で走る。リクエストごとに変換しないので CPU はほぼ使わない（Parquet を都度作ると大きいデータで 30 ms 超）。ETag はアセットのものをそのまま使う
 - サイズ（112 件合計）: CSV 8.5 MB、Parquet 1.8 MB。最大は GTFS バス1 stop-times の CSV 1.5 MB。静的アセットの上限（1 ファイル 25 MiB、Free で 20,000 ファイル）に十分収まるので R2 は使わない
@@ -181,7 +181,7 @@ Workers の Rate Limiting バインディング（`RATE_LIMITER`、`src/ratelimi
 
 ## 出典表示（CC BY）
 
-レコードを使うときは `meta.attribution.text` を表示してください。公開元・データ名・出典 URL・ライセンス・取得日・このAPIでの加工内容が入っています。このAPIは松本市の公式サービスではありません。
+共有時には詳細の `data.attribution.text`、レコード・集計の `meta.attribution.text`、または MCP の `attribution` を表示してください。公開元・データ名・出典 URL・ライセンス名と URL・取得日・この API での加工内容が入っています。利用者が追加で加工した場合は、その旨も追記してください。
 
 ## 今後のアイデア（未実装）
 

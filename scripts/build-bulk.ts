@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parquetWriteBuffer } from "hyparquet-writer";
+import { attributionMarkdown } from "./attribution.ts";
 import type { Column, Dataset, RecordsFile } from "../src/types.ts";
 
 const root = new URL("../", import.meta.url);
@@ -60,9 +61,12 @@ export function toParquet(
 export function buildBulk() {
   const t = performance.now();
   const catalog = read<Dataset[]>("data/catalog.json");
-  const index = read<Record<string, { columns: Column[] }>>(
+  const index = read<Record<string, Omit<RecordsFile, "records">>>(
     "data/records-index.json",
   );
+  const attribution = readFileSync(new URL("data/ATTRIBUTION.md", root), "utf8");
+  if (attribution.replaceAll("\r\n", "\n") !== attributionMarkdown(catalog, index))
+    throw new Error("出典一覧が古くなっています。npm run progress で更新してください");
   const out = new URL("data/records/bulk/", root);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -72,13 +76,16 @@ export function buildBulk() {
     const m = index[d.id];
     if (!m) continue;
     const f = read<RecordsFile>(`data/records/${d.id}.json`);
+    if (f.datasetId !== d.id || f.retrievedAt !== m.retrievedAt || f.processing !== m.processing)
+      throw new Error(`レコードと索引の出典が一致しません: ${d.id}（npm run index → npm run progress）`);
     const csv = toCsv(m.columns, f.records);
     const pq = toParquet(m.columns, f.records, {
       datasetId: d.id,
       title: d.title,
-      publisher: `松本市 ${d.publisher}`,
+      publisher: d.publisher === "松本市" ? d.publisher : `松本市 ${d.publisher}`,
       sourcePageUrl: d.sourcePageUrl,
       license: `${d.license.id}（${d.license.name}）`,
+      licenseUrl: d.license.url!, // attributionMarkdown で確認済み
       retrievedAt: f.retrievedAt,
       processing: f.processing,
     });
