@@ -262,12 +262,23 @@ describe("GET /datasets/:id/records", () => {
     expect((await get("/datasets/kogyo/records?limit=1001")).status).toBe(400);
   });
 
-  it("served の全データセットのレコードが読める", async () => {
+  it("served の全データセットのレコードが読め、出典文に利用条件と加工履歴がある", async () => {
     const { body } = await get("/datasets?status=served");
     for (const d of body.data) {
       const r = await get(`/datasets/${d.id}/records?limit=1`);
       expect(r.status, d.id).toBe(200);
       expect(r.body.meta.total, d.id).toBe(d.recordCount);
+      const { attribution, license } = r.body.meta;
+      expect(license.url, d.id).toMatch(/^https?:\/\//);
+      expect(license.basis, d.id).toBeTruthy();
+      expect(attribution, d.id).toEqual(d.attribution);
+      for (const value of [
+        d.title, attribution.publisher, attribution.sourceUrl, license.name,
+        license.url, d.retrievedAt, attribution.changes,
+      ]) {
+        expect(value, d.id).toBeTruthy();
+        expect(attribution.text, d.id).toContain(value);
+      }
     }
   });
 });
@@ -276,6 +287,9 @@ describe("その他", () => {
   it("OpenAPI を返す", async () => {
     const { status, body } = await get("/openapi.json");
     expect(status).toBe(200);
+    expect(body.info.license.name).toContain("MIT");
+    expect(body.paths["/datasets/{id}/download"].get.responses[200].headers.Link.schema.example)
+      .toContain('rel="license"');
     expect(Object.keys(body.paths).sort()).toEqual([
       "/",
       "/datasets",
@@ -471,6 +485,16 @@ describe("GET /datasets/:id/download", () => {
     ).toBeNull();
   });
 
+  it.each(["csv", "parquet", "json"])("%s から出典とライセンスをたどれる", async (format) => {
+    const d = (await get(`/datasets/${ID}`)).body.data;
+    const res = await raw(`/datasets/${ID}/download?format=${format}`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Link")).toContain(`<${d.links.self}>; rel="describedby"`);
+    expect(res.headers.get("Link")).toContain(`<${d.license.url}>; rel="license"`);
+    expect(res.headers.get("Access-Control-Expose-Headers")).toContain("Link");
+    await res.arrayBuffer();
+  });
+
   it("CSV（既定）: BOM・CRLF・列名の行・全件。ETag で 304", async () => {
     const detail = (await get(`/datasets/${ID}`)).body.data;
     const res = await raw(`/datasets/${ID}/download`);
@@ -529,6 +553,7 @@ describe("GET /datasets/:id/download", () => {
     );
     expect(kv.datasetId).toBe(ID);
     expect(kv.license).toContain("CC");
+    expect(kv.licenseUrl).toBe((await get(`/datasets/${ID}`)).body.data.license.url);
   });
 
   it("format の誤りは validValues 付きの 400", async () => {
@@ -602,6 +627,7 @@ describe("MCP（/mcp）", () => {
     const d = await call("describe_dataset", { id: "nenreibetsu-danjobetsu" });
     expect(d.body.columns.map((c: any) => c.name)).toContain("年齢");
     expect(d.body.attribution).toContain("出典");
+    expect(d.body.attribution).toContain("https://creativecommons.org/licenses/by/4.0/");
     const r = await call("query_records", {
       id: "nenreibetsu-danjobetsu",
       filter: { 年齢: ["0歳", "1歳"] },
@@ -613,7 +639,7 @@ describe("MCP（/mcp）", () => {
       new Set(["0歳", "1歳"]),
     );
     expect(Object.keys(r.body.records[0])).toEqual(["年齢", "総数"]);
-    expect(r.body.attribution).toContain("出典");
+    expect(r.body.attribution).toBe(d.body.attribution);
     const p1 = await call("query_records", {
       id: "nenreibetsu-danjobetsu",
       limit: 2,
@@ -633,6 +659,7 @@ describe("MCP（/mcp）", () => {
       limit: 1,
     });
     expect(g.isError).toBe(false);
+    expect(g.body.attribution).toBe(d.body.attribution);
     expect(Object.keys(g.body.groups[0])).toEqual(["基準年月", "sum:総数"]);
     expect(g.body.nextOffset).toBe(1);
   });

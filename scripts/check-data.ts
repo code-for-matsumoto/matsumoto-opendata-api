@@ -2,7 +2,7 @@
 // 使い方: npm run check            → 全件。結果を docs/checks/<今日>.md にも書く
 //         npm run check -- <id>...  → 指定したものだけ（標準出力のみ）
 // 終了コード: NG が1件でもあれば 1
-// 環境変数 CHECK_NG_FILE を指定すると、NG の id を1行1件でそのファイルに書く（GitHub Actions でデータ更新の PR を作るため）
+// 環境変数 CHECK_NG_FILE を指定すると、NG の id を1行1件でそのファイルに書く
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { build, isTarget } from "./convert.ts";
 import { describeColumns } from "./columns.ts";
@@ -22,20 +22,20 @@ const only = process.argv.slice(2);
 const unknown = only.filter((id) => !catalog.some((d) => d.id === id));
 if (unknown.length) throw new Error(`catalog に無い id: ${unknown.join(", ")}`);
 const targets = catalog.filter((d) => isTarget(d) && (!only.length || only.includes(d.id)));
-const SHOW = 3; // 差分の例を何件まで出すか
+const SHOW = 3; // 更新日時の例を何件まで出すか
 const j = (v: unknown) => JSON.stringify(v);
 
-/** 並び順を無視して、片方にだけある行を数える */
+/** 重複数の違いも数える。未確認の行はログや公開用の記録に出さない。 */
 function rowDiff(a: Rec[], b: Rec[]) {
   const count = new Map<string, number>();
   for (const r of a) count.set(j(r), (count.get(j(r)) ?? 0) + 1);
-  const added: string[] = [];
+  let added = 0;
   for (const r of b) {
     const k = j(r), n = count.get(k) ?? 0;
     if (n > 0) count.set(k, n - 1);
-    else added.push(k);
+    else added++;
   }
-  const removed = [...count].flatMap(([k, n]) => Array(n).fill(k) as string[]);
+  const removed = [...count.values()].reduce((sum, n) => sum + n, 0);
   return { added, removed };
 }
 
@@ -69,7 +69,9 @@ async function check(d: Dataset): Promise<Result> {
   try {
     fresh = await build(d);
   } catch (e) {
-    ng(`元ファイルの取得・変換に失敗: ${(e as Error).message}`);
+    // 変換エラーには元の行が含まれる場合がある。詳細はローカルの個別確認に限る。
+    if (only.length && !process.env.CI) console.error((e as Error).message);
+    ng("元ファイルの取得・変換に失敗。ローカルで ID を指定して再確認してください");
     return done(d.id, f);
   }
 
@@ -85,16 +87,13 @@ async function check(d: Dataset): Promise<Result> {
 
   if (cur.records.length !== fresh.records.length) ng(`件数: 記録 ${cur.records.length} → 元データ ${fresh.records.length}`);
   const cols = (r: RecordsFile) => r.columns.map((c) => `${c.name}:${c.type}`);
-  if (j(cols(cur)) !== j(cols(fresh))) ng(`列名・型: 記録 [${cols(cur).join(", ")}] → 元データ [${cols(fresh).join(", ")}]`);
+  if (j(cols(cur)) !== j(cols(fresh))) ng("列名・型が記録と違う");
   else if (j(cur.columns) !== j(fresh.columns)) ng("列の説明・単位が変換スクリプトと違う");
-  if (cur.processing !== fresh.processing) ng(`加工内容の文言: 「${cur.processing}」→「${fresh.processing}」`);
+  if (cur.processing !== fresh.processing) ng("加工内容の文言が記録と違う");
 
   const { added, removed } = rowDiff(cur.records, fresh.records);
-  if (added.length || removed.length) {
-    ng(`レコード内容: 元データにだけある行 ${added.length}件 / 記録にだけある行 ${removed.length}件`);
-    for (const r of removed.slice(0, SHOW)) f.push({ level: "NG", msg: `  - 記録のみ: ${r}` });
-    for (const r of added.slice(0, SHOW)) f.push({ level: "NG", msg: `  + 元データのみ: ${r}` });
-  } else if (j(cur.records) !== j(fresh.records)) ng("レコード内容は同じだが並び順が違う");
+  if (added || removed) ng(`レコード内容: 元データにだけある行 ${added}件 / 記録にだけある行 ${removed}件`);
+  else if (j(cur.records) !== j(fresh.records)) ng("レコード内容は同じだが並び順が違う");
   if (f.some((x) => x.level === "NG")) for (const msg of updMsgs) f.push({ level: "注意", msg });
   return { ...done(d.id, f), touched: updMsgs.length > 0 };
 }

@@ -28,20 +28,12 @@
       "vars": { "PUBLIC_BASE_URL": "https://api.code4matsumoto.org" },
       // Custom Domain。DNS レコードと証明書は Cloudflare が作る（ゾーン code4matsumoto.org が同じアカウントにある前提）
       "routes": [{ "pattern": "api.code4matsumoto.org", "custom_domain": true }],
-      // workers.dev の URL では公開しない（routes があるときの既定も false だが明示する）
+      // 公開先はカスタムドメインに限定する
       "workers_dev": false,
-      // バージョンごとのプレビュー URL（*.workers.dev）も出さない。どちらも WAF・Custom Domain を通らない入口になる
       "preview_urls": false,
-      // Workers Logs は 100 件に 1 件だけ記録する（有料プランに含まれる月 2,000 万件に、月 20 億リクエストまで収まる）。
-      // 障害の調べものでは一時的に 1 に上げる
       "observability": { "enabled": true, "head_sampling_rate": 0.01 },
-      // 1 リクエストの CPU 時間の上限（ミリ秒。有料プランの既定は 30,000）。暴走や重い問い合わせの連打で課金が膨らむのを防ぐ。
-      // 2026-10-25 にいちばん重い問い合わせ（400 万バイトの wagmap-250・バス時刻表の 1,000 件取得や 3 列の集計）を
-      // ローカルで測ると 1 回 60 ms 未満だった。本番の初回（コールドスタート）の JSON 読み込みを見込んで約 8 倍の余裕
       "limits": { "cpu_ms": 500 },
-      // 利用回数の制限: 送信元 IP ごとに 60 秒あたり 600 回（オーナーの決定）。src/ratelimit.ts の RATE_LIMIT と同じ値にする
-      // （食い違いは scripts/test-setup.ts がテストの前に検出する）。ratelimits は継承されないので env.production に書く。
-      // namespace_id はアカウント内で一意の整数。トップレベル（ローカル・テスト）に書くとテストが上限に当たるので書かない
+      // 本番のみ有効。src/ratelimit-config.ts との一致を scripts/test-setup.ts で検査する
       "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } }]
     }
   }

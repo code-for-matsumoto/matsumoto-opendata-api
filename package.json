@@ -1,5 +1,6 @@
 {
   "name": "matsumoto-opendata-api",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
@@ -38,6 +39,6 @@
     "typescript": "^7.0.2",
     "vitest": "^4.1.12",
     "wrangler": "^4.172.1",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+    "xlsx": "file:vendor/xlsx-0.20.3.tgz"
   }
 }
