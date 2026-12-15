@@ -19,6 +19,7 @@ Node.js 22 以上（wrangler の要件）。npm は 11 系を推奨（npm 10.9 �
 npm ci            # 失敗したら npx -y npm@11 ci
 npm test          # vitest（Workers ランタイム上で実ルートを叩く）
 npm run typecheck
+npm run lint      # oxlint（設定は .oxlintrc.json。型情報を使うルールも動かす）
 npm run dev       # wrangler dev → http://localhost:8787
 ```
 
@@ -35,7 +36,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
 | `npm run progress` | `docs/PROGRESS.md` の一覧と `data/ATTRIBUTION.md` を作り直す |
-| `npm test` / `npm run typecheck` / `npm run dev` | 上記 |
+| `npm test` / `npm run typecheck` / `npm run lint` / `npm run dev` | 上記。`lint` はエラー（await し忘れた Promise など）があると失敗する。警告は止めない |
 
 データを更新したら `npm run data && npm run progress && npm test` を通してからコミットする。
 
@@ -70,6 +71,7 @@ src/mcp.ts               MCP ツール（/mcp。REST を内部で呼ぶだけ。
 test/api.test.ts         API テスト
 test/ratelimit.test.ts   利用回数の制限（バインディングをモックにして app.fetch を直接呼ぶ）
 test/openapi.test.ts     OpenAPI と実装の食い違いの検出（実際の応答をスキーマで検証、未記載ルート、Record_<id>）
+.github/workflows/lint.yml PR と develop・main への push で npm run lint
 docs/ci/data-check.yml   照合記録の PR を作る GitHub Actions の例（未稼働。docs/DATA_CHECK.md）
 docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 ```
