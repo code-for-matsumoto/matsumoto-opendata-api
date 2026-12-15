@@ -19,6 +19,7 @@ Node.js 22 以上（wrangler の要件）。npm は 11 系を推奨（npm 10.9 �
 npm ci            # 失敗したら npx -y npm@11 ci
 npm test          # vitest（Workers ランタイム上で実ルートを叩く）
 npm run typecheck
+npm run lint      # oxlint（設定は .oxlintrc.json。型情報を使うルールも動かす）
 npm run dev       # wrangler dev → http://localhost:8787
 ```
 
@@ -33,7 +34,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
 | `npm run progress` | `docs/PROGRESS.md` の一覧を作り直す |
-| `npm test` / `npm run typecheck` / `npm run dev` | 上記 |
+| `npm test` / `npm run typecheck` / `npm run lint` / `npm run dev` | 上記。`lint` はエラー（await し忘れた Promise など）があると失敗する。警告は止めない |
 
 データを更新したら `npm run data && npm run progress && npm test` を通してからコミットする。
 
