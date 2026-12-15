@@ -34,13 +34,6 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: 調査（一時）
-        run: |
-          curl -sS -m 5 https://ipinfo.io/country || true
-          for h in linkdata.org www2.wagmap.jp www.city.matsumoto.nagano.jp api.gtfs-data.jp gtfs-data.jp www.geospatial.jp; do
-            echo "$h: $(curl -sS -o /dev/null -m 15 -w '%{http_code} %{time_connect}s' https://$h/ 2>&1)"
-          done
-          exit 1
       - name: 一覧を取り直す（照合のため）
         run: npm run catalog
       - name: 全件照合
