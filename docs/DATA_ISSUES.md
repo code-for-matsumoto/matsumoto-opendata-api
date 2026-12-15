@@ -23,7 +23,7 @@
 
 | id | 事実 | 根拠 | 提案 | 対応 |
 |---|---|---|---|---|
-| 全体（デジタルまっぷ） | CSV が毎日書き出し直され、中身が同じでも `Last-Modified` と一覧の更新日（`updatedAt`）が毎日変わる | `npm run check` の記録 [checks/2026-10-24.md](checks/2026-10-24.md)（30件が内容同じで日付だけ新しい） | 更新の判定は日付でなく中身の照合（`npm run check`）で行う。`npm run catalog` の updatedAt だけの差分はコミットしない | API側（運用で対処済み） |
+| 全体（デジタルまっぷ） | CSV が毎日書き出し直され、中身が同じでも `Last-Modified` と一覧の更新日（`updatedAt`）が毎日変わる | `npm run check` の記録 [checks/2026-10-24.md](checks/2026-10-24.md)（30件が内容同じで日付だけ新しい） | 更新の判定は日付でなく中身の照合（`npm run check`）で行う。`npm run catalog` は、デジタルまっぷの updatedAt をほかが変わらない限り前の値のまま残す | API側（対処済み） |
 | 全体（LinkData） | ダウンロード URL が `Last-Modified` を返さない | `curl -I https://linkdata.org/download/rdf1s8757i/link/matsumoto_barber.txt` | 更新は一覧の「最終更新日」と中身の照合で判断する | 記録のみ |
 | `shimin-katsudo-dantai` | ページの「更新日」は 2026-10-14 のままだが、サーバーの `Last-Modified` は 2026-10-24 01:03 JST | https://www.city.matsumoto.nagano.jp/soshiki/49/3539.html | `updatedAt` はページの表記のまま。中身の照合で判断 | 記録のみ |
 | `opendata-list-matsumoto-city-digital-map` | 「登録日」「最終更新日」列が全件空 | `npm run scan -- opendata-list-matsumoto-city-digital-map` | 埋めてもらえると更新の検出に使える | 市へ |
