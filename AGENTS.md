@@ -68,6 +68,7 @@ src/mcp.ts               MCP ツール（/mcp。REST を内部で呼ぶだけ。
 test/api.test.ts         API テスト
 test/ratelimit.test.ts   利用回数の制限（バインディングをモックにして app.fetch を直接呼ぶ）
 test/openapi.test.ts     OpenAPI と実装の食い違いの検出（実際の応答をスキーマで検証、未記載ルート、Record_<id>）
+.github/workflows/lint.yml PR と develop・main への push で npm run lint
 docs/ci/data-check.yml   データチェックの GitHub Actions（手動起動のみ。.github/workflows/ に移すと動く。docs/DATA_CHECK.md）
 docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 ```
