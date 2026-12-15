@@ -2,7 +2,7 @@
 // 使い方: npm run catalog             → data/catalog.json を上書き
 //         npm run catalog -- <id>...  → 指定した id の項目だけ差し替え・追加（ほかは今の data/catalog.json のまま。
 //                                       デジタルまっぷの updatedAt の毎日の揺れを持ち込まないため）
-// どちらも、今の data/catalog.json との違い（追加・削除・updatedAt 以外の変更）を表示する
+// どちらも並びは同じで、今の data/catalog.json との違い（追加・削除・updatedAt 以外の変更）を表示する
 import { existsSync, readFileSync } from "node:fs";
 import { get, decodeText, parseLinkData, writeJson } from "./lib.ts";
 import { gtfsChildId, gtfsTables } from "./convert.ts";
@@ -178,6 +178,12 @@ console.log(`変更（updatedAt 以外）: ${all.filter((d) => prevById.has(d.id
 const only = process.argv.slice(2);
 const unknown = only.filter((id) => !allById.has(id));
 if (unknown.length) throw new Error(`新しい一覧に無い id: ${unknown.join(", ")}`);
-const out = only.length ? [...prev.map((d) => (only.includes(d.id) ? allById.get(d.id)! : d)), ...only.filter((id) => !prevById.has(id)).map((id) => allById.get(id)!)] : all;
+// id を指定したときも並びは全件のときと同じにする（新しい id を末尾に足すと、次に全件で作ったときに位置が動く）
+const out = only.length
+  ? [
+      ...all.filter((d) => only.includes(d.id) || prevById.has(d.id)).map((d) => (only.includes(d.id) ? d : prevById.get(d.id)!)),
+      ...prev.filter((d) => !allById.has(d.id)),
+    ]
+  : all;
 writeJson(path, out);
 console.log(`datasets: ${out.length} (openData ${out.filter((d) => d.license.openData).length})${only.length ? `（${only.length}件だけ更新）` : ""}`);

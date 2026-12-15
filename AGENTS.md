@@ -29,7 +29,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 
 | コマンド | 内容 |
 |---|---|
-| `npm run catalog [-- <id>...]` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す。id を指定するとその項目だけ差し替え（デジタルまっぷの `updatedAt` の毎日の揺れを持ち込まない）。どちらも今の一覧との違いを表示 |
+| `npm run catalog [-- <id>...]` | 公開元を取得して `data/catalog.json`（データ一覧）を作り直す。id を指定するとその項目だけ差し替え（デジタルまっぷの `updatedAt` の毎日の揺れを持ち込まない）。どちらも並びは同じで、今の一覧との違いを表示 |
 | `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換に poppler-utils の `pdftotext` を使う） |
 | `npm run index` | 取得せずに `data/records/` から `data/records-index.json` を作り直す（列の型の判定と説明の付与。`catalog/columns.json` などを変えたとき） |
 | `npm run terms` | 列の説明に使う外部の語彙（自治体標準オープンデータセットの項目名英語、GTFS リファレンス）を取得して `catalog/ods-terms.json`・`catalog/gtfs-fields.json` を作り直す |
