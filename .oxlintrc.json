@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": { "typeAware": true },
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "ignoreRestSiblings": true }],
+    "typescript/restrict-template-expressions": "off",
+    "typescript/no-base-to-string": "off",
+    // noUncheckedIndexedAccess が無いため、正規表現の省略できるグループの既定値を誤って「不要」とする
+    "typescript/no-useless-default-assignment": "off",
+    "typescript/require-array-sort-compare": "off",
+    "no-irregular-whitespace": "off",
+    "no-control-regex": "off"
+  }
+}
