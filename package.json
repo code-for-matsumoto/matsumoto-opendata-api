@@ -1,5 +1,6 @@
 {
   "name": "matsumoto-opendata-api",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "packageManager": "npm@12.2.3",

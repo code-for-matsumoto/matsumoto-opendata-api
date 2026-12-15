@@ -209,7 +209,7 @@ const AttributionSchema = z
       .string()
       .openapi({
         description:
-          "そのまま表示に使える出典表記（CC BY の表示義務を満たす文）。レコードを使うときはこれを表示する",
+          "公開元・データ名・出典 URL・ライセンスを含む出典文。配信中のデータはライセンス URL・取得日・加工内容も含む。追加で加工した場合はその旨も記載する",
       }),
     publisher: z
       .string()
@@ -468,17 +468,24 @@ const RecordSchema = z
 const base = (c: { env: Env; req: { url: string } }) =>
   (c.env.PUBLIC_BASE_URL || new URL(c.req.url).origin).replace(/\/$/, "");
 
+function downloadLinks(d: Dataset, b: string) {
+  const detail = `<${b}/datasets/${d.id}>; rel="describedby"`;
+  return d.license.url ? `${detail}, <${d.license.url}>; rel="license"` : detail;
+}
+
 function attribution(d: Dataset) {
   const m = index[d.id];
+  const publisher = d.publisher === "松本市" ? d.publisher : `松本市 ${d.publisher}`;
   const text =
-    `出典：${d.publisher === "松本市" ? "" : "松本市 "}${d.publisher}「${d.title}」（${d.sourcePageUrl}）` +
+    `出典：${publisher}「${d.title}」（${d.sourcePageUrl}）` +
     `、${d.license.name}` +
+    (d.license.openData && d.license.url ? `（${d.license.url}）` : "") +
     (m
       ? `、${m.retrievedAt}取得。matsumoto-opendata-api で加工（${m.processing}）`
       : "");
   return {
     text,
-    publisher: `松本市 ${d.publisher}`,
+    publisher,
     sourceUrl: d.sourcePageUrl,
     license: d.license.id,
     retrievedAt: m?.retrievedAt ?? null,
@@ -681,7 +688,7 @@ app.use(
   notMcp(
     cors({
       origin: "*",
-      exposeHeaders: ["ETag", "RateLimit", "RateLimit-Policy", "Retry-After"],
+      exposeHeaders: ["ETag", "Link", "RateLimit", "RateLimit-Policy", "Retry-After"],
     }),
   ),
 );
@@ -1461,7 +1468,7 @@ export const routes = {
     description:
       "status が served のデータセットの全レコードを 1 ファイルで返す（ページ送り不要）。データセット全体を分析するときは records のページ送りよりこちらを先に使う（1 回で済む）。列の順と型は GET /datasets/{id} の columns と同じ。" +
       "csv: RFC 4180、UTF-8（BOM 付き）・CRLF、1 行目は列名、null は空欄。parquet: integer / year は INT64、number は DOUBLE、それ以外（日付・時刻も ISO の文字列）は UTF-8 文字列。ファイルのメタデータ（key-value）に出典・ライセンス・取得日・加工内容。json: 配信の元ファイル（records と columns・取得日・加工内容）。" +
-      "絞り込みはできない（絞るなら records か aggregate）。使うときは GET /datasets/{id} の attribution.text を表示する（CC BY）",
+      "絞り込みはできない（絞るなら records か aggregate）。出典は Link ヘッダーが指す GET /datasets/{id} の data.attribution.text を参照する",
     request: {
       params: IdParam,
       query: z.object({
@@ -1475,6 +1482,12 @@ export const routes = {
       200: {
         description:
           "ファイル（Content-Disposition: attachment; filename=<id>.<format>）",
+        headers: {
+          Link: {
+            description: "データセット詳細（describedby）とライセンス（license）の URL",
+            schema: { type: "string" as const, example: exDataset && downloadLinks(exDataset, EX_BASE) },
+          },
+        },
         content: {
           "text/csv": { schema: z.string().openapi({ example: "年齢,総数,男,女,基準年月\r\n0歳,1253,675,578,2026-01\r\n" }) },
           "application/vnd.apache.parquet": {
@@ -1846,6 +1859,7 @@ app.openapi(routes.download, async (c) => {
   const headers = new Headers({
     "Content-Type": FILE_TYPES[format],
     "Content-Disposition": `attachment; filename="${d.id}.${format}"`,
+    Link: downloadLinks(d, base(c)),
   });
   const tag = res.headers.get("ETag");
   if (tag) headers.set("ETag", tag); // etag() は既存の ETag を使う（本文のハッシュを計算しない）
@@ -1993,8 +2007,8 @@ const INFO_DESCRIPTION = `松本市が公開するオープンデータを JSON 
 \`POST /mcp\` は MCP（Model Context Protocol）サーバーです（Streamable HTTP、状態なし）。ツール \`search_datasets\`・\`describe_dataset\`・\`query_records\`・\`aggregate_records\` は上の REST と同じ中身を返します。
 
 ## ライセンスと出典表記
-配信するデータは公開元が CC BY 4.0 などで公開しているものだけです。各データのライセンスは \`license\`（判定根拠 \`basis\` 付き）を見てください。
-CC BY のデータを使うときは出典の表示が必要です。レコード応答の \`meta.attribution.text\`（公開元・データ名・出典 URL・ライセンス・取得日・このAPIでの加工内容）をそのまま表示してください。`;
+MIT ライセンスは API の実装コードに適用します。配信データの利用条件はデータセットごとの \`license\`（判定根拠 \`basis\` 付き）を確認してください。
+CC BY のデータを共有するときは、詳細の \`data.attribution.text\` またはレコード・集計の \`meta.attribution.text\` を出典として表示し、さらに加工した場合はその旨も記載してください。`;
 
 app.doc31("/openapi.json", (c) => ({
   openapi: "3.1.0",
@@ -2003,8 +2017,8 @@ app.doc31("/openapi.json", (c) => ({
     version: VERSION,
     description: INFO_DESCRIPTION,
     license: {
-      name: "API が返すデータ: 各データセットの license に従う（配信するものは主に CC BY 4.0）",
-      url: "https://creativecommons.org/licenses/by/4.0/deed.ja",
+      name: "MIT（API の実装コードのみ）",
+      url: "https://opensource.org/license/mit",
     },
   },
   servers: [

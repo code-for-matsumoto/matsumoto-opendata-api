@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { inflateRawSync } from "node:zlib";
 
-export const UA = "matsumoto-opendata-api/0.1 (+https://github.com/ryoma93/matsumoto-opendata-api)";
+export const UA = "matsumoto-opendata-api/0.1 (+https://github.com/code-for-matsumoto/matsumoto-opendata-api)";
 
 export async function get(url: string): Promise<{ body: Buffer; lastModified: string | null }> {
   for (let i = 0; ; i++) {
