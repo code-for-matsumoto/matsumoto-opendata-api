@@ -1,0 +1,59 @@
+# 配信中のデータを元データと照合する（docs/DATA_CHECK.md）。結果は Job Summary に出し、NG があれば Issue を立てる。
+# データ・ブランチ・記録はどれも push しない。
+name: data-check
+
+on:
+  schedule:
+    - cron: "0 0 20 * *" # 毎月20日 9:00 JST
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/data-check.yml
+      - scripts/check-data.ts
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: data-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: 一覧を取り直す（照合のため）
+        run: npm run catalog
+      - name: 全件照合
+        id: check
+        run: |
+          set +e
+          CHECK_REPORT="$RUNNER_TEMP/report.md" npm run check
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          test -f "$RUNNER_TEMP/report.md" # 照合が途中で落ちたら失敗にする
+      - name: Job Summary
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: NG があれば Issue を立てる
+        if: steps.check.outputs.status != '0' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "GitHub Actions のデータチェックで NG が出た（実行ログ: $RUN_URL）。対応は docs/DATA_CHECK.md「差分が出たとき」。"
+            echo
+            sed 's/^#/##/' "$RUNNER_TEMP/report.md"
+          } > "$RUNNER_TEMP/body.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "データチェックで NG（$(date +%F)）" --body-file "$RUNNER_TEMP/body.md"

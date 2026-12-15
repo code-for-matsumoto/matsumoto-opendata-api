@@ -4,36 +4,36 @@
 
 ## いつやるか
 
-- 定期: 月に1回程度（LinkData の月次データは毎月中旬に新しい月のファイルが出る）
+- 定期: GitHub Actions が毎月20日 9:00 JST に全件照合する（下の「GitHub Actions」。LinkData の月次データは毎月中旬に新しい月のファイルが出る）
 - 変換スクリプト（`scripts/convert.ts`, `scripts/lib.ts`）を変えたとき（意図しない変化が無いかの確認）
 - 利用者から「元データと違う」と言われたとき（`npm run check -- <id>`）
 
-## 手順
+## 手順（手元で）
 
 ```sh
-git switch develop && git pull --ff-only
-git switch -c docs/check-YYYY-MM-DD
-npm ci
-
 npm run catalog                 # 1. 一覧を取り直す（新しい年・月のファイルが出ていないか）
 git diff --stat data/catalog.json
-npm run check                   # 2. 全件照合。結果は標準出力と docs/checks/YYYY-MM-DD.md
+npm run check                   # 2. 全件照合。結果は標準出力
+git checkout data/catalog.json  # 3. 照合のための一覧の変更は戻す
 ```
 
 1. `npm run catalog` の差分を見る。`files` が増えた・変わった（新しい月のファイル）、`license` が変わった、データセットが増減した、を確認する。デジタルまっぷの `updatedAt` は毎日変わるので、それだけなら気にしなくてよい
 2. `npm run check` は `data/catalog.json` の `files` を取りに行くので、1 の後に走らせれば新しいファイルの分も差分として出る
-3. `docs/checks/YYYY-MM-DD.md` の「判断・対応」に、NG・注意ごとの原因と対応を書く（下の「差分が出たとき」）
-4. `git checkout data/catalog.json` で一覧の変更を戻し、記録ファイルだけをコミットして PR を出す（`docs/check-YYYY-MM-DD` など）。データの更新が要るなら、下の「差分が出たとき」の手順で別の PR にする（チェックの記録とデータ更新を混ぜない）
+3. NG・注意があれば、下の「差分が出たとき」の手順で対応する。照合の結果はコミットしない
 
-一部だけ見るときは `npm run check -- <id> <id>...`（標準出力だけ。記録ファイルは書かない）。
+一部だけ見るときは `npm run check -- <id> <id>...`。PDF のデータ（`chiku-chokai-ichiran`・`gomi-shushu-bi`）の照合には Docker が要る。
 
-終了コードは NG が1件でもあれば 1、なければ 0。かかる時間は全件で1分ほど（2026-10-24 時点で111件、58秒）。環境変数 `CHECK_NG_FILE=<path>` を付けると NG の id をそのファイルに1行1件で書く。
+終了コードは NG が1件でもあれば 1、なければ 0。かかる時間は全件で1分ほど（2026-10-24 時点で111件、58秒）。環境変数 `CHECK_REPORT=<path>` を付けると結果を Markdown でそのファイルに書く。
 
 ## GitHub Actions
 
-[手動実行用のサンプル](ci/data-check.yml) は `docs/ci/` にあり、現在は動作しない。導入する場合は、オーナーが Actions の書き込み・PR 作成権限を確認し、`.github/workflows/` への移動を別途レビューする。
+[.github/workflows/data-check.yml](../.github/workflows/data-check.yml) が毎月20日 9:00 JST（と手動実行）に `npm run catalog` → `npm run check` を全件で行う。
 
-サンプルは `develop` で手動実行し、照合記録だけを下書き PR にする。差分がある場合もデータを自動で push しない。公開リポジトリでは下書き PR のブランチも閲覧できるため、データの更新はローカルで内容と利用条件を確認してから行う。
+- 結果は実行の Job Summary に出す
+- NG があれば Issue「データチェックで NG（日付）」を立てる。対応は下の「差分が出たとき」で、手元で行う
+- データ・ブランチ・記録はどれも push しない（PR も作らない）。公開リポジトリでは PR のブランチも誰でも見られるため、データの更新は内容と利用条件を確認してから人が行う
+- 権限は `contents: read` と `issues: write` だけ
+- ワークフローか `scripts/check-data.ts` を変えた PR でも動く（Issue は立てない）
 
 ## 確かめる項目
 
@@ -68,14 +68,8 @@ API の出力（`/datasets/:id/records`）は `data/records/<id>.json` をその
 | 元データの更新（新しい月・行の追加修正など） | `npm run catalog`（必要なら）→ `npm run data -- <id>` → 出力を目で確認 → `npm run progress` → `npm test` → `data/…` ブランチで PR。PR 本文には対象 ID・件数・変更の理由を書く |
 | 変換の不具合 | `scripts/convert.ts` などを直し、再発を防ぐテスト・確認を足し、`npm run data -- <id>` で作り直して `fix/…` で PR |
 | 元ファイルが取れない・形式が変わった | URL を一次情報（`sourcePageUrl`）で確かめ、カタログ・converter を直す。直せなければ Issue に状況を書く |
-| ライセンス・出典表記の変化（`license` の差分、公開元ページの文言変更） | **データを更新せずオーナーに確認**。記録と PR 本文に「何がどう変わったか」を書く |
+| ライセンス・出典表記の変化（`license` の差分、公開元ページの文言変更） | **データを更新せずオーナーに確認**。Issue と PR 本文に「何がどう変わったか」を書く |
 | 新しいデータセット・新しい列に個人名などが入った | **ブランチを push する前にオーナーに確認**（AGENTS.md「ライセンスのルール」） |
-
-## 結果の記録
-
-- 全件実行すると `docs/checks/YYYY-MM-DD.md`（JST の日付）が作られる。同じ日に再実行すると上書きされる
-- 「判断・対応」の行を手で書き換えて、原因・対応・出した PR を残す。NG が無くても「NGなし」と書く
-- 個人情報や未確認の行を含まないことを確認してから記録ファイルをコミットする
 
 ## やってはいけないこと
 
