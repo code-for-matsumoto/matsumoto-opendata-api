@@ -1,9 +1,9 @@
 // 配信中のデータを元ファイルと照合する（データは書き換えない）。手順と判断は docs/DATA_CHECK.md
-// 使い方: npm run check            → 全件。結果を docs/checks/<今日>.md にも書く
-//         npm run check -- <id>...  → 指定したものだけ（標準出力のみ）
+// 使い方: npm run check            → 全件
+//         npm run check -- <id>...  → 指定したものだけ
 // 終了コード: NG が1件でもあれば 1
-// 環境変数 CHECK_NG_FILE を指定すると、NG の id を1行1件でそのファイルに書く
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+// 環境変数 CHECK_REPORT を指定すると、結果を Markdown でそのファイルに書く（GitHub Actions の要約と Issue に使う）
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { build, isTarget } from "./convert.ts";
 import { describeColumns } from "./columns.ts";
 import { today } from "./lib.ts";
@@ -127,16 +127,13 @@ const touchedLine = `元ファイルの Last-Modified かカタログの更新�
 console.log(summary);
 console.log(touchedLine);
 if (n("NG")) process.exitCode = 1;
-if (process.env.CHECK_NG_FILE) writeFileSync(process.env.CHECK_NG_FILE, results.filter((r) => r.level === "NG").map((r) => `${r.id}\n`).join(""));
-
-if (!only.length) {
+if (process.env.CHECK_REPORT) {
   const time = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo", dateStyle: "short", timeStyle: "short" }).format(started);
   const md = [
     `# データチェック ${today()}`,
     "",
-    `- 実行: ${time} JST、\`npm run check\`（手順は [DATA_CHECK.md](../DATA_CHECK.md)）`,
+    `- 実行: ${time} JST、\`npm run check${only.length ? ` -- ${only.join(" ")}` : ""}\`（手順は docs/DATA_CHECK.md）`,
     `- 結果: ${summary}`,
-    "- 判断・対応: （ここに書く。例: NG の原因が元データ更新か変換バグか、出した PR）",
     "",
     "## NG・注意",
     "",
@@ -150,8 +147,5 @@ if (!only.length) {
     touchedLine,
     "",
   ].join("\n");
-  const out = new URL(`docs/checks/${today()}.md`, root);
-  mkdirSync(new URL("docs/checks/", root), { recursive: true });
-  writeFileSync(out, md);
-  console.log(`記録: docs/checks/${today()}.md`);
+  writeFileSync(process.env.CHECK_REPORT, md);
 }

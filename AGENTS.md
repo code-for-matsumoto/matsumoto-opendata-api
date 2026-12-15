@@ -33,7 +33,7 @@ npm run dev       # wrangler dev → http://localhost:8787
 | `npm run data [-- <id>...]` | 配信対象のデータを取得・変換して `data/records/<id>.json` と `data/records-index.json` を作る（PDF の変換は `pdftotext` を Docker で動かす。`docker/pdftotext`） |
 | `npm run index` | 取得せずに `data/records/` から `data/records-index.json` を作り直す（列の型の判定と説明の付与。`catalog/columns.json` などを変えたとき） |
 | `npm run terms` | 列の説明に使う外部の語彙（自治体標準オープンデータセットの項目名英語、GTFS リファレンス）を取得して `catalog/ods-terms.json`・`catalog/gtfs-fields.json` を作り直す |
-| `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。全件なら `docs/checks/YYYY-MM-DD.md` に記録 |
+| `npm run check [-- <id>...]` | 元ファイルを取り直して配信中のデータと照合する（書き換えない）。`CHECK_REPORT=<path>` で結果を Markdown に書く |
 | `npm run scan [-- <id>...]` | `data/records` から元データの不備の候補（全件空の列・重複行・指数表記など）を出す |
 | `npm run progress` | `docs/PROGRESS.md` の一覧と `data/ATTRIBUTION.md` を作り直す |
 | `npm test` / `npm run typecheck` / `npm run lint` / `npm run dev` | 上記。`lint` はエラー（await し忘れた Promise など）があると失敗する。警告は止めない |
@@ -73,7 +73,7 @@ test/ratelimit.test.ts   利用回数の制限（バインディングをモッ�
 test/openapi.test.ts     OpenAPI と実装の食い違いの検出（実際の応答をスキーマで検証、未記載ルート、Record_<id>）
 .github/workflows/test.yml PR と develop・main への push で npm test
 .github/workflows/lint.yml PR と develop・main への push で npm run lint
-docs/ci/data-check.yml   照合記録の PR を作る GitHub Actions の例（未稼働。docs/DATA_CHECK.md）
+.github/workflows/data-check.yml 毎月20日に全件照合。結果は Job Summary、NG なら Issue（push はしない）
 docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 ```
 
@@ -87,7 +87,7 @@ docs/DELIVERY.md         配信方式と Workers の制約（計測値）
 
 ## データチェック
 
-配信中のデータが元データ（市の公開ファイル）と合っているかの確認は [docs/DATA_CHECK.md](docs/DATA_CHECK.md) の手順で行う。`npm run catalog` → `npm run check` → `docs/checks/YYYY-MM-DD.md` に判断を書いて PR。差分があってもチェックの PR ではデータを書き換えない。ライセンス表記の変化や個人名を含む新データはオーナーに確認する。
+配信中のデータが元データ（市の公開ファイル）と合っているかの確認は [docs/DATA_CHECK.md](docs/DATA_CHECK.md) の手順で行う。GitHub Actions が毎月20日に `npm run catalog` → `npm run check` を行い、NG があれば Issue を立てる（データも記録も push しない）。データの更新は人が手元で内容を確かめてから別の PR にする。ライセンス表記の変化や個人名を含む新データはオーナーに確認する。
 
 ## 規約
 
